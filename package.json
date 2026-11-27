@@ -40,15 +40,23 @@
   "author": "Yangoo Contabilidade Digital (https://yangoocontabilidadedigital.com/)",
   "type": "module",
   "license": "MIT",
-  "private": true,
   "engines": {
     "node": ">=22"
   },
+  "files": [
+    "src/",
+    "dados/",
+    "AVISO-LEGAL.md",
+    "CHANGELOG.md",
+    "NOTICE"
+  ],
   "exports": {
+    "./package.json": "./package.json",
     "./numerico": "./src/numerico/index.js",
     "./expressoes": "./src/expressoes/index.js",
     "./dados": "./src/dados/index.js",
     "./dados/arquivos": "./src/dados/fonte-arquivos.js",
+    "./dados/embutidos": "./src/dados/embutidos.js",
     "./erros": "./src/erros/index.js",
     "./calculo": "./src/calculo/index.js",
     "./operacao": "./src/operacao/index.js",

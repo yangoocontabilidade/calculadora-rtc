@@ -3,10 +3,18 @@
 Todos os exemplos supõem os dados já carregados:
 
 ```js
+import { carregarDadosEmbutidos } from 'calculadora-rtc/dados/embutidos';
+
+const dados = await carregarDadosEmbutidos();
+```
+
+`carregarDadosEmbutidos` lê os dados que acompanham o pacote e só funciona no Node.js. Para usar outra pasta de dados, monte a fonte diretamente:
+
+```js
 import { carregarDados, criarRepositorio } from 'calculadora-rtc/dados';
 import { criarFonteArquivos } from 'calculadora-rtc/dados/arquivos';
 
-const dados = criarRepositorio(await carregarDados(criarFonteArquivos('./dados')));
+const dados = criarRepositorio(await carregarDados(criarFonteArquivos('./minha-pasta-de-dados')));
 ```
 
 ## Cálculo da operação

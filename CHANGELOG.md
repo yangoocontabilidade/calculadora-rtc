@@ -20,6 +20,7 @@ Primeira versão. Baseada no motor-rtc 0.1.0, que reproduz a calculadora oficial
 - Cálculo da monofasia dos combustíveis (620001 a 620006), com o grupo de entrada `combustivel`, as alíquotas ad rem da CBS da Portaria MF 3.074/2026 e o IBS sobre o valor da operação em 2027 e 2028.
 - Pedágio calculado a partir de 2027, com as alíquotas aplicadas por trecho.
 - Dados curados da base dados-reforma-tributaria em `dados/reforma`.
+- Pacote npm com os dados incluídos e `carregarDadosEmbutidos` (`calculadora-rtc/dados/embutidos`), que carrega os dados do próprio pacote.
 
 ### Corrigido em relação à calculadora oficial
 
