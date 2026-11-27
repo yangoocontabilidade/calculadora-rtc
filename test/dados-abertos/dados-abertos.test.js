@@ -1,5 +1,7 @@
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
+import { carregarDados, criarFonteEmMemoria, criarRepositorio } from '../../src/dados/index.js';
 import { paraRespostaDeErro } from '../../src/erros/index.js';
 import { paraJsonComDecimais } from '../../src/contrato/index.js';
 import { consultarDadosAbertos, criarServicoDeDadosAbertos } from '../../src/dados-abertos/index.js';
@@ -19,12 +21,19 @@ describe('formato das respostas de dados abertos', () => {
     assert.equal(classificacao.tipoReceitaBrutaSimplesNacional, 1);
   });
 
-  test('nas consultas de Imposto Seletivo a data de atualização nunca é lida', () => {
-    const lista = consultar('/classificacoes-tributarias/imposto-seletivo', { data: '2027-01-01' }).corpo;
+  test('nas consultas de Imposto Seletivo sai a data de atualização da classificação', async () => {
+    // Nos dados 1.6.1 as classificações do Imposto Seletivo não têm data; uma data fictícia mostra a leitura.
+    const pasta = new URL('../../dados/', import.meta.url);
+    const arquivos = Object.fromEntries(
+      readdirSync(pasta).filter((nome) => nome.endsWith('.json')).map((nome) => [nome, JSON.parse(readFileSync(new URL(nome, pasta), 'utf8'))]),
+    );
+    const tabela = arquivos['classificacao_tributaria.json'];
+    const coluna = tabela.colunas.findIndex((c) => c.nome === 'CLTR_DATA_ATUALIZACAO');
+    tabela.linhas = tabela.linhas.map((linha) => (linha[coluna] === null ? linha.with(coluna, '2026-03-10') : linha));
+    const dados = criarRepositorio(await carregarDados(criarFonteEmMemoria(arquivos), { verificarManifesto: false }));
+    const lista = consultarDadosAbertos(criarServicoDeDadosAbertos(dados), '/classificacoes-tributarias/imposto-seletivo', { data: '2027-01-01' }).corpo;
     assert.ok(lista.length > 0);
-    assert.ok(lista.every((classificacao) => classificacao.dataAtualizacao === undefined));
-    const porCst = consultar('/classificacoes-tributarias/cbs-ibs/000', { data: '2027-01-01' }).corpo;
-    assert.ok(porCst.some((classificacao) => classificacao.dataAtualizacao !== undefined));
+    assert.ok(lista.every((classificacao) => classificacao.dataAtualizacao === '2026-03-10'));
   });
 
   test('transferências de IBS fixas e redutores com fim de vigência omitido quando aberto', () => {

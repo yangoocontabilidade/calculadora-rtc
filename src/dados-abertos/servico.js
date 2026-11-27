@@ -66,7 +66,6 @@ export function criarServicoDeDadosAbertos(dados) {
     };
   }
 
-  /** Leitura posicional do original: nas consultas de IS a data vem de uma coluna 0/1 e nunca é lida. */
   const comData = (saida, dataAtualizacao) => ({ ...saida, dataAtualizacao });
 
   function classificacaoCbsIbs(linha, data, { comTipoReceita }) {
@@ -89,8 +88,11 @@ export function criarServicoDeDadosAbertos(dados) {
     };
   }
 
-  const classificacaoSimples = (linha, data, { lerData }) =>
-    comData(classificacaoBasica(linha, data), lerData ? dataDeAtualizacao(linha.ct.dataAtualizacao) : undefined);
+  /**
+   * Classificação com a data de atualização. Nas consultas de Imposto Seletivo a calculadora
+   * oficial lê a data de uma coluna 0/1, e ela sai sempre vazia; aqui sai a data da classificação.
+   */
+  const classificacaoSimples = (linha, data) => comData(classificacaoBasica(linha, data), dataDeAtualizacao(linha.ct.dataAtualizacao));
 
   function agruparCsts(linhas) {
     const porCodigo = new Map();
@@ -119,10 +121,10 @@ export function criarServicoDeDadosAbertos(dados) {
       dados.listarSituacoesPorTributo(idTributo, data).map(({ id, codigo, descricao }) => ({ id, codigo, descricao })),
 
     consultarClassificacoesPorIdSituacao: (idSituacao, data) =>
-      dados.listarTratamentosPorSituacao(idSituacao, data).map((linha) => classificacaoSimples(linha, data, { lerData: true })),
+      dados.listarTratamentosPorSituacao(idSituacao, data).map((linha) => classificacaoSimples(linha, data)),
 
     consultarClassificacoesPorCst: (cst, siglasDeTributo, data) =>
-      dados.listarTratamentosPorCst(cst, siglasDeTributo, data).map((linha) => classificacaoSimples(linha, data, { lerData: true })),
+      dados.listarTratamentosPorCst(cst, siglasDeTributo, data).map((linha) => classificacaoSimples(linha, data)),
 
     consultarClassificacoesCbsIbs: (data) =>
       dados.listarTratamentosCbsIbs(null, data).map((linha) => classificacaoCbsIbs(linha, data, { comTipoReceita: false })),
@@ -144,11 +146,11 @@ export function criarServicoDeDadosAbertos(dados) {
     consultarClassificacaoIsPorCodigo(cClassTrib, data) {
       const [linha] = dados.listarTratamentosImpostoSeletivo(cClassTrib, data);
       if (linha === undefined) throw criarErro('ClassificacaoTributariaNaoEncontradaException', { codigo: cClassTrib, data, tributo: 'IS' });
-      return classificacaoSimples(linha, data, { lerData: false });
+      return classificacaoSimples(linha, data);
     },
 
     consultarClassificacoesImpostoSeletivo: (data) =>
-      dados.listarTratamentosImpostoSeletivo(null, data).map((linha) => classificacaoSimples(linha, data, { lerData: false })),
+      dados.listarTratamentosImpostoSeletivo(null, data).map((linha) => classificacaoSimples(linha, data)),
 
     consultarNcm(ncm, data) {
       validarCodigoNumerico(ncm, 'NCM');
