@@ -1,6 +1,7 @@
 # calculadora-rtc: calculadora de CBS, IBS e Imposto Seletivo da Reforma Tributária, com alíquotas de 2026 a 2033
 
 [![npm](https://img.shields.io/npm/v/calculadora-rtc.svg)](https://www.npmjs.com/package/calculadora-rtc)
+[![Downloads por mês](https://img.shields.io/npm/dm/calculadora-rtc.svg)](https://www.npmjs.com/package/calculadora-rtc)
 [![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue.svg)](LICENSE)
 [![Node.js 22.12+](https://img.shields.io/badge/node-%3E%3D22.12-339933.svg)](package.json)
 [![Sem dependências](https://img.shields.io/badge/depend%C3%AAncias-0-brightgreen.svg)](package.json)
@@ -16,7 +17,13 @@ Ela foi construída a partir da **calculadora oficial da Receita Federal** do re
 - **traz as alíquotas embutidas**, oficiais e projetadas, com a situação, a fundamentação e a fonte de cada uma, para calcular e simular a transição sem consultar outra base;
 - **aceita alíquotas informadas pelo usuário**, que prevalecem sobre as embutidas.
 
-É uma biblioteca de módulos ECMAScript em **JavaScript puro**, sem dependências, para o **servidor (Node.js 22.12 ou superior)** ou o **navegador**. Mantida pela [Yangoo Contabilidade Digital](https://yangoocontabilidadedigital.com/).
+É uma biblioteca de módulos ECMAScript em **JavaScript puro**, sem dependências, para o **servidor (Node.js 22.12 ou superior)** ou o **navegador**, publicada no [npm](https://www.npmjs.com/package/calculadora-rtc) e mantida pela [Yangoo Contabilidade Digital](https://yangoocontabilidadedigital.com/).
+
+| | |
+|---|---|
+| Pacote npm | [npmjs.com/package/calculadora-rtc](https://www.npmjs.com/package/calculadora-rtc) |
+| Código-fonte | [github.com/yangoocontabilidade/calculadora-rtc](https://github.com/yangoocontabilidade/calculadora-rtc) |
+| Instalação | `npm install calculadora-rtc` |
 
 > **Ferramenta não oficial.** Projeto independente, sem vínculo com a Receita Federal, o Comitê Gestor do IBS ou o SERPRO. Parte das alíquotas embutidas são **projeções**, e não alíquotas vigentes; todas são rotuladas no resultado. As alíquotas e os dados têm data de corte, **não há compromisso de atualização**, e os resultados podem conter erros. Confira sempre a legislação aplicável na data do fato gerador. Leia o [aviso legal](AVISO-LEGAL.md).
 
@@ -95,7 +102,7 @@ Também acompanham o projeto os dados curados da base [dados-reforma-tributaria]
 npm install calculadora-rtc
 ```
 
-Requisitos: Node.js 22.12 ou superior. O pacote não tem dependências e já traz os dados fiscais e as alíquotas embutidas. Funciona com `import`, com `require` e em projetos TypeScript, com os tipos incluídos.
+Página do pacote: [npmjs.com/package/calculadora-rtc](https://www.npmjs.com/package/calculadora-rtc). Requisitos: Node.js 22.12 ou superior. O pacote não tem dependências e já traz os dados fiscais e as alíquotas embutidas. Funciona com `import`, com `require` e em projetos TypeScript, com os tipos incluídos.
 
 ### Calcular uma operação de 2027 sem informar alíquotas
 
@@ -315,6 +322,7 @@ A Yangoo acompanha a transição da Reforma Tributária do Consumo de 2026 a 203
 | Site | [yangoocontabilidadedigital.com](https://yangoocontabilidadedigital.com/) |
 | Blog | [yangoocontabilidadedigital.com/blog](https://yangoocontabilidadedigital.com/blog/) |
 | GitHub | [github.com/yangoocontabilidade](https://github.com/yangoocontabilidade) |
+| npm | [npmjs.com/~yangoo-contabilidade](https://www.npmjs.com/~yangoo-contabilidade) |
 | Instagram | [@yangoocontabilidadedigital](https://www.instagram.com/yangoocontabilidadedigital/) |
 | YouTube | [Yangoo Contabilidade Digital](https://www.youtube.com/@yangoocontabilidadedigital) |
 | X | [@yangoo_oficial](https://x.com/yangoo_oficial) |
