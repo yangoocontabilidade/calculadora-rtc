@@ -103,9 +103,11 @@ A incorporação imobiliária, o parcelamento do solo e a locação de imóvel t
 | 220001, 221002 | Incorporação imobiliária (LC 214/2025, art. 485, I) | 2,08% |
 | 220002, 221003 | Incorporação imobiliária de interesse social (art. 485, II) | 0,53% |
 | 220003, 221004 | Parcelamento do solo (art. 486) | 3,65% |
-| 221001 | Locação, cessão onerosa ou arrendamento de bem imóvel sobre a receita bruta (art. 487) | 3,65% |
+| 221001 | Locação, cessão onerosa ou arrendamento de bem imóvel sobre a receita bruta (art. 487, §§ 2º e 12) | 3,65% |
 
 Nos dados oficiais, as classificações 220001 a 220003 vigoram apenas em 2026-01-01; nas demais datas valem 221002 a 221004.
+
+O regime da locação é opcional e vale só para contratos por prazo determinado firmados até a publicação da LC 214/2025, com as condições de comprovação e registro do art. 487, § 1º; nos contratos residenciais, vale pelo prazo original ou até 31/12/2028, o que ocorrer primeiro. A calculadora não confere essas condições: usar a classificação 221001 pressupõe que a opção é válida.
 
 A parcela de cada tributo é `total × referência do tributo / soma das referências`, com 8 casas. Em 2027 e 2028, as referências são a CBS sem a redução de 0,1 ponto (11,3%) e o IBS de 0,05% em cada esfera (art. 344, IV). Exemplo em 2026, com referências 0,9%, 0,1% e 0%: os 2,08% viram 1,872% de CBS e 0,208% de IBS estadual. A parcela sai como projeção sempre que uma das referências for projetada, e é ela, com a fundamentação do regime, que aparece em `aliquotasAplicadas`.
 
@@ -128,7 +130,7 @@ A quantidade do item deve estar na unidade do combustível, informada em `unidad
 
 ### CBS
 
-Alíquotas ad rem da **Portaria MF 3.074/2026**, com efeitos a partir de **2027-01-08** (publicação em 09/10/2026):
+Alíquotas ad rem da **Portaria MF 3.074/2026**, com efeitos a partir de **2027-01-08**, o 91º dia após a publicação, em 09/10/2026:
 
 | Código | Combustível | Alíquota |
 |---|---|---:|

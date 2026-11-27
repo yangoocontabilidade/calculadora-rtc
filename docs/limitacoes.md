@@ -9,6 +9,7 @@
 - **Combustível pelo NCM ou pelo código ANP.** Não há correspondência oficial; o combustível é informado no item.
 - **Imposto Seletivo.** NCM cuja alíquota depende de teor alcoólico, destaque Ex ou características do veículo exige a alíquota informada. A alíquota ad rem dos cigarros não é aplicada automaticamente. A extração de bens minerais com incidência registrada nos dados oficiais (minério de ferro, petróleo e gás natural, NCM 2601, 2709 e 2711) também não tem alíquota automática e exige a alíquota informada.
 - **Unidade do combustível.** A quantidade do item com monofasia deve estar na unidade cadastrada do combustível (`L` ou `KG`); outra unidade é recusada. A conversão do volume a 20 °C cabe a quem informa a quantidade.
+- **Variação da mistura de etanol anidro (620004 e 620005).** A fórmula oficial calcula o tributo sobre a diferença entre a mistura e o percentual obrigatório (`variacaoPontoPercentual`), mas o leiaute da versão 1.6.1 só leva esse valor ao grupo `gMonoPadrao`, que essas classificações não têm nos dados oficiais. O resultado traz o grupo `gMonoRet`, sem o valor da variação. Notas técnicas posteriores da NF-e tratam a diferença em grupo próprio (recolhimento adicional em 620004 e ressarcimento em 620005), ainda não incorporado.
 - **Combustível em 2026.** Antes de 2027-01-08 não há alíquota ad rem da CBS cadastrada, e em 2026 não há alíquota ad rem do IBS; os itens com monofasia exigem as duas informadas.
 
 ## Sem cálculo definido

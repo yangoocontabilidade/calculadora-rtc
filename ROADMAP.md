@@ -36,6 +36,7 @@ Etapas do projeto, em ordem, seguidas dos próximos passos. Itens marcados com `
 - [x] Monofasia dos combustíveis, com as alíquotas ad rem da CBS da Portaria MF 3.074/2026 e o IBS sobre o valor da operação em 2027 e 2028.
 - [ ] Alíquotas ad rem do IBS sobre combustíveis a partir de 2029, quando forem publicadas.
 - [ ] Identificação do combustível pelo código de produto da ANP, se houver correspondência oficial.
+- [ ] Valor da variação da mistura de etanol anidro (620004 e 620005) no grupo próprio das notas técnicas posteriores à versão 1.6.1.
 
 ## Etapa 5: documentação e publicação
 

@@ -439,7 +439,7 @@ A visão geral dos módulos está em [arquitetura.md](arquitetura.md), e o méto
 
 ## 29. Alíquota fixa da locação sobre a receita bruta
 
-**Contexto.** A classificação 221001 (locação, cessão onerosa ou arrendamento de bem imóvel com alíquota sobre a receita bruta, LC 214/2025, art. 487) tem nos dados oficiais de 2026 as alíquotas 3,285% de CBS, 0,365% de IBS estadual e 0% de IBS municipal, que somam 3,65%. O tratamento é "Alíquota fixa fictícia", sem ajuste, e a partir de 2027 a oficial exige as alíquotas na entrada. Sem regra própria, o preenchimento automático aplicaria a alíquota geral cheia.
+**Contexto.** A classificação 221001 (locação, cessão onerosa ou arrendamento de bem imóvel com alíquota sobre a receita bruta) corresponde ao regime opcional do art. 487 da LC 214/2025: IBS e CBS de 3,65% da receita bruta recebida (§ 2º), distribuídos entre as parcelas do IBS e a CBS na proporção das alíquotas de referência (§ 12). A classificação tem nos dados oficiais de 2026 as alíquotas 3,285% de CBS, 0,365% de IBS estadual e 0% de IBS municipal, que somam 3,65%. O tratamento é "Alíquota fixa fictícia", sem ajuste, e a partir de 2027 a oficial exige as alíquotas na entrada. Sem regra própria, o preenchimento automático aplicaria a alíquota geral cheia.
 
 **Decisão.** A 221001 entra nos regimes de alíquota fixa com total de 3,65%, distribuído pelas referências como os demais regimes. Como o tratamento oficial calcula pelas alíquotas nominais, a alíquota informada prevalece por componente, e a parcela do regime só preenche o componente não informado.
 

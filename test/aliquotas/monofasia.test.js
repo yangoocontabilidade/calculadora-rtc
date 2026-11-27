@@ -31,7 +31,7 @@ function calcular(data, cClassTrib, combustivel, item = {}) {
 }
 
 describe('alíquotas ad rem da CBS (Portaria MF 3.074/2026)', () => {
-  test('valem a partir de 8 de janeiro de 2027', () => {
+  test('valem a partir de 8 de janeiro de 2027, o 91º dia após a publicação', () => {
     assert.equal(monofasia.cbsAdRem('GASOLINA', '2027-01-07'), null);
     assert.equal(texto(monofasia.cbsAdRem('GASOLINA', '2027-01-08').valor), '0.7925');
     assert.equal(monofasia.cbsAdRem('GASOLINA', '2027-01-08').situacao, 'OFICIAL');
