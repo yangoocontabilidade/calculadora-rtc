@@ -99,9 +99,7 @@ Requisitos: Node.js 22.12 ou superior. O pacote não tem dependências e já tra
 ### Calcular uma operação de 2027 sem informar alíquotas
 
 ```js
-import { carregarDadosEmbutidos, calcularOperacao, lerOperacaoJson, resultadoParaJson } from 'calculadora-rtc';
-
-const dados = await carregarDadosEmbutidos();
+import { calcularOperacao, lerOperacaoJson, resultadoParaJson } from 'calculadora-rtc';
 
 const entrada = lerOperacaoJson(JSON.stringify({
   id: 'exemplo',
@@ -112,7 +110,7 @@ const entrada = lerOperacaoJson(JSON.stringify({
   itens: [{ numero: 1, ncm: '84713012', cst: '000', cClassTrib: '000001', baseCalculo: 1000 }],
 }));
 
-const { resultado, aliquotasAplicadas, avisoDadosSimulados } = calcularOperacao(entrada, { dados });
+const { resultado, aliquotasAplicadas, avisoDadosSimulados } = calcularOperacao(entrada);
 console.log(resultadoParaJson(resultado));
 // ..."gIBSUF":{"pIBSUF":"0.05","vIBSUF":"0.50"...},"gIBSMun":{"pIBSMun":"0.05","vIBSMun":"0.50"...},
 // "vIBS":"1.00","gCBS":{"pCBS":"11.20","vCBS":"112.00"...},"calculoSimulado":true
@@ -133,7 +131,7 @@ O resultado mantém o formato da API oficial. As alíquotas usadas vêm à parte
 
 A mesma operação em 2033 resulta em CBS de 113,00, IBS estadual de 158,53 e IBS municipal de 28,47. Item calculado com alíquota projetada, informada ou de medida provisória sai com `calculoSimulado: true`.
 
-A entrada principal (`calculadora-rtc`) reúne as funções mais usadas; as demais ficam nos caminhos de cada módulo, como `calculadora-rtc/operacao` e `calculadora-rtc/bases`. Bases de cálculo, pedágio, dados abertos, XML e uso no navegador estão em [docs/uso.md](docs/uso.md).
+Os dados fiscais e as alíquotas são carregados automaticamente na primeira chamada, em cerca de 70 ms, e reaproveitados nas seguintes. Para conferir o hash de cada tabela contra o manifesto, carregue-os antes com `await carregarDadosEmbutidos()` e passe o resultado na opção `dados`. A entrada principal (`calculadora-rtc`) reúne as funções mais usadas; as demais ficam nos caminhos de cada módulo, como `calculadora-rtc/operacao` e `calculadora-rtc/bases`. Bases de cálculo, pedágio, dados abertos, XML e uso no navegador estão em [docs/uso.md](docs/uso.md).
 
 ## Informando as próprias alíquotas
 

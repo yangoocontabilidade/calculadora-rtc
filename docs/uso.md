@@ -1,6 +1,18 @@
 # Uso
 
-Todos os exemplos supõem os dados já carregados:
+## Dados
+
+A entrada principal (`calculadora-rtc`) reúne as funções mais usadas: cálculo da operação, leitura da entrada, resultado em JSON, carga de dados, respostas de erro, XML, pedágio e dados abertos. No Node.js, a opção `dados` é dispensável nela: os dados que acompanham o pacote são carregados na primeira chamada e reaproveitados nas seguintes.
+
+```js
+import { calcularOperacao, lerOperacaoJson } from 'calculadora-rtc';
+
+const { resultado } = calcularOperacao(lerOperacaoJson(textoDaRequisicao));
+```
+
+Em projetos CommonJS, `require('calculadora-rtc')` também funciona.
+
+As demais funções ficam nos caminhos de cada módulo (`calculadora-rtc/operacao`, `calculadora-rtc/bases` etc.) e recebem os dados na opção `dados`, como nos exemplos abaixo, que supõem:
 
 ```js
 import { carregarDadosEmbutidos } from 'calculadora-rtc';
@@ -8,9 +20,7 @@ import { carregarDadosEmbutidos } from 'calculadora-rtc';
 const dados = await carregarDadosEmbutidos();
 ```
 
-A entrada principal (`calculadora-rtc`) reúne as funções mais usadas: cálculo da operação, leitura da entrada, resultado em JSON, carga de dados, respostas de erro, XML, pedágio e dados abertos. As demais estão nos caminhos de cada módulo, usados nos exemplos abaixo. Em projetos CommonJS, `require('calculadora-rtc')` também funciona.
-
-`carregarDadosEmbutidos` lê os dados que acompanham o pacote e só funciona no Node.js; no navegador, a entrada principal não a inclui. Para usar outra pasta de dados, monte a fonte diretamente:
+`carregarDadosEmbutidos` confere o hash de cada tabela contra o manifesto; a carga automática não confere. As duas só funcionam no Node.js; no navegador, a entrada principal não as inclui. Para usar outra pasta de dados, monte a fonte diretamente:
 
 ```js
 import { carregarDados, criarRepositorio } from 'calculadora-rtc/dados';
