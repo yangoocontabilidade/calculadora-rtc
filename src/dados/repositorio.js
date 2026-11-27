@@ -17,5 +17,6 @@ export function criarRepositorio(dados) {
     ...criarConsultasDeDadosAbertos(dados),
     resolverAliquotasGerais: (local) => dados.aliquotas?.resolver(local) ?? null,
     premissasDasAliquotas: () => dados.aliquotas?.premissas ?? null,
+    resolverImpostoSeletivoAutomatico: (item) => dados.impostoSeletivo?.resolver(item) ?? null,
   });
 }

@@ -1,0 +1,40 @@
+{
+  "descricao": "Alíquotas ad valorem do Imposto Seletivo aplicadas automaticamente pelo NCM, a partir de 2027-02-02, quando a entrada não as informa. Vale o prefixo mais longo. NCM listado em exigem_informacao não recebe alíquota automática, porque a alíquota depende de dado que o NCM não traz.",
+  "situacao": "MP_EFEITOS_FUTUROS",
+  "fonte": "https://legis.senado.leg.br/norma/44331919/publicacao/44333087",
+  "inicio": "2027-02-02",
+  "regras": [
+    { "prefixo": "22021000", "adValorem": "2.6", "registro": "IS-acucaradas", "fundamentacao": "MP 1.399/2026, Anexo IV: bebidas açucaradas" },
+    { "prefixo": "2203", "adValorem": "4.2", "registro": "IS-cerveja", "fundamentacao": "MP 1.399/2026, Anexo IV: cerveja de malte" },
+    { "prefixo": "2204", "adValorem": "8.0", "registro": "IS-vinhos-e-fermentadas", "fundamentacao": "MP 1.399/2026, Anexo IV: vinhos" },
+    { "prefixo": "2205", "adValorem": "12.0", "registro": "IS-vermutes", "fundamentacao": "MP 1.399/2026, Anexo IV: vermutes e outros vinhos aromatizados" },
+    { "prefixo": "2206", "adValorem": "8.0", "registro": "IS-vinhos-e-fermentadas", "fundamentacao": "MP 1.399/2026, Anexo IV: outras bebidas fermentadas" },
+    { "prefixo": "2208", "adValorem": "24.0", "registro": "IS-destilados-demais", "fundamentacao": "MP 1.399/2026, Anexo IV: demais destilados" },
+    { "prefixo": "2401", "adValorem": "37.5", "registro": "IS-fumigenos-demais", "fundamentacao": "MP 1.399/2026, Anexo IV: tabaco e demais produtos fumígenos" },
+    { "prefixo": "2402", "adValorem": "37.5", "registro": "IS-fumigenos-demais", "fundamentacao": "MP 1.399/2026, Anexo IV: tabaco e demais produtos fumígenos" },
+    { "prefixo": "2403", "adValorem": "37.5", "registro": "IS-fumigenos-demais", "fundamentacao": "MP 1.399/2026, Anexo IV: tabaco e demais produtos fumígenos" },
+    { "prefixo": "2404", "adValorem": "37.5", "registro": "IS-fumigenos-demais", "fundamentacao": "MP 1.399/2026, Anexo IV: tabaco e demais produtos fumígenos" },
+    { "prefixo": "8802", "adValorem": "6.8", "registro": "IS-aeronaves", "fundamentacao": "MP 1.399/2026, Anexo V: aeronaves" },
+    { "prefixo": "89033", "adValorem": "12.0", "registro": "IS-barcos-motor", "fundamentacao": "MP 1.399/2026, Anexo V: barcos a motor da subposição 8903.3" },
+    { "prefixo": "8903", "adValorem": "7.8", "registro": "IS-embarcacoes-demais", "fundamentacao": "MP 1.399/2026, Anexo V: embarcações de recreio ou esporte" }
+  ],
+  "exigem_informacao": [
+    { "prefixo": "22060090", "motivo": "A alíquota depende do teor alcoólico: 16% acima de 14%, 8% nos demais casos." },
+    { "prefixo": "22089000", "motivo": "A alíquota depende do teor alcoólico: 16% abaixo de 8%, 24% nos demais casos." },
+    { "prefixo": "22084000", "motivo": "Destilados de cana têm 20%, exceto os obtidos de melaço, com 24%." },
+    { "prefixo": "22042100", "motivo": "Vinhos madeira, porto e xerez têm 16%; os demais vinhos do código, 8%." },
+    { "prefixo": "22042211", "motivo": "Vinhos madeira, porto e xerez têm 16%; os demais vinhos do código, 8%." },
+    { "prefixo": "22042219", "motivo": "Vinhos madeira, porto e xerez têm 16%; os demais vinhos do código, 8%." },
+    { "prefixo": "22042910", "motivo": "Vinhos madeira, porto e xerez têm 16%; os demais vinhos do código, 8%." },
+    { "prefixo": "24021000", "motivo": "Cigarrilhas e cigarros dependem do destaque Ex da TIPI, com alíquota ad rem por vintena." },
+    { "prefixo": "24022000", "motivo": "Cigarros dependem do destaque Ex da TIPI, com alíquota ad rem por vintena." },
+    { "prefixo": "88026000", "motivo": "Excluído da alíquota das aeronaves pela MP 1.399/2026." },
+    { "prefixo": "8703", "motivo": "Automóveis: a alíquota depende de critérios de eficiência, potência e outros previstos na MP 1.399/2026." },
+    { "prefixo": "870421", "motivo": "Utilitários: a alíquota depende de critérios previstos na MP 1.399/2026." },
+    { "prefixo": "870431", "motivo": "Utilitários: a alíquota depende de critérios previstos na MP 1.399/2026." },
+    { "prefixo": "87044100", "motivo": "Utilitários: a alíquota depende de critérios previstos na MP 1.399/2026." },
+    { "prefixo": "87045100", "motivo": "Utilitários: a alíquota depende de critérios previstos na MP 1.399/2026." },
+    { "prefixo": "87046000", "motivo": "Utilitários: a alíquota depende de critérios previstos na MP 1.399/2026." },
+    { "prefixo": "87049000", "motivo": "Utilitários: a alíquota depende de critérios previstos na MP 1.399/2026." }
+  ]
+}

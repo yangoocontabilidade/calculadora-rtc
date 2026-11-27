@@ -76,15 +76,36 @@ export function calcularItem({ operacao, item, data, tipoDfe }, opcoes) {
 /** Tributos do item com as alíquotas aplicadas e a indicação de cálculo simulado. */
 export function calcularItemDetalhado({ operacao, item, data, tipoDfe }, opcoes) {
   const preparado = prepararItem({ operacao, item, data, tipoDfe, dados: opcoes.dados });
+  const impostoSeletivo = preparado.tratamentoClassificacao.aliquotaImpostoSeletivo;
   return {
     tribCalc: calcularTributosDoItem(preparado, opcoes),
     aliquotasAplicadas: preparado.aliquotasAplicadas,
-    simulado: preparado.simulado,
+    impostoSeletivo,
+    simulado: preparado.simulado || impostoSeletivo?.origem?.situacao === 'MP_EFEITOS_FUTUROS',
+  };
+}
+
+const ORIGEM_DO_CADASTRO = Object.freeze({ situacao: 'OFICIAL', fundamentacao: 'Tabelas da calculadora oficial', fonte: null });
+
+/** Alíquota do Imposto Seletivo aplicada ao item em formato JSON, ou nulo sem Imposto Seletivo. */
+function impostoSeletivoParaJson(aliquota) {
+  if (aliquota === null || aliquota === undefined) return null;
+  const origem = aliquota.origem ?? ORIGEM_DO_CADASTRO;
+  return {
+    adValorem: aliquota.aliquotaAdValorem?.paraTextoPlano() ?? null,
+    adRem: aliquota.aliquotaAdRem?.paraTextoPlano() ?? null,
+    situacao: origem.situacao,
+    fundamentacao: origem.fundamentacao,
+    fonte: origem.fonte,
   };
 }
 
 /** Alíquotas aplicadas a um item em formato JSON, com os decimais em texto. */
-export const aliquotasAplicadasParaJson = (nObj, aliquotas) => ({ nObj, ...aliquotasParaJson(aliquotas) });
+export const aliquotasAplicadasParaJson = (nObj, aliquotas, impostoSeletivo = null) => ({
+  nObj,
+  ...aliquotasParaJson(aliquotas),
+  impostoSeletivo: impostoSeletivoParaJson(impostoSeletivo),
+});
 
 /** Ordem crescente de nObj com nulos primeiro; a ordenação é estável. */
 export function compararNumeroDoObjeto(a, b) {
@@ -124,7 +145,7 @@ export function calcularTributosDetalhado(entrada, opcoes) {
     const calculo = calcularItemDetalhado({ operacao, item, data, tipoDfe }, opcoes);
     return {
       objeto: { nObj: item.numero, tribCalc: calculo.tribCalc, calculoSimulado: calculo.simulado },
-      aliquotas: aliquotasAplicadasParaJson(item.numero, calculo.aliquotasAplicadas),
+      aliquotas: aliquotasAplicadasParaJson(item.numero, calculo.aliquotasAplicadas, calculo.impostoSeletivo),
     };
   });
   const objetos = calculados.map((calculado) => calculado.objeto).sort(compararNumeroDoObjeto);

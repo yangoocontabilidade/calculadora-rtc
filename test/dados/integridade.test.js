@@ -35,7 +35,7 @@ describe('manifesto', () => {
 
   test('lista exatamente as tabelas oficiais da pasta', () => {
     // As alíquotas gerais e próprias são dados da calculadora, fora do conjunto gerado dos scripts oficiais.
-    const foraDoManifesto = new Set(['MANIFESTO.json', 'aliquotas-gerais.json', 'aliquotas-proprias.json']);
+    const foraDoManifesto = new Set(['MANIFESTO.json', 'aliquotas-gerais.json', 'aliquotas-proprias.json', 'imposto-seletivo-automatico.json']);
     const naPasta = readdirSync(PASTA).filter((n) => n.endsWith('.json') && !foraDoManifesto.has(n)).sort();
     assert.deepEqual(manifesto.arquivos.map((a) => a.arquivo).sort(), naPasta);
   });

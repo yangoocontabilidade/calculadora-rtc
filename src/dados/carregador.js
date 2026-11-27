@@ -1,3 +1,4 @@
+import { criarResolvedorDoImpostoSeletivo } from '../aliquotas/imposto-seletivo.js';
 import { criarResolvedorDeAliquotas } from '../aliquotas/resolvedor.js';
 import { COLUNAS_ESPERADAS } from './colunas-esperadas.js';
 import { ErroCarregamentoDeDados } from './erro-carregamento.js';
@@ -7,6 +8,7 @@ import { construirIndices } from './indices.js';
 const ARQUIVO_MANIFESTO = 'MANIFESTO.json';
 const ARQUIVO_ALIQUOTAS_GERAIS = 'aliquotas-gerais.json';
 const ARQUIVO_ALIQUOTAS_PROPRIAS = 'aliquotas-proprias.json';
+const ARQUIVO_IMPOSTO_SELETIVO = 'imposto-seletivo-automatico.json';
 
 const nomeDoArquivo = (tabela) => `${tabela}.json`;
 
@@ -44,6 +46,12 @@ async function carregarAliquotas(fonte) {
   const tabela = await lerOpcional(fonte, ARQUIVO_ALIQUOTAS_GERAIS, null);
   if (tabela === null) return null;
   return criarResolvedorDeAliquotas(tabela, await lerOpcional(fonte, ARQUIVO_ALIQUOTAS_PROPRIAS, []));
+}
+
+/** Regras automáticas do Imposto Seletivo; sem o arquivo, a alíquota volta a ser exigida na entrada. */
+async function carregarImpostoSeletivo(fonte) {
+  const tabela = await lerOpcional(fonte, ARQUIVO_IMPOSTO_SELETIVO, null);
+  return tabela === null ? null : criarResolvedorDoImpostoSeletivo(tabela);
 }
 
 async function calcularSha256(bytes) {
@@ -98,5 +106,6 @@ export async function carregarDados(fonte, { verificarManifesto = true } = {}) {
     tabelas,
     indices: construirIndices(tabelas),
     aliquotas: await carregarAliquotas(fonte),
+    impostoSeletivo: await carregarImpostoSeletivo(fonte),
   });
 }

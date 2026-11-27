@@ -244,7 +244,10 @@ function aliquotasNominaisDoImpostoSeletivo(item) {
   return item.aliquotasNominais?.impostoSeletivo ?? null;
 }
 
-/** Alíquotas do Imposto Seletivo informadas ou do cadastro; nulo quando nenhuma se aplica. */
+/**
+ * Alíquotas do Imposto Seletivo informadas, do cadastro ou, quando o item traz o grupo do imposto,
+ * automáticas pelo NCM; nulo quando nenhuma se aplica. `origem` indica de onde a alíquota veio.
+ */
 export function analisarAliquotaImpostoSeletivo(item, data, dados) {
   const { ncm, nbs } = item;
   const informadas = aliquotasNominaisDoImpostoSeletivo(item);
@@ -266,9 +269,19 @@ export function analisarAliquotaImpostoSeletivo(item, data, dados) {
   } else if (nbsCompleta(nbs)) {
     aliquotaAdValorem ??= dados.buscarValorAdValoremServico(nbs, ID_IMPOSTO_SELETIVO, null, data);
   }
+  let origem = informadas !== null && (!ausente(informadas.adValorem) || !ausente(informadas.adRem)) ? ORIGEM_INFORMADA : null;
+  if (aliquotaAdValorem === null && aliquotaAdRem === null && !ausente(item.impostoSeletivo) && ncmCompleto(ncm)) {
+    const automatica = dados.resolverImpostoSeletivoAutomatico({ ncm, data });
+    if (automatica !== null) {
+      aliquotaAdValorem = automatica.aliquotaAdValorem;
+      origem = automatica;
+    }
+  }
   if (aliquotaAdValorem === null && aliquotaAdRem === null) return null;
-  return { aliquotaAdValorem, aliquotaAdRem, unidadeMedida };
+  return { aliquotaAdValorem, aliquotaAdRem, unidadeMedida, origem };
 }
+
+const ORIGEM_INFORMADA = Object.freeze({ situacao: 'INFORMADA', fundamentacao: 'Alíquota informada na entrada', fonte: null });
 
 /** Incidência pelo registro de alíquota, mesmo sem valor definido em lei. */
 function existeIncidenciaImpostoSeletivo({ ncm, nbs }, data, dados) {
