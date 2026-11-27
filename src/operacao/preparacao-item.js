@@ -181,8 +181,8 @@ export function validarAliquotasNominais(item, data, dados, { exigir = true } = 
   }
 }
 
-function validarClassificacaoCbsIbs(classificacao, cst, { ncm, nbs }) {
-  if (vazio(ncm) && vazio(nbs)) return;
+/** A calculadora oficial só confere o vínculo entre classificação e CST quando o item tem NCM ou NBS. */
+function validarClassificacaoCbsIbs(classificacao, cst) {
   if (classificacao.cst !== cst) {
     throw criarErro('ClassificacaoTributariaNaoVinculadaSituacaoTributariaException', {
       cClassTrib: classificacao.codigo,
@@ -195,7 +195,7 @@ function validarClassificacaoCbsIbs(classificacao, cst, { ncm, nbs }) {
 function resolverClassificacaoCbsIbs(contexto, cClassTrib, cst) {
   const { dados, item, data, tipoDfe } = contexto;
   const classificacao = dados.buscarClassificacaoTributariaCbsIbs(cClassTrib, data);
-  validarClassificacaoCbsIbs(classificacao, cst, item);
+  validarClassificacaoCbsIbs(classificacao, cst);
   validarVinculoTipoDfe(dados, tipoDfe, classificacao, data);
   return { classificacao, tratamento: dados.buscarTratamentoClassificacao(classificacao.id, data) };
 }
@@ -385,6 +385,8 @@ export function obterTratamentoClassificacao(contexto) {
  */
 export function prepararItem({ operacao, item: entrada, data, tipoDfe, dados }) {
   const normalizado = normalizarItem(entrada);
+  // A calculadora oficial só confere a quantidade quando há alíquota de Imposto Seletivo.
+  if (normalizado.quantidade.sinal() <= 0) throw erroGenerico('A quantidade do item deve ser maior do que zero');
   validarBaseCalculo(operacao, normalizado);
   validarNcmNbs(normalizado, data, dados);
   dados.validarCst(normalizado.cst, ID_CBS, data);

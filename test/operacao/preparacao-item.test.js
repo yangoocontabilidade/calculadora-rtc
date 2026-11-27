@@ -12,7 +12,7 @@ import {
   validarQuantidadeEUnidade,
 } from '../../src/operacao/index.js';
 import { carregarRepositorio } from './auxiliares/ambiente.js';
-import { NOMINAIS_2027, capturarErro, operacaoComItem } from './auxiliares/cenarios.js';
+import { ITEM_PADRAO, NOMINAIS_2027, capturarErro, montarOperacao, operacaoComItem } from './auxiliares/cenarios.js';
 
 const dados = await carregarRepositorio();
 const calcular = (operacao) => calcularTributos(operacao, { dados });
@@ -216,11 +216,24 @@ describe('validações do item na ordem do original', () => {
     );
   });
 
-  test('quantidade do item não positiva só é criticada quando há Imposto Seletivo', () => {
+  test('quantidade do item não positiva é criticada em todo item', () => {
     const item = normalizarItem(converterItem({ quantidade: '0', impostoSeletivo: { quantidade: '1', unidade: 'UN' } }));
     const erro = capturarErro(() => validarQuantidadeEUnidade(item, { aliquotaAdRem: null }));
     assert.equal(erro.message, 'A quantidade do item deve ser maior do que zero');
-    assert.doesNotThrow(() => calcular(operacaoComItem({ quantidade: '0' })));
+    assert.equal(erroDe(operacaoComItem({ quantidade: '0' })).message, 'A quantidade do item deve ser maior do que zero');
+    assert.equal(erroDe(operacaoComItem({ quantidade: '-1' })).excecao, 'ErroGenericoValidacaoException');
+  });
+
+  test('classificação de outro CST é recusada mesmo sem NCM e NBS', () => {
+    const erro = erroDe(operacaoComItem({ ncm: null, cst: '200' }));
+    assert.equal(erro.excecao, 'ClassificacaoTributariaNaoVinculadaSituacaoTributariaException');
+  });
+
+  test('itens com o mesmo número são recusados', () => {
+    const operacao = montarOperacao([{ ...ITEM_PADRAO }, { ...ITEM_PADRAO }]);
+    const erro = erroDe(operacao);
+    assert.equal(erro.excecao, 'ErroGenericoValidacaoException');
+    assert.equal(erro.message, 'Número de item repetido: 1');
   });
 });
 

@@ -1,5 +1,5 @@
 import { aliquotasParaJson } from '../aliquotas/resolvedor.js';
-import { ErroEstruturaEntrada } from '../erros/index.js';
+import { ErroEstruturaEntrada, criarErro } from '../erros/index.js';
 import { dataDoFatoGerador, tipoEnteDaOperacao } from './entrada.js';
 import { criarValidadorDeEstrutura } from './estrutura/validacao.js';
 import { prepararItem } from './preparacao-item.js';
@@ -34,7 +34,22 @@ export function resolverLocalidade(entrada, dados) {
  * Validações da operação que antecedem os itens: UF, município, data do fato gerador e tipo de
  * documento fiscal.
  */
+/**
+ * Itens com o mesmo número são recusados. A calculadora oficial os aceita, calcula e soma nos
+ * totais, o que torna ambígua a referência ao item na resposta.
+ */
+function validarNumerosDosItens(itens) {
+  const vistos = new Set();
+  for (const item of itens ?? []) {
+    const numero = item?.numero;
+    if (numero === null || numero === undefined) continue;
+    if (vistos.has(numero)) throw criarErro('ErroGenericoValidacaoException', { mensagem: `Número de item repetido: ${numero}` });
+    vistos.add(numero);
+  }
+}
+
 export function prepararOperacao(entrada, dados) {
+  validarNumerosDosItens(entrada.itens);
   const operacao = resolverLocalidade(entrada, dados);
   const data = dataDoFatoGerador(operacao);
   return { operacao, data, tipoDfe: dados.buscarTipoDfePorTipo(operacao.tpDoc, data) };
