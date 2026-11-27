@@ -150,10 +150,10 @@ Documentos: `nfe`, `nfce`, `cte`, `cte-simplificado`, `bpe`, `bpe-tm`, `nf3e`.
 
 ## No navegador
 
-O núcleo não usa APIs do Node.js. Carregue os JSON de `dados/` e monte uma fonte em memória:
+O núcleo não usa APIs do Node.js. Com um empacotador (Vite, webpack, esbuild e outros), `import ... from 'calculadora-rtc'` recebe automaticamente a versão da entrada principal sem acesso a disco. Os dados não entram no código empacotado: copie a pasta `node_modules/calculadora-rtc/dados` para os arquivos públicos do site, carregue os JSON com `fetch` e monte uma fonte em memória:
 
 ```js
-import { carregarDados, criarRepositorio, criarFonteEmMemoria } from './calculadora-rtc/src/dados/index.js';
+import { carregarDados, criarRepositorio, criarFonteEmMemoria, calcularOperacao } from 'calculadora-rtc';
 
 const tabelas = {};
 // Os nomes das tabelas estão em MANIFESTO.json (arquivos[].arquivo); os arquivos de alíquotas são opcionais.
@@ -162,6 +162,8 @@ const nomes = [...manifesto.arquivos.map(({ arquivo }) => arquivo), 'aliquotas-g
   'imposto-seletivo-automatico.json', 'regimes-aliquota-fixa.json', 'monofasia-combustiveis.json'];
 for (const nome of nomes) tabelas[nome] = await (await fetch(`/dados/${nome}`)).json();
 const dados = criarRepositorio(await carregarDados(criarFonteEmMemoria(tabelas)));
+
+const { resultado } = calcularOperacao(entrada, { dados }); // no navegador, a opção dados é obrigatória
 ```
 
 Inclua na fonte os arquivos de alíquotas (`aliquotas-gerais.json`, `aliquotas-proprias.json`, `imposto-seletivo-automatico.json`, `regimes-aliquota-fixa.json` e `monofasia-combustiveis.json`); sem eles, as alíquotas voltam a ser exigidas na entrada.

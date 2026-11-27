@@ -1,6 +1,6 @@
 # Arquitetura
 
-A calculadora é uma biblioteca de módulos ECMAScript sem dependências. Cada pasta de `src/` é um módulo; os módulos públicos têm um `index.js` exportado no `package.json` (`calculadora-rtc/<módulo>`). As dependências entre módulos vão sempre das camadas de cima para as de baixo:
+A calculadora é uma biblioteca de módulos ECMAScript sem dependências. Cada pasta de `src/` é um módulo; os módulos públicos têm um `index.js` exportado no `package.json` (`calculadora-rtc/<módulo>`). A entrada principal (`calculadora-rtc`) reúne as funções mais usadas: `src/index.js` no Node.js, com a carga automática dos dados do pacote, e `src/index.navegador.js` no navegador, sem acesso a disco. As declarações de tipos ficam em `types/`, geradas a partir do JSDoc. As dependências entre módulos vão sempre das camadas de cima para as de baixo:
 
 ```
 numerico  ←  expressoes  ←  dados  ←  calculo  ←  operacao  ←  contrato

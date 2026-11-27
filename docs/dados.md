@@ -45,11 +45,13 @@ Os scripts oficiais não são alterados. Carimbos de data gerados no momento da 
 
 ## Carga
 
+No Node.js, a entrada principal carrega os dados do pacote sozinha na primeira chamada (sem conferir o manifesto), e `carregarDadosEmbutidos()` os carrega conferindo o manifesto. Para outra pasta ou outra fonte:
+
 ```js
 import { carregarDados, criarRepositorio, criarFonteEmMemoria } from 'calculadora-rtc/dados';
 import { criarFonteArquivos } from 'calculadora-rtc/dados/arquivos'; // só no Node.js
 
-const dados = criarRepositorio(await carregarDados(criarFonteArquivos('./dados')));
+const dados = criarRepositorio(await carregarDados(criarFonteArquivos('./minha-pasta-de-dados')));
 ```
 
 O carregador confere a estrutura de cada tabela oficial (colunas esperadas) e, quando a fonte permite, o hash do manifesto. Os arquivos de alíquotas são opcionais: sem eles, a calculadora volta a exigir as alíquotas na entrada, como a oficial. Arquivo de alíquotas presente, mas malformado, interrompe a carga com o nome do arquivo e a indicação do problema. A conferência do manifesto pode ser desligada com `carregarDados(fonte, { verificarManifesto: false })`. O gerador de dados só substitui os arquivos listados no manifesto e preserva os arquivos de alíquotas da mesma pasta. No navegador, monte uma fonte em memória com os JSON obtidos por `fetch`.
