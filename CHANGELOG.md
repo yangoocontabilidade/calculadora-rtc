@@ -6,6 +6,15 @@ Cada versão indica a data de corte das alíquotas embutidas e a versão da calc
 
 ## [Não publicado]
 
+## [0.1.1] - 2026-11-27
+
+Sem mudança de cálculo nem de alíquotas.
+
+### Alterado
+
+- README com os selos de versão e de downloads do npm e os links do pacote e do código-fonte.
+- Exemplo de uso no navegador importando da entrada principal, com a cópia dos dados para os arquivos públicos do site.
+
 ## [0.1.0] - 2026-11-27
 
 Primeira versão. Baseada no motor-rtc 0.1.0, que reproduz a calculadora oficial do regime regular na versão 1.6.1 (commit `150cccbe414d4a5edea703e4f7a424af5aa222c7`). Data de corte das alíquotas: 26/11/2026 (gerais) e 27/11/2026 (combustíveis).

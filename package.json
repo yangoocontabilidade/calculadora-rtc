@@ -1,6 +1,6 @@
 {
   "name": "calculadora-rtc",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Calculadora da Reforma Tributária (RTC) em JavaScript: CBS, IBS e Imposto Seletivo (LC 214/2025) com alíquotas de 2026 a 2033 embutidas, projeções rotuladas, monofasia de combustíveis e correções da calculadora oficial da Receita Federal, na qual foi baseada. Código aberto, sem dependências.",
   "keywords": [
     "reforma tributaria",
