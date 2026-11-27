@@ -21,12 +21,15 @@ export function uriDoTipo(codigo, baseUrl, { global = false } = {}) {
 }
 
 /**
- * Ponteiro do campo dentro da requisição. Sem campo, aponta para o próprio item.
+ * Ponteiro JSON do campo dentro da requisição. Sem campo, aponta para o próprio item. Campos
+ * aninhados viram segmentos do ponteiro (`impostoSeletivo.cst` vira `impostoSeletivo/cst`); a
+ * calculadora oficial mantém o ponto, e o ponteiro não chega ao campo.
  * @param {number} indice Posição do item, ou `INDICE_DE_OPERACAO` para erro de operação.
  * @param {string|null} [campo]
  */
 export function ponteiroDoItem(indice, campo = null) {
-  return campo === null ? `#/itens/${indice}` : `#/itens/${indice}/${campo}`;
+  if (campo === null) return `#/itens/${indice}`;
+  return `#/itens/${indice}/${campo.replace(INDICE_DE_ARRAY, '/$1').replaceAll('.', '/')}`;
 }
 
 /** Converte o caminho de uma propriedade global (`itens[0].cst`) em ponteiro JSON. */

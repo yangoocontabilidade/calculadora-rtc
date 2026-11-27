@@ -138,21 +138,25 @@ describe('observabilidade: violações por item', () => {
   });
 });
 
-describe('leitura: data e hora no formato do original', () => {
+describe('leitura: data e hora', () => {
   const comData = (valor) => JSON.stringify({ id: 'x', versao: '1', municipio: 4314902, dhFatoGerador: valor, itens: [] });
   const mensagem = (valor) =>
-    `Campo 'dhFatoGerador' [${valor}] inválido. Formato esperado: 'yyyy-MM-dd'T'HH:mm:ssXXX'. ` +
+    `Campo 'dhFatoGerador' [${valor}] inválido. Formato esperado: 'yyyy-MM-dd'T'HH:mm:ss[.SSS]XXX'. ` +
     "Exemplo de valor: '2026-01-05T13:45:00-03:00 ou 2026-05-22T10:57:23Z'";
 
   test('formatos aceitos', () => {
-    for (const valor of ['2026-01-05T13:45:00-03:00', '2026-05-22T10:57:23Z', '2028-02-29T00:00:00+18:00', '2026-01-01T23:59:59-00:00']) {
+    const aceitos = [
+      '2026-01-05T13:45:00-03:00', '2026-05-22T10:57:23Z', '2028-02-29T00:00:00+18:00', '2026-01-01T23:59:59-00:00',
+      '2026-01-05T13:45:00.000Z', '2026-01-05T13:45:00.123456-03:00',
+    ];
+    for (const valor of aceitos) {
       assert.equal(lerOperacaoJson(comData(valor)).dhFatoGerador, valor);
     }
   });
 
   test('formato ou data inexistente são corpo ilegível, com a mensagem do leitor', () => {
     const recusados = [
-      '2026-01-05', '2026-01-05T13:45:00', '2026-01-05T13:45:00.000Z', '2026-01-05 13:45:00Z',
+      '2026-01-05', '2026-01-05T13:45:00', '2026-01-05T13:45:00,000Z', '2026-01-05T13:45:00.Z', '2026-01-05 13:45:00Z',
       '2026-13-01T00:00:00Z', '2026-02-29T00:00:00Z', '2026-04-31T00:00:00Z', '2026-01-01T24:00:00Z',
       '2026-01-01T00:60:00Z', '2026-01-01T00:00:00+18:01', '2026-01-01T00:00:00+05:60',
     ];

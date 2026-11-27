@@ -57,7 +57,7 @@ function inteiro(valor) {
 
 const texto = (valor) => (ausente(valor) ? null : String(valor));
 
-const FORMATO_DATA_HORA = /^([0-9]{4})-([0-9]{2})-([0-9]{2})T([0-9]{2}):([0-9]{2}):([0-9]{2})(?:([+-])([0-9]{2}):([0-9]{2})|Z)$/;
+const FORMATO_DATA_HORA = /^([0-9]{4})-([0-9]{2})-([0-9]{2})T([0-9]{2}):([0-9]{2}):([0-9]{2})(?:\.[0-9]{1,9})?(?:([+-])([0-9]{2}):([0-9]{2})|Z)$/;
 const ehBissexto = (ano) => ano % 4 === 0 && (ano % 100 !== 0 || ano % 400 === 0);
 const DIAS_DO_MES = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 
@@ -72,8 +72,9 @@ function dataHoraValida(partes) {
 }
 
 /**
- * Data e hora com deslocamento obrigatório, sem fração de segundo, validada como no leitor do
- * original: formato fixo e data existente no calendário.
+ * Data e hora com deslocamento obrigatório, formato fixo e data existente no calendário. A fração
+ * de segundo é aceita e não altera a data do fato gerador; a calculadora oficial a recusa, embora
+ * o formato ISO 8601 a admita.
  */
 export function lerDataHora(valor, campo) {
   if (ausente(valor)) return null;
@@ -81,7 +82,7 @@ export function lerDataHora(valor, campo) {
   const partes = FORMATO_DATA_HORA.exec(textoLido);
   if (partes === null || !dataHoraValida(partes)) {
     throw new ErroLeituraEntrada(
-      `Campo '${campo}' [${textoLido}] inválido. Formato esperado: 'yyyy-MM-dd'T'HH:mm:ssXXX'. ` +
+      `Campo '${campo}' [${textoLido}] inválido. Formato esperado: 'yyyy-MM-dd'T'HH:mm:ss[.SSS]XXX'. ` +
         `Exemplo de valor: '2026-01-05T13:45:00-03:00 ou 2026-05-22T10:57:23Z'`,
     );
   }

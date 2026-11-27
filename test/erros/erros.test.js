@@ -14,6 +14,7 @@ import {
   erroDeValidacao,
   paraRespostaDeErro,
   parametrosExigidos,
+  ponteiroDoItem,
   ponteiroGlobal,
   respostaDeCamposInvalidos,
   respostaDeErrosDoCalculo,
@@ -395,6 +396,13 @@ describe('observabilidade', () => {
   test('ponteiro global converte índices e pontos', () => {
     assert.equal(ponteiroGlobal('itens[2].cst'), '#/itens/2/cst');
     assert.equal(ponteiroGlobal('municipio'), '#/municipio');
+  });
+
+  test('ponteiro do item é um ponteiro JSON também para campos aninhados', () => {
+    assert.equal(ponteiroDoItem(0, 'impostoSeletivo.cst'), '#/itens/0/impostoSeletivo/cst');
+    assert.equal(ponteiroDoItem(1, 'gComponentesBC.vProd'), '#/itens/1/gComponentesBC/vProd');
+    assert.equal(ponteiroDoItem(2, 'cst'), '#/itens/2/cst');
+    assert.equal(ponteiroDoItem(3), '#/itens/3');
   });
 
   test('resposta 422 reúne os erros de operação', () => {
