@@ -114,10 +114,10 @@ describe('modo normal: violações de estrutura antes do cálculo', () => {
     });
   });
 
-  test('a validação pode ser desligada, e o núcleo decide sozinho', () => {
+  test('a validação pode ser desligada, e o núcleo ainda recusa a base negativa', () => {
     const operacao = operacaoComItem({ baseCalculo: '-1' });
     assert.throws(() => calcularTributos(operacao, { dados }), ErroEstruturaEntrada);
-    assert.doesNotThrow(() => calcularTributos(operacao, { dados, validador: null }));
+    assert.throws(() => calcularTributos(operacao, { dados, validador: null }), { excecao: 'ErroGenericoValidacaoException' });
   });
 });
 

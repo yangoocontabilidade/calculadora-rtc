@@ -100,10 +100,16 @@ function calcularAliquotaEfetiva(tratamento, valores) {
     : null;
 }
 
-/** A expressão da base não tem guarda de expressão vazia; uma base negativa é limitada a zero. */
+/**
+ * Base de cálculo pela expressão do tratamento. Base negativa é recusada: na calculadora oficial
+ * ela vira zero sem aviso, e o tributo sai zero.
+ */
 function calcularBaseCalculo(tratamento, valores) {
   const base = avaliarNoEstagio(tratamento.expressaoBaseCalculo, ESTAGIOS_CBS_IBS.baseCalculo, valores);
-  return base.sinal() < 0 ? ZERO : base;
+  if (base.sinal() < 0) {
+    throw criarErro('ErroGenericoValidacaoException', { mensagem: `A base de cálculo de CBS e IBS resultante é negativa (${base.paraTextoPlano()})` });
+  }
+  return base;
 }
 
 function calcularTributoDevido(tratamento, valores) {

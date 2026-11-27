@@ -139,14 +139,12 @@ describe('alíquota', () => {
 });
 
 describe('base de cálculo', () => {
-  // base 10 - imposto informado 15 + imposto calculado 0 = -5, limitada a zero
-  test('base negativa vira zero e o tributo calculado é zero', async () => {
-    const { saida } = await calcular(
-      {},
-      { item: item({ baseCalculo: d('10'), impostoSeletivo: { impostoInformado: d('15') } }) },
+  test('base negativa é recusada com o valor apurado', async () => {
+    // base 10 - imposto informado 15 + imposto calculado 0 = -5
+    await assert.rejects(
+      calcular({}, { item: item({ baseCalculo: d('10'), impostoSeletivo: { impostoInformado: d('15') } }) }),
+      { excecao: 'ErroGenericoValidacaoException', message: 'A base de cálculo de CBS e IBS resultante é negativa (-5.00000000)' },
     );
-    assert.equal(texto(saida.baseCalculo), '0');
-    assert.equal(texto(saida.tributoCalculado), '0E-8');
   });
 
   test('soma o imposto seletivo calculado e subtrai o informado', async () => {
