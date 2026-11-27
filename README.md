@@ -1,188 +1,224 @@
-# motor-rtc: calculadora de CBS, IBS e Imposto Seletivo em JavaScript (Reforma Tributária do Consumo)
+# calculadora-rtc: calculadora de CBS, IBS e Imposto Seletivo da Reforma Tributária, com alíquotas de 2026 a 2033
 
 [![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue.svg)](LICENSE)
 [![Node.js 22+](https://img.shields.io/badge/node-%3E%3D22-339933.svg)](package.json)
 [![Sem dependências](https://img.shields.io/badge/depend%C3%AAncias-0-brightgreen.svg)](package.json)
-[![Testes](https://img.shields.io/badge/testes-1886-success.svg)](docs/verificacao.md)
+[![Testes](https://img.shields.io/badge/testes-1943-success.svg)](docs/verificacao.md)
+[![Data de corte das alíquotas](https://img.shields.io/badge/al%C3%ADquotas-corte%2026%2F11%2F2026-lightgrey.svg)](docs/aliquotas.md)
 
-**motor-rtc** é um motor de cálculo da **Reforma Tributária do Consumo (RTC)** escrito em **JavaScript puro**, sem dependências. Ele calcula a **CBS** (Contribuição sobre Bens e Serviços), o **IBS** (Imposto sobre Bens e Serviços, estadual e municipal) e o **Imposto Seletivo (IS)** das operações do **regime regular**, com os mesmos resultados da **calculadora oficial da Receita Federal** ([calculadora-rtc-regime-regular](https://github.com/ReceitaFederal/calculadora-rtc-regime-regular), versão 1.6.1).
+A **calculadora-rtc** calcula a **CBS** (Contribuição sobre Bens e Serviços), o **IBS** (Imposto sobre Bens e Serviços, estadual e municipal) e o **Imposto Seletivo (IS)** da **Reforma Tributária do Consumo (RTC)**, conforme a **LC 214/2025**, para qualquer ano da transição, **de 2026 a 2033 e seguintes, sem que seja preciso informar alíquotas**.
 
-É uma biblioteca de módulos ECMAScript para rodar no **servidor (Node.js 22 ou superior)** ou no **navegador**, sem interface, sem servidor HTTP e sem banco de dados: os dados fiscais (alíquotas, classificações tributárias, CST, NCM, NBS, municípios) acompanham o pacote em arquivos JSON versionados.
+Ela foi construída a partir da **calculadora oficial da Receita Federal** do regime regular ([calculadora-rtc-regime-regular](https://github.com/ReceitaFederal/calculadora-rtc-regime-regular), versão 1.6.1), passando pela [auditoria completa do código oficial](https://github.com/yangoocontabilidade/auditoria-rtc-regime-regular) e pela sua reimplementação fiel em JavaScript, o [motor-rtc](https://github.com/yangoocontabilidade/motor-rtc-js). Em relação à oficial, a calculadora-rtc:
 
-Mantido pela [Yangoo Contabilidade Digital](https://yangoocontabilidadedigital.com/).
+- **corrige os defeitos** identificados na auditoria, como o diferimento deduzido duas vezes e a base de cálculo negativa convertida em zero sem aviso;
+- **implementa o que a oficial ainda não calcula**, como a monofasia dos combustíveis e os regimes de alíquota fixa da incorporação imobiliária e do parcelamento do solo;
+- **traz as alíquotas embutidas**, oficiais e projetadas, com a situação, a fundamentação e a fonte de cada uma, para calcular e simular a transição sem consultar outra base;
+- **aceita alíquotas informadas pelo usuário**, que prevalecem sobre as embutidas.
 
-> **Ferramenta não oficial.** Projeto independente, sem vínculo com a Receita Federal ou com o SERPRO. Os resultados reproduzem a calculadora oficial na versão indicada, mas não têm valor oficial, podem conter divergências ou erros e não são atualizados automaticamente com a legislação. Confira os resultados e consulte sempre a legislação (LC 214/2025) e os canais oficiais. Leia o [aviso legal](AVISO-LEGAL.md).
+É uma biblioteca de módulos ECMAScript em **JavaScript puro**, sem dependências, para o **servidor (Node.js 22 ou superior)** ou o **navegador**. Mantida pela [Yangoo Contabilidade Digital](https://yangoocontabilidadedigital.com/).
+
+> **Ferramenta não oficial.** Projeto independente, sem vínculo com a Receita Federal, o Comitê Gestor do IBS ou o SERPRO. Parte das alíquotas embutidas são **projeções**, e não alíquotas vigentes; todas são rotuladas no resultado. As alíquotas e os dados têm data de corte, **não há compromisso de atualização**, e os resultados podem conter erros. Confira sempre a legislação aplicável na data do fato gerador. Leia o [aviso legal](AVISO-LEGAL.md).
 
 ## Sumário
 
-- [O que o motor faz](#o-que-o-motor-faz)
-- [Versão da calculadora oficial reproduzida](#versão-da-calculadora-oficial-reproduzida)
+- [O que a calculadora faz](#o-que-a-calculadora-faz)
+- [Alíquotas embutidas](#alíquotas-embutidas)
 - [Instalação e uso rápido](#instalação-e-uso-rápido)
-- [Como o cálculo de CBS, IBS e IS funciona](#como-o-cálculo-de-cbs-ibs-e-is-funciona)
+- [Informando as próprias alíquotas](#informando-as-próprias-alíquotas)
+- [Combustíveis: monofasia](#combustíveis-monofasia)
+- [Imposto Seletivo](#imposto-seletivo)
+- [Diferenças em relação à calculadora oficial](#diferenças-em-relação-à-calculadora-oficial)
 - [Como o projeto foi construído](#como-o-projeto-foi-construído)
-- [Como a equivalência é verificada](#como-a-equivalência-é-verificada)
+- [Verificação](#verificação)
 - [Estrutura do projeto](#estrutura-do-projeto)
 - [O que ainda não está coberto](#o-que-ainda-não-está-coberto)
 - [Perguntas frequentes](#perguntas-frequentes)
 - [Documentação](#documentação)
 - [Sobre a Yangoo Contabilidade Digital](#sobre-a-yangoo-contabilidade-digital)
-- [Contribuição, segurança e licença](#contribuição-segurança-e-licença)
+- [Contribuição, alíquotas incorretas e licença](#contribuição-alíquotas-incorretas-e-licença)
 
-## O que o motor faz
+## O que a calculadora faz
 
-| Funcionalidade | Equivalente na calculadora oficial |
+| Funcionalidade | Situação |
 |---|---|
-| Cálculo de CBS, IBS estadual, IBS municipal e Imposto Seletivo por item e por operação, com totais | `POST /calculadora/regime-geral` |
-| Modo de observabilidade: cada item relata o próprio erro, e os totais consideram só os itens calculados | `POST /calculadora/observabilidade/regime-geral` |
-| Memória de cálculo em texto, igual à do original | campo `memoriaCalculo` |
-| Compras governamentais: redutor, valores efetivos por ente e transferência de CBS | grupo `gCompraGov` e `gTribCompraGov` |
-| Suspensão com tributação regular, diferimento, redução de alíquota e alíquotas nominais (cálculo simulado a partir de 2027) | grupos `gTribRegular`, `gDif`, `gRed` |
-| Base de cálculo unificada de NF-e e NFC-e (bases do regime regular, do IS e do Simples Nacional) | `POST /base-calculo/base-calculo-unificada` |
-| Bases de cálculo de mercadorias (IS e CBS/IBS) e de NFS-e, inclusive a base unificada de NFS-e com Simples Nacional, MEI, salão parceiro e locação de imóveis | `POST /base-calculo/*`, `POST /nfse/base-calculo` |
-| CBS e IBS do pedágio, rateados por trecho | `POST /calculadora/pedagio` |
-| Consultas de dados abertos: UF, municípios, CST, classificações tributárias (cClassTrib), NCM, NBS, alíquotas, redutores, transferências, grupos de DF-e e de atores, nomenclatura | `GET /calculadora/dados-abertos/*` (33 consultas) |
-| Geração do grupo de tributação em XML para NF-e, NFC-e, CT-e, CT-e Simplificado, BP-e, BP-e TM e NF3-e | `POST /calculadora/xml/generate` |
-| Contrato JSON idêntico: mesma ordem de campos, mesma formatação de moeda, alíquota e quantidade, mesmas mensagens de erro e códigos (`REG-`, `CAL-`, `VAL-`) | serialização e tratamento de erros da API |
+| CBS, IBS estadual, IBS municipal e Imposto Seletivo por item e por operação, com totais e memória de cálculo | Igual à oficial, com as correções descritas abaixo |
+| Alíquotas de CBS e IBS de 2026 em diante sem informar nada na entrada | Novo: alíquotas oficiais e projeções embutidas |
+| Alíquotas aplicadas a cada item, com situação (`OFICIAL`, `PROJECAO`, `INFORMADA`, `LEI_DO_ENTE`), fundamentação e fonte | Novo |
+| Alíquotas próprias de Estados e Municípios a partir de 2029, quando houver lei do ente registrada | Novo |
+| Monofasia dos combustíveis (cClassTrib 620001 a 620006), com as alíquotas ad rem da CBS da Portaria MF 3.074/2026 | Novo: a oficial responde erro de falta de implementação |
+| Regimes de alíquota fixa da incorporação imobiliária (2,08% e 0,53%) e do parcelamento do solo (3,65%) | Novo: a oficial responde erro de falta de implementação |
+| Alíquota ad valorem do Imposto Seletivo pelo NCM, conforme a MP 1.399/2026 | Novo, a partir de 2027-02-02 |
+| Compras governamentais, suspensão com tributação regular, diferimento e redução de alíquota | Igual à oficial, com correções |
+| Modo de observabilidade, com um erro por item | Igual à oficial |
+| Bases de cálculo de NF-e, NFC-e, NFS-e e mercadorias, inclusive Simples Nacional e MEI | Igual à oficial |
+| CBS e IBS do pedágio, por trecho | Igual à oficial, e calculado também a partir de 2027 |
+| 33 consultas de dados abertos (UF, municípios, CST, cClassTrib, NCM, NBS, alíquotas e outras) | Igual à oficial, com correções |
+| Grupo de tributação em XML para NF-e, NFC-e, CT-e, CT-e Simplificado, BP-e, BP-e TM e NF3-e | Igual à oficial |
+| Contrato JSON da API oficial: mesmos campos, ordem, formatação e códigos de erro (`REG-`, `CAL-`, `VAL-`) | Igual à oficial; as informações novas vêm à parte |
 
 Características técnicas:
 
 - **JavaScript puro (ES2022)**, módulos ECMAScript, tipagem por JSDoc, **zero dependências** em produção e em teste.
-- **Aritmética decimal exata** sobre `BigInt`, com escala, no modelo do `BigDecimal` do Java: nenhum valor de cálculo passa por `Number`.
-- **Regras como dado**: as expressões de cálculo dos tratamentos tributários ficam nos dados e são avaliadas por um avaliador próprio de gramática restrita (sem `eval`).
-- **Funções puras**: o resultado depende só da entrada e dos dados carregados; não há rede nem estado global, e o relógio só é lido na consulta de grupos de DF-e sem data, como no original (e pode ser injetado).
-- **Fonte de dados injetável**: os dados podem vir do disco (Node.js), de `fetch` (navegador) ou de memória.
+- **Aritmética decimal exata** sobre `BigInt`, no modelo do `BigDecimal` do Java: nenhum valor de cálculo passa por `Number`.
+- **Regras como dado**: as expressões de cálculo dos tratamentos tributários ficam nos dados oficiais e são avaliadas por um avaliador próprio de gramática restrita, sem `eval`.
+- **Funções puras e fonte de dados injetável**: disco no Node.js, `fetch` ou memória no navegador.
 
-## Versão da calculadora oficial reproduzida
+## Alíquotas embutidas
 
-| Item | Valor |
-|---|---|
-| Repositório | [ReceitaFederal/calculadora-rtc-regime-regular](https://github.com/ReceitaFederal/calculadora-rtc-regime-regular) |
-| Versão | 1.6.1 |
-| Commit | `150cccbe414d4a5edea703e4f7a424af5aa222c7` |
-| Licença do original | MIT |
-| Banco de dados | reconstruído a partir dos scripts Flyway da mesma revisão (baseline B0001 e migrações V0002 a V0059) |
+Sem alíquota informada, a calculadora usa a tabela abaixo. A partir de 2034, valem as alíquotas de 2033 (LC 214/2025, art. 366).
 
-O motor acompanha essa revisão, e não necessariamente a mais recente. Versões publicadas depois dela (por exemplo, a 1.7.2) ainda não foram incorporadas: mudanças de regra ou de dados nessas versões podem produzir resultados diferentes. A atualização para uma nova versão está prevista no [ROADMAP](ROADMAP.md).
+| Ano | CBS | IBS estadual | IBS municipal | Situação |
+|---|---:|---:|---:|---|
+| 2026 | 0,9% | 0,1% | 0% | Oficial (LC 214/2025, arts. 343 e 346) |
+| 2027 | 11,2% | 0,05% | 0,05% | CBS projetada; IBS oficial (art. 344) |
+| 2028 | 11,2% | 0,05% | 0,05% | CBS projetada; IBS oficial (art. 344) |
+| 2029 | 11,3% | 1,5853% | 0,2847% | Projeção |
+| 2030 | 11,3% | 3,1706% | 0,5694% | Projeção |
+| 2031 | 11,3% | 4,7558% | 0,8542% | Projeção |
+| 2032 | 11,3% | 6,3411% | 1,1389% | Projeção |
+| 2033 | 11,3% | 15,8528% | 2,8472% | Projeção |
+
+Como as projeções são obtidas:
+
+- **CBS**: alíquota de referência de **11,3%** calculada pelo **TCU** (Acórdão 2933/2026), ainda não fixada pelo Senado, menos 0,1 ponto percentual em 2027 e 2028 (art. 347).
+- **IBS**: parcela de **18,7%** estimada pelo **Comitê Gestor do IBS** (Resolução CGIBS 14/2026). Ela é dividida entre Estados (15,8528%) e Municípios (2,8472%) pela participação do ICMS e do ISS na arrecadação de 2025 e aplicada pelas frações da transição: 10%, 20%, 30%, 40% e 100% de 2029 a 2033 (arts. 361 a 365).
+
+A metodologia completa, com as fontes e o cálculo de cada valor, está em [docs/aliquotas.md](docs/aliquotas.md). Uma alíquota com situação `PROJECAO` **não é alíquota vigente**: é uma estimativa para simular a transição e deve ser substituída pela alíquota oficial quando ela for fixada.
+
+Também acompanham o projeto os dados curados da base [dados-reforma-tributaria](https://github.com/yangoocontabilidade/dados-reforma-tributaria): reduções, *cashback*, Simples Nacional, MEI, nanoempreendedor, Imposto Seletivo, regimes específicos, transição, estimativas e fontes, em [dados/reforma](dados/reforma/README.md).
 
 ## Instalação e uso rápido
 
 O pacote ainda não está publicado no npm. Clone o repositório:
 
 ```bash
-git clone https://github.com/yangoocontabilidade/motor-rtc-js.git
-cd motor-rtc-js
+git clone https://github.com/yangoocontabilidade/calculadora-rtc.git
+cd calculadora-rtc
 npm test
 ```
 
 Requisitos: Node.js 22 ou superior. Não há nada a instalar: o projeto não tem dependências.
 
-### Calcular uma operação
+### Calcular uma operação de 2027 sem informar alíquotas
 
 ```js
-import { readFile } from 'node:fs/promises';
-import { carregarDados, criarRepositorio } from 'motor-rtc/dados';
-import { criarFonteArquivos } from 'motor-rtc/dados/arquivos';
-import { calcularTributos, lerOperacaoJson } from 'motor-rtc/operacao';
-import { resultadoParaJson } from 'motor-rtc/contrato';
+import { carregarDados, criarRepositorio } from 'calculadora-rtc/dados';
+import { criarFonteArquivos } from 'calculadora-rtc/dados/arquivos';
+import { calcularOperacao, lerOperacaoJson } from 'calculadora-rtc/operacao';
+import { resultadoParaJson } from 'calculadora-rtc/contrato';
 
 const dados = criarRepositorio(await carregarDados(criarFonteArquivos('./dados')));
 
 const entrada = lerOperacaoJson(JSON.stringify({
   id: 'exemplo',
   versao: '1.0.0',
-  dhFatoGerador: '2026-01-01T09:50:05-03:00',
+  dhFatoGerador: '2027-03-10T10:00:00-03:00',
   municipio: 4314902,
   uf: 'RS',
-  itens: [{ numero: 1, ncm: '24021000', cst: '000', cClassTrib: '000001', baseCalculo: 200 }],
+  itens: [{ numero: 1, ncm: '84713012', cst: '000', cClassTrib: '000001', baseCalculo: 1000 }],
 }));
 
-const resultado = calcularTributos(entrada, { dados });
+const { resultado, aliquotasAplicadas, avisoDadosSimulados } = calcularOperacao(entrada, { dados });
 console.log(resultadoParaJson(resultado));
-// {"objetos":[{"nObj":1,"tribCalc":{"IBSCBS":{"CST":"000","cClassTrib":"000001",
-//   "gIBSCBS":{"vBC":"200.00","gIBSUF":{"pIBSUF":"0.10","vIBSUF":"0.20", ...
+// ..."gIBSUF":{"pIBSUF":"0.05","vIBSUF":"0.50"...},"gIBSMun":{"pIBSMun":"0.05","vIBSMun":"0.50"...},
+// "vIBS":"1.00","gCBS":{"pCBS":"11.20","vCBS":"112.00"...},"calculoSimulado":true
 ```
 
-Em 2026, ano de teste da reforma, a CBS é de 0,9% e o IBS estadual de 0,1%; a base de 200,00 gera CBS de 1,80 e IBS estadual de 0,20.
+O resultado mantém o formato da API oficial. As alíquotas usadas vêm à parte, em `aliquotasAplicadas`:
 
-### Outros usos
+```json
+[{
+  "nObj": 1,
+  "cbs": { "valor": "11.2", "situacao": "PROJECAO", "fundamentacao": "Referência de 11,3% calculada pelo TCU, menos 0,1 p.p. (LC 214/2025, art. 347)", "fonte": "https://legis.senado.gov.br/..." },
+  "ibsEstadual": { "valor": "0.05", "situacao": "OFICIAL", "fundamentacao": "LC 214/2025, art. 344", "fonte": "https://www.planalto.gov.br/..." },
+  "ibsMunicipal": { "valor": "0.05", "situacao": "OFICIAL", "fundamentacao": "LC 214/2025, art. 344", "fonte": "https://www.planalto.gov.br/..." },
+  "impostoSeletivo": null,
+  "monofasia": null
+}]
+```
 
-```js
-import { calcularBaseUnificada } from 'motor-rtc/bases';
-import { calcularPedagioDaEntrada } from 'motor-rtc/pedagio';
-import { criarServicoDeDadosAbertos, consultarDadosAbertos } from 'motor-rtc/dados-abertos';
-import { gerarXmlDoResultado } from 'motor-rtc/xml';
-import { paraRespostaDeErro } from 'motor-rtc/erros';
+A mesma operação em 2033 resulta em CBS de 113,00, IBS estadual de 158,53 e IBS municipal de 28,47. Item calculado com alíquota projetada ou informada sai com `calculoSimulado: true`.
 
-const base = calcularBaseUnificada({ anoFatoGerador: 2027, tipoDocumento: 55, natureza: 'bem', vProd: '1000.00', vDesc: '50.00' });
+Bases de cálculo, pedágio, dados abertos, XML e uso no navegador estão em [docs/uso.md](docs/uso.md).
 
-const consultas = criarServicoDeDadosAbertos(dados);
-const { corpo } = consultarDadosAbertos(consultas, '/classificacoes-tributarias/cbs-ibs/class-trib/000001', { data: '2027-01-01' });
+## Informando as próprias alíquotas
 
-const xml = gerarXmlDoResultado(resultado, 'nfe');
+Qualquer alíquota que não esteja definitivamente fixada pode ser informada na entrada e prevalece sobre a embutida. As alíquotas de CBS e IBS vão em `aliquotasNominais`, em pontos percentuais, e cada componente é independente:
 
-try {
-  calcularTributos(entrada, { dados });
-} catch (erro) {
-  // Mesmo corpo de erro da API oficial: type, title, status, detail e timestamp.
-  console.log(paraRespostaDeErro(erro, { baseUrl: 'https://exemplo', instante: new Date() }));
+```json
+{ "numero": 1, "cst": "000", "cClassTrib": "000001", "baseCalculo": 1000, "aliquotasNominais": { "cbs": "8.8" } }
+```
+
+No exemplo, a CBS é calculada a 8,8% e o IBS continua com as alíquotas embutidas. O componente informado sai com situação `INFORMADA` em `aliquotasAplicadas`, e a operação recebe o aviso 6 (cálculo com alíquotas informadas). Até 2026 as alíquotas são as oficiais, e `aliquotasNominais` é recusado, como na calculadora oficial.
+
+Leis de Estados e Municípios que fixem alíquota própria de IBS a partir de 2029 podem ser registradas em `dados/aliquotas-proprias.json` e são aplicadas com situação `LEI_DO_ENTE` (ver [docs/aliquotas.md](docs/aliquotas.md)).
+
+## Combustíveis: monofasia
+
+Os itens com tributação monofásica (CST 620, cClassTrib 620001 a 620006) informam o combustível no grupo `combustivel`:
+
+```json
+{
+  "numero": 1, "ncm": "27101259", "cst": "620", "cClassTrib": "620001",
+  "baseCalculo": 6000, "quantidade": 1000, "unidade": "L",
+  "combustivel": { "codigo": "GASOLINA" }
 }
 ```
 
-Mais exemplos em [docs/uso.md](docs/uso.md).
-
-## Como o cálculo de CBS, IBS e IS funciona
-
-Resumo do que o motor reproduz; o detalhamento está em [docs/calculo.md](docs/calculo.md).
-
-1. **Validação da operação**: UF, município, data do fato gerador e tipo de documento fiscal (`tpDoc`).
-2. **Preparação do item**: base de cálculo (informada ou montada por componentes como valor do produto, frete, descontos, ICMS e PIS/COFINS, conforme o ano), NCM ou NBS, CST e cClassTrib, alíquotas nominais.
-3. **Classificação tributária e tratamento**: o cClassTrib vigente na data aponta para um tratamento tributário, que traz as expressões de cálculo.
-4. **Imposto Seletivo**, quando há: base, alíquota ad valorem e ad rem, valor devido.
-5. **CBS, IBS estadual e IBS municipal**: para cada tributo, o motor avalia em sequência as expressões de alíquota, alíquota efetiva, base de cálculo, tributo calculado, tributo devido e diferimento. Exemplos reais dos dados:
-   - alíquota efetiva: `aliquota*(1-percentualReducao)*(1-pRedutorCompraGov/100)`
-   - base: `baseCalculoInformada-impostoSeletivoInformado+impostoSeletivoCalculado`
-   - tributo calculado: `baseCalculo*aliquotaEfetiva`
-6. **Compras governamentais**: redutor por ente e transferência da CBS (0% até 2028; 10%, 20%, 30% e 40% de 2029 a 2032; 100% a partir de 2033, conforme os dados oficiais).
-7. **Totais**: somados com a precisão interna e arredondados uma única vez na saída.
-
-### Alíquotas de CBS e IBS
-
-| Período | Origem da alíquota |
+| Tributo | Regra aplicada |
 |---|---|
-| 2026 (ano de teste) | Alíquotas de referência dos dados oficiais: CBS 0,9%, IBS estadual 0,1%, IBS municipal 0% |
-| A partir de 2027 | Os dados oficiais não trazem alíquota de referência; o cálculo usa as **alíquotas nominais** informadas na entrada e o resultado é marcado como **cálculo simulado** |
+| CBS | Alíquota ad rem da Portaria MF 3.074/2026, a partir de 2027-01-08: gasolina R$ 0,7925/L, etanol anidro R$ 0,1922/L, diesel R$ 0,3515/L, biodiesel R$ 0,1480/L, GLP R$ 0,1677/kg, etanol hidratado R$ 0,1922/L, querosene de aviação R$ 0,0712/L e óleo combustível R$ 0,3403/kg |
+| IBS em 2027 e 2028 | 0,05% estadual e 0,05% municipal sobre o valor da operação, na etapa em que a CBS é cobrada (LC 214/2025, art. 344, parágrafo único, III) |
+| IBS a partir de 2029 | Alíquota ad rem informada em `combustivel.adRemIbs`, porque ainda não foi fixada nem estimada oficialmente |
 
-Cada classificação tributária tem um tipo de alíquota (padrão, uniforme nacional, uniforme setorial, fixa, combinada ad valorem e ad rem, ou sem alíquota) e, quando aplicável, um percentual de redução por tributo, como as reduções de 30%, 60% e 100% previstas na LC 214/2025.
+No exemplo, a CBS é de 792,50 (1.000 L × 0,7925) e o IBS, de 6,00 (0,10% de 6.000). As alíquotas da CBS podem ser substituídas por `adRemCbs` e `adRemCbsBiocombustivel`. Nas operações com mistura (620002, 620004 a 620006), o percentual de biocombustível é informado em `percentualBiocombustivel`. Os detalhes estão em [docs/aliquotas.md](docs/aliquotas.md#monofasia-dos-combustíveis).
 
-### Precisão numérica
+## Imposto Seletivo
 
-A calculadora oficial usa `BigDecimal` com escala interna de 8 casas e arredondamento bancário (*half even*); divisões em expressões usam 34 dígitos significativos. A apresentação arredonda moeda para 2 casas, alíquota para 2 a 4 casas e quantidade para inteiro ou 4 casas. O motor reproduz todas essas regras, inclusive a forma textual dos números na memória de cálculo (por exemplo `0E-8`). Detalhes em [docs/precisao.md](docs/precisao.md).
+Quando o item traz o grupo `impostoSeletivo` e não informa a alíquota, a alíquota ad valorem é obtida pelo NCM, conforme os Anexos IV e V da **MP 1.399/2026**, para fatos geradores a partir de 2027-02-02: bebidas açucaradas, cervejas, vinhos, destilados, produtos fumígenos, aeronaves e embarcações. NCM cuja alíquota depende de dado que o código não traz (teor alcoólico, destaque Ex, características de veículos) continua exigindo a alíquota informada. A situação `MP_EFEITOS_FUTUROS` indica que a medida provisória ainda pode ser alterada ou perder a eficácia.
+
+## Diferenças em relação à calculadora oficial
+
+A calculadora-rtc mantém o comportamento da calculadora oficial 1.6.1 em tudo o que não é defeito, e a regressão oficial de 262 itens continua idêntica. As diferenças são:
+
+| Ponto | Calculadora oficial 1.6.1 | calculadora-rtc |
+|---|---|---|
+| Alíquotas a partir de 2027 | Exigidas na entrada | Embutidas, com projeção rotulada; as informadas prevalecem |
+| Diferimento | Valor diferido deduzido duas vezes do tributo devido | Deduzido uma vez |
+| Base de CBS e IBS negativa | Vira zero sem aviso | Erro de validação com o valor apurado |
+| Base por componentes com Imposto Seletivo | Base de CBS e IBS sem o valor da mercadoria | Derivada dos componentes |
+| Monofasia dos combustíveis | Erro de falta de implementação | Calculada |
+| Incorporação imobiliária e parcelamento do solo | Erro de falta de implementação | Calculados pela alíquota fixa da LC 214/2025 |
+| Imposto Seletivo | Alíquotas anuladas nos dados; só com alíquota informada | Pelo NCM, conforme a MP 1.399/2026, a partir de 2027-02-02 |
+| Pedágio a partir de 2027 | Erro de alíquota não encontrada | Calculado com as alíquotas embutidas |
+| Aviso de dados simulados | Sempre 6 a partir de 2027 | Casos 1 a 6, conforme a documentação oficial |
+| Validações do item | CST e cClassTrib só conferidos com NCM ou NBS; quantidade só com IS; número de item repetido aceito | Aplicadas a todo item |
+| Compra governamental e tributação regular | Falham ou se perdem quando um tributo não é calculado | Consolidadas com os tributos calculados |
+| Erros CAL-012, CAL-008 e entradas inválidas de dados abertos e XML | Erro interno (500) | Erro de negócio ou de entrada, com mensagem |
+| Data e hora com fração de segundo | Recusada | Aceita |
+
+A lista completa, com o trecho do código oficial e o efeito de cada ponto, está em [docs/achados.md](docs/achados.md).
 
 ## Como o projeto foi construído
 
-O motor não foi construído comparando respostas com a calculadora oficial em funcionamento: a calculadora oficial em Java (Spring Boot, SQLite, Flyway e expressões JEXL) **nem chegou a ser executada**. Primeiro foi feita uma **[auditoria completa do projeto oficial](https://github.com/yangoocontabilidade/auditoria-rtc-regime-regular)**, em várias etapas, com a leitura do código-fonte, dos scripts SQL e dos testes, e tudo foi documentado. Com base nessa documentação, a calculadora foi recriada em JavaScript. Só então os resultados do motor foram comparados com os gabaritos do repositório oficial, e bateram.
+1. **Auditoria.** O código-fonte, os scripts SQL e os testes da calculadora oficial 1.6.1 foram lidos integralmente e documentados, sem executar a calculadora Java. A auditoria está publicada em [auditoria-rtc-regime-regular](https://github.com/yangoocontabilidade/auditoria-rtc-regime-regular).
+2. **Reimplementação fiel.** Com base na auditoria, a calculadora foi recriada em JavaScript no [motor-rtc](https://github.com/yangoocontabilidade/motor-rtc-js), que reproduz inclusive os defeitos e confere com todos os gabaritos do repositório oficial.
+3. **Correções e implementações.** A calculadora-rtc parte do motor-rtc e corrige cada defeito documentado, com o teste que demonstra a correção e a referência ao comportamento oficial.
+4. **Alíquotas.** As alíquotas foram levantadas nas fontes primárias (LC 214/2025, TCU, CGIBS, MP 1.399/2026 e Portaria MF 3.074/2026) e embutidas com a metodologia documentada.
 
-Em linhas gerais:
+O método está descrito em [docs/engenharia-reversa.md](docs/engenharia-reversa.md).
 
-1. **Leitura integral do original**: código de cálculo, serviços, modelos de entrada e saída, serializadores, tratamento de erros e os scripts SQL das migrações.
-2. **Especificação antes do código**: cada fórmula, regra de arredondamento, consulta SQL e mensagem de erro foi descrita com a evidência no código Java, antes de ser implementada.
-3. **Dados reconstruídos**: os scripts SQL oficiais foram aplicados, na ordem do Flyway, num SQLite temporário, e o estado final de cada uma das 54 tabelas virou um arquivo JSON (ver [docs/dados.md](docs/dados.md)).
-4. **Implementação por camadas**, do mais simples ao mais composto: aritmética decimal, dados, avaliador de expressões, cálculo de um tributo, operação, contrato, bases, pedágio, dados abertos e XML.
-5. **Verificação contra oráculos do repositório oficial**: os valores esperados escritos nos testes Java e os arquivos de saída esperada servem apenas de gabarito, nunca de fonte para escrever o cálculo.
+## Verificação
 
-Onde a calculadora oficial tem comportamento questionável ou indeterminado (por exemplo, processamento paralelo de itens, ordem de avisos, mensagens com formato inválido), o motor reproduz o comportamento observável e documenta a escolha. A metodologia completa está em [docs/engenharia-reversa.md](docs/engenharia-reversa.md). A auditoria completa da calculadora oficial, com o inventário dos arquivos, as fórmulas, as regras, os achados e a rastreabilidade, está publicada como um repositório próprio: [auditoria-rtc-regime-regular](https://github.com/yangoocontabilidade/auditoria-rtc-regime-regular).
+A suíte tem **1.943 testes** (`node --test`), todos passando, entre eles:
 
-## Como a equivalência é verificada
+- a **regressão oficial de 262 itens**, que continua produzindo JSON idêntico ao gabarito oficial, caractere por caractere, inclusive os 738 textos de memória de cálculo;
+- os **valores esperados** extraídos dos testes Java oficiais e os testes de controlador oficiais refeitos na calculadora;
+- o **XML** dos 7 documentos fiscais, idêntico aos exemplos oficiais;
+- testes de cada correção, que registram o comportamento oficial e o corrigido;
+- testes das alíquotas, que recalculam as projeções a partir das premissas.
 
-A suíte tem **1.886 testes** (`node --test`), todos passando. Entre eles:
-
-- **Regressão oficial de 262 itens**: a entrada de teste do repositório oficial, com 262 itens de classificações variadas, produz um JSON idêntico ao gabarito oficial, caractere por caractere, inclusive a ordem dos campos e os 738 textos de memória de cálculo.
-- **851 valores esperados** extraídos dos testes Java oficiais (cálculo por classificação, compras governamentais, totais, bases, pedágio e consultas).
-- **Testes de controlador oficiais executados no motor**: os arquivos de teste Java das bases de cálculo e dos dados abertos são lidos e cada requisição é refeita no motor com as mesmas expectativas.
-- **XML** dos 7 documentos fiscais idêntico aos exemplos oficiais.
-- **14 deduções manuais** de casos-limite de arredondamento e precisão, recalculadas pelo próprio módulo numérico.
-
-Os testes que comparam com os arquivos do repositório oficial precisam de um clone local dele:
+Os testes que comparam com o repositório oficial precisam de um clone local dele:
 
 ```bash
 git clone https://github.com/ReceitaFederal/calculadora-rtc-regime-regular ../calculadora-oficial
@@ -195,82 +231,84 @@ Sem a variável, esses testes são pulados e o restante roda normalmente. Mais e
 ## Estrutura do projeto
 
 ```
-motor-rtc/
+calculadora-rtc/
 ├── src/
 │   ├── numerico/       Decimal exato, política de arredondamento, leitura de JSON decimal
 │   ├── expressoes/     analisador e avaliador das expressões de cálculo
+│   ├── aliquotas/      alíquotas embutidas, Imposto Seletivo, alíquota fixa e monofasia
 │   ├── dados/          carga dos dados fiscais e consultas com vigência
 │   ├── calculo/        cálculo de um tributo (CBS, IBS, IS) e memória de cálculo
 │   ├── operacao/       item, operação, totais, observabilidade e validação da entrada
 │   ├── contrato/       serialização do resultado no formato JSON oficial
 │   ├── erros/          catálogo de erros e respostas no formato da API
-│   ├── validacao/      validador de estrutura (equivalente às anotações de validação)
+│   ├── validacao/      validador de estrutura
 │   ├── bases/          bases de cálculo unificadas, de mercadorias e de NFS-e
 │   ├── pedagio/        CBS e IBS do pedágio
 │   ├── dados-abertos/  consultas de dados abertos
 │   └── xml/            geração do grupo de tributação em XML
-├── dados/              tabelas fiscais em JSON, manifesto com hashes e aviso de procedência
-├── ferramentas/        gerador dos dados a partir dos scripts SQL oficiais
+├── dados/              tabelas fiscais oficiais, alíquotas embutidas e base de dados da reforma
+├── ferramentas/        gerador das tabelas a partir dos scripts SQL oficiais
 ├── test/               testes por módulo e corpus de verificação
 └── docs/               documentação técnica
 ```
 
-Cada pasta está descrita em [docs/arquitetura.md](docs/arquitetura.md).
-
 ## O que ainda não está coberto
 
-- Validação de XML contra os XSD oficiais (o motor gera o XML, mas não o valida).
-- Consultas de NFS-e sobre indicador de operação e locais de fornecimento e incidência.
-- Funcionalidades que a própria calculadora oficial 1.6.1 não implementa (monofasia alcançável, créditos presumidos, ajuste de competência, Zona Franca de Manaus, entre outras), que lá terminam em erro de falta de implementação.
+- Alíquotas ad rem do IBS sobre combustíveis a partir de 2029 e alíquotas próprias de Estados e Municípios: dependem de atos ainda não publicados e devem ser informadas.
+- Classificações que continuam sem cálculo definido: 620007 e as séries 800, 810, 811 e 830001 (transferências, ajustes e estornos), que respondem erro de falta de implementação.
+- Créditos presumidos, ajuste de competência, estorno de crédito e Zona Franca de Manaus.
+- Validação de XML contra os XSD oficiais.
 - Versões da calculadora oficial posteriores à 1.6.1.
 
-A lista completa e o planejamento estão no [ROADMAP](ROADMAP.md) e em [docs/limitacoes.md](docs/limitacoes.md).
+A lista completa está em [docs/limitacoes.md](docs/limitacoes.md) e o planejamento, no [ROADMAP](ROADMAP.md).
 
 ## Perguntas frequentes
 
-**O motor-rtc é a calculadora oficial da Receita Federal?**
-Não. É uma reimplementação independente em JavaScript que reproduz os resultados da calculadora oficial do regime regular, versão 1.6.1.
+**A calculadora-rtc é a calculadora oficial da Receita Federal?**
+Não. É um projeto independente, baseado na calculadora oficial do regime regular 1.6.1, que corrige defeitos, implementa o que falta e embute alíquotas.
 
-**Ele calcula o Simples Nacional?**
-O motor calcula a tributação do regime regular. Para optantes do Simples Nacional, ele monta as bases de cálculo previstas pela calculadora oficial, inclusive a base do Simples Nacional na NF-e e na NFS-e e o tratamento do regime de apuração de IBS e CBS do optante (a opção híbrida, ou Simples Nacional híbrido, em que IBS e CBS são apurados fora do Simples). O cálculo do DAS e do PGDAS-D não faz parte do escopo.
+**Preciso informar as alíquotas de CBS e IBS?**
+Não. Para qualquer data a partir de 2026, a calculadora usa as alíquotas oficiais e, onde ainda não há alíquota fixada, as projeções documentadas. Informar é opcional e serve para simular outro cenário ou aplicar uma alíquota publicada depois da data de corte.
 
-**Posso usar no navegador?**
-Sim. O núcleo não usa APIs do Node.js; só o leitor de arquivos de dados (`motor-rtc/dados/arquivos`) é específico do servidor. No navegador, carregue os JSON de `dados/` com `fetch` e use `criarFonteEmMemoria`.
-
-**Por que JavaScript e não chamar a API oficial?**
-Para calcular sem rede e sem servidor, embutir o cálculo em aplicações web e sistemas de emissão, e ter um código pequeno e auditável. O cálculo é determinístico e roda localmente.
+**As alíquotas de 2027 em diante são as que serão cobradas?**
+Não necessariamente. A CBS de 2027 em diante e o IBS de 2029 em diante são projeções baseadas nos cálculos do TCU e do Comitê Gestor do IBS. As alíquotas efetivas dependem de atos ainda não publicados, e cada item informa a situação da alíquota usada.
 
 **Os valores batem com a calculadora oficial?**
-Para a versão 1.6.1, sim, nos casos verificados: a regressão oficial de 262 itens sai idêntica e todos os valores esperados dos testes oficiais conferem. O motor foi escrito a partir da auditoria do código oficial, sem executar a calculadora Java, e só depois comparado com os gabaritos do repositório oficial.
+Nos casos em que a oficial funciona sem defeito, sim: a regressão oficial de 262 itens sai idêntica. Nos pontos listados em [Diferenças em relação à calculadora oficial](#diferenças-em-relação-à-calculadora-oficial), a calculadora-rtc dá o resultado corrigido. Para reproduzir a oficial inclusive nos defeitos, use o [motor-rtc](https://github.com/yangoocontabilidade/motor-rtc-js).
 
-**Quais anos o motor cobre?**
-Os que a calculadora oficial cobre: 2026 com as alíquotas de teste e, a partir de 2027, com alíquotas nominais informadas na entrada (cálculo simulado), seguindo as vigências dos dados oficiais.
+**Ela calcula o Simples Nacional?**
+Calcula a tributação do regime regular e monta as bases de cálculo previstas pela calculadora oficial para optantes do Simples Nacional, inclusive o regime de apuração de IBS e CBS fora do Simples (opção híbrida). O cálculo do DAS e do PGDAS-D não faz parte do escopo; os dados das faixas futuras do Simples Nacional acompanham o projeto em [dados/reforma](dados/reforma/README.md).
+
+**Posso usar no navegador?**
+Sim. O núcleo não usa APIs do Node.js; só o leitor de arquivos (`calculadora-rtc/dados/arquivos`) é específico do servidor. No navegador, carregue os JSON de `dados/` com `fetch` e use `criarFonteEmMemoria`.
+
+**Encontrei uma alíquota errada ou desatualizada. O que faço?**
+Abra uma [issue](https://github.com/yangoocontabilidade/calculadora-rtc/issues/new/choose) com o modelo de alíquota incorreta e a fonte primária (lei, ato ou publicação oficial). Enquanto isso, informe a alíquota correta na entrada.
 
 ## Documentação
 
 | Documento | Conteúdo |
 |---|---|
-| [docs/arquitetura.md](docs/arquitetura.md) | Módulos, dependências entre eles e decisões de projeto |
-| [docs/calculo.md](docs/calculo.md) | Fórmulas de CBS, IBS e IS, alíquotas, compras governamentais, diferimento |
-| [docs/precisao.md](docs/precisao.md) | Aritmética decimal, arredondamento e formatação |
-| [docs/dados.md](docs/dados.md) | Origem, geração e formato dos dados fiscais |
-| [docs/contrato.md](docs/contrato.md) | Entrada, saída JSON, validação e erros |
+| [docs/aliquotas.md](docs/aliquotas.md) | Alíquotas embutidas, metodologia das projeções, monofasia, Imposto Seletivo e alíquota fixa |
 | [docs/uso.md](docs/uso.md) | Exemplos de uso de cada módulo |
-| [docs/engenharia-reversa.md](docs/engenharia-reversa.md) | Como o comportamento da calculadora oficial foi obtido, etapa por etapa |
-| [docs/achados.md](docs/achados.md) | Comportamentos notáveis da calculadora oficial e como o motor os trata |
+| [docs/contrato.md](docs/contrato.md) | Entrada, saída JSON, alíquotas aplicadas, validação e erros |
+| [docs/calculo.md](docs/calculo.md) | Fórmulas de CBS, IBS e IS, compras governamentais, diferimento, bases e pedágio |
+| [docs/achados.md](docs/achados.md) | Comportamentos da calculadora oficial e o tratamento de cada um na calculadora-rtc |
 | [docs/decisoes.md](docs/decisoes.md) | Decisões de projeto, com as alternativas consideradas |
+| [docs/dados.md](docs/dados.md) | Origem, geração e formato dos dados |
+| [docs/precisao.md](docs/precisao.md) | Aritmética decimal, arredondamento e formatação |
+| [docs/arquitetura.md](docs/arquitetura.md) | Módulos e dependências entre eles |
+| [docs/engenharia-reversa.md](docs/engenharia-reversa.md) | Como o comportamento da calculadora oficial foi obtido |
 | [docs/divergencias-da-documentacao-oficial.md](docs/divergencias-da-documentacao-oficial.md) | Pontos em que a documentação oficial e o código Java discordam |
 | [docs/verificacao.md](docs/verificacao.md) | Testes, corpus de verificação e deduções manuais |
 | [docs/limitacoes.md](docs/limitacoes.md) | O que não está coberto e pontos não confirmados |
-| [docs/glossario.md](docs/glossario.md) | Siglas e termos da reforma tributária usados no código |
-
-Ao longo do código, "original" designa a calculadora oficial na versão 1.6.1.
+| [docs/glossario.md](docs/glossario.md) | Siglas e termos da reforma tributária |
 
 ## Sobre a Yangoo Contabilidade Digital
 
-O motor-rtc é mantido pela [Yangoo Contabilidade Digital](https://yangoocontabilidadedigital.com/), contabilidade digital, consultiva e com atendimento humano, especializada em negócios digitais, prestadores de serviços, mercado criativo, tecnologia e inovação. Com matriz em Itapema/SC e filiais em Botucatu/SP e Brasília/DF, atende empresas em todo o Brasil e negócios com operações no exterior.
+A calculadora-rtc é mantida pela [Yangoo Contabilidade Digital](https://yangoocontabilidadedigital.com/), contabilidade digital, consultiva e com atendimento humano, especializada em negócios digitais, prestadores de serviços, mercado criativo, tecnologia e inovação. Com matriz em Itapema/SC e filiais em Botucatu/SP e Brasília/DF, atende empresas em todo o Brasil e negócios com operações no exterior.
 
-A Yangoo acompanha a transição da Reforma Tributária do Consumo de 2026 a 2033: IBS e CBS, Imposto Seletivo, o modelo híbrido de IBS e CBS no Simples Nacional, as mudanças nas notas fiscais e o *split payment*. Este motor e o estudo técnico da calculadora oficial fazem parte desse trabalho.
+A Yangoo acompanha a transição da Reforma Tributária do Consumo de 2026 a 2033: IBS e CBS, Imposto Seletivo, o modelo híbrido de IBS e CBS no Simples Nacional, as mudanças nas notas fiscais e o *split payment*. Esta calculadora, o [motor-rtc](https://github.com/yangoocontabilidade/motor-rtc-js), a [auditoria da calculadora oficial](https://github.com/yangoocontabilidade/auditoria-rtc-regime-regular) e a base [dados-reforma-tributaria](https://github.com/yangoocontabilidade/dados-reforma-tributaria) fazem parte desse trabalho.
 
 | Canal | Endereço |
 |---|---|
@@ -281,8 +319,9 @@ A Yangoo acompanha a transição da Reforma Tributária do Consumo de 2026 a 203
 | YouTube | [Yangoo Contabilidade Digital](https://www.youtube.com/@yangoocontabilidadedigital) |
 | X | [@yangoo_oficial](https://x.com/yangoo_oficial) |
 
-## Contribuição, segurança e licença
+## Contribuição, alíquotas incorretas e licença
 
+- Alíquota errada ou desatualizada: abra uma [issue](https://github.com/yangoocontabilidade/calculadora-rtc/issues/new/choose) com a fonte primária. O relato não gera obrigação de correção nem prazo.
 - Como contribuir: [CONTRIBUTING.md](CONTRIBUTING.md)
 - Código de conduta: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
 - Segurança: [SECURITY.md](SECURITY.md)
@@ -290,4 +329,4 @@ A Yangoo acompanha a transição da Reforma Tributária do Consumo de 2026 a 203
 - Histórico de mudanças: [CHANGELOG.md](CHANGELOG.md)
 - Planejamento: [ROADMAP.md](ROADMAP.md)
 
-Licença [MIT](LICENSE). Antes de usar, leia o [aviso legal](AVISO-LEGAL.md): o motor não é oficial e é fornecido sem garantia de atualização ou de ausência de erros. Os dados fiscais em `dados/` derivam do repositório oficial da Receita Federal, também sob MIT; a procedência e a licença original estão em [dados/NOTICE.md](dados/NOTICE.md) e em [NOTICE](NOTICE).
+Licença [MIT](LICENSE). Antes de usar, leia o [aviso legal](AVISO-LEGAL.md): a calculadora não é oficial, parte das alíquotas são projeções, e ela é fornecida sem garantia de atualização ou de ausência de erros. A procedência dos dados e as licenças de origem estão em [NOTICE](NOTICE) e em [dados/NOTICE.md](dados/NOTICE.md).

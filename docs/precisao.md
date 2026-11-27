@@ -1,6 +1,6 @@
 # Precisão numérica
 
-A calculadora oficial calcula com `BigDecimal` do Java. O motor reproduz esse modelo com o tipo `Decimal` (`src/numerico/decimal.js`): um inteiro `BigInt` e uma escala (número de casas decimais). A escala acompanha cada valor porque ela aparece no resultado, por exemplo na memória de cálculo.
+A calculadora oficial calcula com `BigDecimal` do Java. A calculadora reproduz esse modelo com o tipo `Decimal` (`src/numerico/decimal.js`): um inteiro `BigInt` e uma escala (número de casas decimais). A escala acompanha cada valor porque ela aparece no resultado, por exemplo na memória de cálculo.
 
 ## Regras
 

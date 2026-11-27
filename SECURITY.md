@@ -2,7 +2,7 @@
 
 ## Versões com suporte
 
-Apenas a versão mais recente do motor recebe correções de segurança.
+Correções de segurança, quando feitas, são publicadas na versão mais recente.
 
 | Versão | Suporte |
 |---|---|
@@ -16,7 +16,7 @@ Inclua, se possível:
 
 - descrição do problema e do impacto;
 - passos ou entrada para reproduzir;
-- versão do motor e do Node.js ou navegador.
+- versão da calculadora e do Node.js ou navegador.
 
 Procuramos confirmar o recebimento em até 7 dias e manter quem relatou informado sobre a análise. Depois de publicada a correção, o relato pode ser divulgado com crédito a quem o fez, se essa pessoa desejar.
 
@@ -29,8 +29,8 @@ Não há vulnerabilidades conhecidas. Use este canal se encontrar um problema do
 - Leitura de arquivos fora da pasta de dados pela fonte de arquivos.
 - Comprometimento da integridade dos dados distribuídos (o manifesto em `dados/MANIFESTO.json` traz o SHA-256 de cada arquivo).
 
-Divergências de cálculo em relação à calculadora oficial não são vulnerabilidades: relate-as como issue comum, com o modelo de divergência.
+Erros de cálculo e alíquotas incorretas não são vulnerabilidades: relate-os como issue comum, com o modelo correspondente.
 
 ## Uso dos resultados
 
-O motor reproduz a calculadora oficial, mas seus resultados não têm valor oficial. Quem o integra em sistemas de emissão de documentos fiscais é responsável por validar os resultados com os canais oficiais.
+A calculadora não é oficial, e parte das alíquotas embutidas são projeções. Quem a integra em sistemas de emissão de documentos fiscais é responsável por validar os resultados com os canais oficiais (ver o [aviso legal](AVISO-LEGAL.md)).

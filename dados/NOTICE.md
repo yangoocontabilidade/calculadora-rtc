@@ -10,6 +10,21 @@ Os arquivos desta pasta derivam do banco de dados da calculadora oficial do regi
 
 Os dados foram reorganizados em arquivos JSON por tabela. Os valores decimais são gravados como texto e as datas como texto ISO. Os scripts de origem não foram alterados.
 
+Essas tabelas são as listadas em `MANIFESTO.json`, que registra o SHA-256 e a contagem de linhas de cada uma.
+
+## Arquivos que não derivam do repositório oficial
+
+| Arquivo | Conteúdo | Fontes |
+|---|---|---|
+| `aliquotas-gerais.json` | Alíquotas de CBS, IBS estadual e IBS municipal por ano, oficiais e projetadas, com a metodologia | LC 214/2025; Acórdão TCU 2933/2026; Resolução CGIBS 14/2026 |
+| `aliquotas-proprias.json` | Alíquotas de IBS fixadas por lei de Estados e Municípios (vazio na data de corte) | Leis dos entes, quando registradas |
+| `imposto-seletivo-automatico.json` | Alíquotas ad valorem do Imposto Seletivo por NCM | MP 1.399/2026, Anexos IV e V |
+| `regimes-aliquota-fixa.json` | Montantes fixos da incorporação imobiliária e do parcelamento do solo | LC 214/2025, arts. 485 e 486 |
+| `monofasia-combustiveis.json` | Alíquotas ad rem da CBS por combustível e regra do IBS em 2027 e 2028 | Portaria MF 3.074/2026; LC 214/2025, art. 344 |
+| `reforma/` | Dados curados da Reforma Tributária do Consumo | Base dados-reforma-tributaria (https://github.com/yangoocontabilidade/dados-reforma-tributaria), da Yangoo Contabilidade Digital, sob licença MIT |
+
+Esses arquivos são da calculadora-rtc, sob a licença MIT do projeto. Os endereços das fontes estão em cada arquivo. Os textos normativos citados são atos oficiais, não sujeitos a direitos autorais (Lei 9.610/1998, art. 8º, IV).
+
 ## Licença do projeto oficial
 
 MIT License

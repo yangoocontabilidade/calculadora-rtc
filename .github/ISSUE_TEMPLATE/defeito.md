@@ -1,6 +1,6 @@
 ---
 name: Defeito
-about: Erro, falha ou comportamento inesperado que não é divergência de cálculo
+about: Falha ou comportamento inesperado que não é erro de cálculo nem de alíquota
 labels: defeito
 ---
 
@@ -13,5 +13,5 @@ labels: defeito
 **Como reproduzir**
 
 **Ambiente**
-- Versão do motor:
+- Versão da calculadora:
 - Node.js ou navegador:

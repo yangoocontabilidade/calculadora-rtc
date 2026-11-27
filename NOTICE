@@ -1,21 +1,31 @@
-motor-rtc
-Copyright (c) 2026 Yangoo Contabilidade Digital e contribuidores do motor-rtc
+calculadora-rtc
+Copyright (c) 2026 Yangoo Contabilidade Digital e contribuidores da calculadora-rtc e do motor-rtc
 Licenciado sob a licença MIT (ver LICENSE).
 
-Este projeto reproduz o comportamento da calculadora oficial do regime regular da
-Reforma Tributária do Consumo:
+Este projeto deriva do motor-rtc, reimplementação em JavaScript da calculadora
+oficial do regime regular da Reforma Tributária do Consumo:
 
-  Repositório: https://github.com/ReceitaFederal/calculadora-rtc-regime-regular
+  motor-rtc: https://github.com/yangoocontabilidade/motor-rtc-js
+  Copyright (c) 2026 Yangoo Contabilidade Digital e contribuidores do motor-rtc
+  Licença: MIT
+
+  Calculadora oficial: https://github.com/ReceitaFederal/calculadora-rtc-regime-regular
   Versão: 1.6.1
   Commit: 150cccbe414d4a5edea703e4f7a424af5aa222c7
   Copyright (c) 2026 Receita Federal do Brasil
   Licença: MIT
 
-Os arquivos da pasta dados/ derivam dos scripts SQL desse repositório. A procedência
-detalhada e o texto integral da licença original estão em dados/NOTICE.md.
+As tabelas fiscais da pasta dados/ derivam dos scripts SQL do repositório oficial. Os
+dados da pasta dados/reforma vêm da base dados-reforma-tributaria
+(https://github.com/yangoocontabilidade/dados-reforma-tributaria), da Yangoo
+Contabilidade Digital, sob licença MIT. As alíquotas embutidas foram levantadas em
+publicações oficiais (LC 214/2025, Acórdão TCU 2933/2026, Resolução CGIBS 14/2026,
+MP 1.399/2026 e Portaria MF 3.074/2026), citadas em cada arquivo de dados. A
+procedência detalhada está em dados/NOTICE.md.
 
 Os arquivos de teste podem ler, de um clone local do repositório oficial, entradas e
 saídas esperadas usadas como gabarito; cópias pequenas desses arquivos estão em
 test/corpus/entradas, sob a mesma licença MIT do original.
 
-Este projeto não tem vínculo com a Receita Federal do Brasil nem com o SERPRO.
+Este projeto não tem vínculo com a Receita Federal do Brasil, com o Comitê Gestor do
+IBS nem com o SERPRO.

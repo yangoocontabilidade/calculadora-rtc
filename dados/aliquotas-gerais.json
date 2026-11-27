@@ -12,14 +12,14 @@
     },
     "ibs_integral": {
       "valor": "18.7",
-      "fundamentacao": "Parcela do IBS na alíquota-padrão estimada (Resolução CGIBS 14/2026, Anexo, Quadro 2: 17,7% da estimativa inicial da SERT atualizado pelo fator 27,91/26,5)."
+      "fundamentacao": "Parcela do IBS na alíquota-padrão estimada, usada pelo Comitê Gestor do IBS na memória de cálculo da Resolução CGIBS 14/2026 (Anexo: base de cálculo do IBS igual à arrecadação de ICMS e ISS dividida por 18,70%)."
     },
     "ibs_divisao": {
       "icms_bilhoes": "863",
       "iss_bilhoes": "155",
       "estadual": "15.8528",
       "municipal": "2.8472",
-      "fundamentacao": "Divisão do IBS integral pela participação do ICMS e do ISS na arrecadação de 2025 (Resolução CGIBS 14/2026, Anexo, Quadro 4, com dados do Siconfi), coerente com a calibração das alíquotas estaduais pela receita de referência dos Estados e das municipais pela dos Municípios (LC 214/2025, arts. 361 a 365). Arredondamento a 4 casas, empate para o par."
+      "fundamentacao": "Divisão do IBS integral pela participação do ICMS e do ISS na arrecadação de 2025 (R$ 863 bilhões e R$ 155 bilhões, Siconfi 2025, na memória de cálculo da Resolução CGIBS 14/2026), coerente com a calibração das alíquotas estaduais pela receita de referência dos Estados e das municipais pela dos Municípios (LC 214/2025, arts. 361 a 365). Arredondamento a 4 casas, empate para o par."
     },
     "ibs_transicao": {
       "2029": "0.1",

@@ -8,5 +8,5 @@ labels: melhoria
 
 **Proposta**
 
-**Relação com a calculadora oficial**
-(a funcionalidade existe no original? em qual versão?)
+**Fundamentação**
+(dispositivo legal, ato normativo ou funcionalidade da calculadora oficial relacionada)

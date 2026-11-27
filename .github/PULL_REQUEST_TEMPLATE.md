@@ -1,7 +1,7 @@
 ## O que muda
 
-## Evidência
-<!-- Arquivo e linhas do código oficial, script SQL ou teste que fundamenta a mudança de comportamento. -->
+## Fundamentação
+<!-- Dispositivo legal, ato normativo, ou arquivo e linhas do código oficial que fundamentam a mudança. Para alíquotas, a fonte primária e a situação. -->
 
 ## Verificação
 - [ ] `npm test` passa com `CALCULADORA_OFICIAL` definida

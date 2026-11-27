@@ -1,6 +1,11 @@
 # Engenharia reversa da calculadora oficial
 
-Este documento descreve como o comportamento da calculadora oficial foi obtido e transformado no motor. O princípio é **reproduzir o que o software oficial faz, e não o que se entende que a lei determina**, já que o objetivo é dar os mesmos resultados da calculadora oficial.
+Este documento descreve como o comportamento da calculadora oficial foi obtido e transformado em código JavaScript. O trabalho teve duas fases:
+
+1. **Reimplementação fiel**, no [motor-rtc](https://github.com/yangoocontabilidade/motor-rtc-js), com o princípio de **reproduzir o que o software oficial faz, e não o que se entende que a lei determina**, para que a equivalência pudesse ser medida contra os gabaritos oficiais.
+2. **Correção e complementação**, na calculadora-rtc, que parte do motor-rtc já verificado, corrige os defeitos documentados e acrescenta as alíquotas e os cálculos que a oficial não tem.
+
+As etapas 0 a 10 abaixo são da primeira fase; nelas, "o motor" designa a implementação em JavaScript. A segunda fase está descrita ao final.
 
 ## Ponto de partida
 
@@ -31,11 +36,11 @@ Quando a documentação oficial e o código discordavam, valeu o código.
 - **Avaliador de expressões próprio.** As 21 expressões dos dados usam só números, variáveis, as quatro operações e parênteses. Um avaliador de gramática restrita reproduz a semântica de precisão do original (divisão com 34 dígitos, arredondamento a 8 casas, variável isolada sem arredondamento) sem `eval`.
 - **Dados reconstruídos.** Em vez de copiar um banco pronto (que não está no repositório), os scripts SQL oficiais são aplicados na ordem do Flyway e o estado final é exportado em JSON.
 - **Comportamentos indeterminados.** O original processa itens e tributos em paralelo e usa conjuntos sem ordem em alguns pontos. Onde isso torna a saída variável, o motor fixa uma ordem que é um dos resultados possíveis do original.
-- **Defeitos preservados.** Alguns comportamentos do original são claramente acidentais: uma mensagem de erro com `s%` no lugar de `%s`, que faz a formatação falhar e vira erro interno; uma data de atualização lida da coluna errada nas consultas de Imposto Seletivo; o valor diferido deduzido duas vezes. O motor os reproduz, porque quem compara resultados com a calculadora oficial espera vê-los, e documenta cada um no código.
+- **Defeitos identificados.** Alguns comportamentos do original são claramente acidentais: uma mensagem de erro com `s%` no lugar de `%s`, que faz a formatação falhar e vira erro interno; uma data de atualização lida da coluna errada nas consultas de Imposto Seletivo; o valor diferido deduzido duas vezes. Na primeira fase, o motor os reproduziu, para que a equivalência com a oficial fosse verificável; na segunda, a calculadora-rtc os corrigiu.
 
 ## Implementação por camadas
 
-A ordem seguiu as dependências, para que cada camada fosse verificada antes da seguinte: primeiro a aritmética decimal, depois os dados, as expressões, o cálculo de um tributo, a operação inteira e, por fim, as interfaces (contrato JSON, bases e pedágio, dados abertos e XML). A lista de entregas de cada etapa está no [ROADMAP](../ROADMAP.md); a seção seguinte resume o que cada uma revelou.
+A ordem seguiu as dependências, para que cada camada fosse verificada antes da seguinte: primeiro a aritmética decimal, depois os dados, as expressões, o cálculo de um tributo, a operação inteira e, por fim, as interfaces (contrato JSON, bases e pedágio, dados abertos e XML). A lista de entregas de cada etapa está no [ROADMAP do motor-rtc](https://github.com/yangoocontabilidade/motor-rtc-js/blob/main/ROADMAP.md); a seção seguinte resume o que cada uma revelou.
 
 ## O que cada etapa revelou
 
@@ -98,12 +103,23 @@ Com o motor construído a partir da auditoria, a equivalência foi medida contra
 
 Onde não havia oráculo (casos-limite de arredondamento e precisão), os resultados foram deduzidos à mão pelas regras do `BigDecimal` e recalculados pelo módulo numérico. Os valores esperados servem apenas de gabarito: quando um teste falha, a causa é procurada no código Java, e o cálculo nunca é ajustado a partir do valor esperado. Detalhes em [verificacao.md](verificacao.md).
 
+## Segunda fase: a calculadora-rtc
+
+Com o motor verificado contra todos os gabaritos oficiais, cada defeito documentado na auditoria virou uma correção própria, com um teste que registra o comportamento oficial e o corrigido. A ordem foi a do risco: primeiro o cálculo (diferimento, base por componentes, compra governamental, tributação regular), depois as validações, os erros e as consultas, e por fim as implementações novas (alíquotas embutidas, Imposto Seletivo pelo NCM, alíquota fixa e monofasia).
+
+As alíquotas foram levantadas nas fontes primárias: o texto da LC 214/2025, o Acórdão TCU 2933/2026, a Resolução CGIBS 14/2026, a MP 1.399/2026 e a Portaria MF 3.074/2026. Cada valor embutido cita a fonte e a situação, e as projeções são recalculadas por teste a partir das premissas.
+
+A implementação da monofasia mostrou que o ramo, inalcançável na oficial, tinha outros três defeitos que só aparecem quando ele é exercitado: o cálculo descartado pelo indicador da situação tributária, o arredondamento antecipado do volume de biocombustível e o total negativo com diferimento integral (ver [achados.md](achados.md)).
+
+Depois de cada correção, a suíte completa foi executada com o clone oficial, e a regressão de 262 itens continuou idêntica ao gabarito.
+
 ## O que essa abordagem não garante
 
 - Casos que nenhum teste oficial cobre (por exemplo, classificações sem valor esperado próprio) estão verificados só pela implementação das regras gerais.
 - Comportamentos que dependem do ambiente de execução do original (idioma da JVM nas mensagens de validação, recuo do XML formatado) foram inferidos e estão listados em [limitacoes.md](limitacoes.md).
-- A forma mais forte de confirmação é comparar o motor com resultados oficiais de cenários novos, que não serviram de base ao desenvolvimento.
+- As correções e as alíquotas não têm gabarito oficial: são verificadas por testes com valores deduzidos da legislação.
+- A forma mais forte de confirmação é comparar os resultados com os de cenários oficiais novos, que não serviram de base ao desenvolvimento.
 
 ## Auditoria completa
 
-A auditoria da calculadora oficial que serviu de especificação ao motor (inventário, fórmulas, regras, achados, pendências e matrizes de rastreabilidade) está publicada como um repositório próprio: [auditoria-rtc-regime-regular](https://github.com/yangoocontabilidade/auditoria-rtc-regime-regular).
+A auditoria da calculadora oficial que serviu de especificação ao motor e à calculadora-rtc (inventário, fórmulas, regras, achados, pendências e matrizes de rastreabilidade) está publicada como um repositório próprio: [auditoria-rtc-regime-regular](https://github.com/yangoocontabilidade/auditoria-rtc-regime-regular).

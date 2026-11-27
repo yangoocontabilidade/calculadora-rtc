@@ -4,7 +4,7 @@
 |---|---|
 | RTC | Reforma Tributária do Consumo (Emenda Constitucional 132/2023 e Lei Complementar 214/2025) |
 | CBS | Contribuição sobre Bens e Serviços, de competência da União |
-| IBS | Imposto sobre Bens e Serviços, de competência de Estados, Distrito Federal e Municípios; no motor, IBS estadual (`IBSUF`) e IBS municipal (`IBSMun`) |
+| IBS | Imposto sobre Bens e Serviços, de competência de Estados, Distrito Federal e Municípios; na calculadora, IBS estadual (`IBSUF`) e IBS municipal (`IBSMun`) |
 | IS | Imposto Seletivo, sobre bens e serviços prejudiciais à saúde ou ao meio ambiente |
 | IVA dual | Modelo de CBS e IBS como dois tributos sobre valor agregado |
 | Regime regular | Regime geral de apuração de CBS e IBS, em oposição aos regimes diferenciados e ao Simples Nacional |
@@ -20,12 +20,22 @@
 | Alíquota de referência | Alíquota fixada para o ano, usada quando não há alíquota própria do ente |
 | Alíquota padrão | Alíquota de referência ajustada pela alíquota própria do ente |
 | Alíquota efetiva | Alíquota depois das reduções da classificação e do redutor de compra governamental |
-| Alíquota nominal | Alíquota informada na entrada para simular o cálculo a partir de 2027 |
-| Cálculo simulado | Item calculado com alíquotas nominais informadas |
+| Alíquota nominal | Alíquota de CBS ou IBS do item a partir de 2027, informada na entrada ou preenchida com a alíquota embutida |
+| Cálculo simulado | Item calculado com alíquota projetada, informada ou prevista em medida provisória |
+| Projeção | Alíquota estimada pela calculadora a partir de cálculos oficiais, enquanto a alíquota não é fixada |
+| Data de corte | Data até a qual as fontes das alíquotas embutidas foram consultadas |
+| Alíquota fixa | Montante fixo sobre a receita, distribuído entre CBS e IBS (incorporação imobiliária e parcelamento do solo) |
 | Diferimento | Adiamento do pagamento do tributo para etapa posterior |
 | Suspensão | Situação em que o tributo não é cobrado na operação, com tributação regular informada para referência |
 | Compra governamental | Aquisição por ente público, com redutor de alíquota e redistribuição entre entes |
 | Monofasia | Tributação concentrada numa única etapa da cadeia (por exemplo, combustíveis) |
+| EAC, EHC | Etanol anidro combustível (misturado à gasolina) e etanol hidratado combustível |
+| B100 | Biodiesel puro, misturado ao diesel |
+| GLP, GLGN | Gás liquefeito de petróleo e gás liquefeito derivado de gás natural |
+| QAV | Querosene de aviação |
+| TCU | Tribunal de Contas da União, que calcula as alíquotas de referência |
+| CGIBS | Comitê Gestor do IBS |
+| MP | Medida provisória |
 | Ad valorem | Alíquota percentual sobre o valor |
 | Ad rem | Alíquota em valor por unidade de medida |
 | Memória de cálculo | Texto que descreve como o tributo foi calculado |

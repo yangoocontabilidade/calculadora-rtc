@@ -1,40 +1,39 @@
 {
-  "name": "motor-rtc",
+  "name": "calculadora-rtc",
   "version": "0.1.0",
-  "description": "Calculadora RTC da Reforma Tributária em JavaScript: CBS, IBS e Imposto Seletivo (LC 214/2025) com os mesmos resultados da calculadora oficial da Receita Federal (regime regular), na qual foi baseada. Código aberto, sem dependências, com geração de XML para NF-e, NFC-e, CT-e, BP-e e NF3-e.",
+  "description": "Calculadora da Reforma Tributária (RTC) em JavaScript: CBS, IBS e Imposto Seletivo (LC 214/2025) com alíquotas de 2026 a 2033 embutidas, projeções rotuladas, monofasia de combustíveis e correções da calculadora oficial da Receita Federal, na qual foi baseada. Código aberto, sem dependências.",
   "keywords": [
     "reforma tributaria",
     "reforma tributaria do consumo",
     "rtc",
     "calculadora rtc",
+    "calculadora reforma tributaria",
     "cbs",
     "ibs",
     "imposto seletivo",
-    "regime regular",
-    "simples nacional",
+    "aliquota cbs",
+    "aliquota ibs",
+    "aliquotas 2027",
+    "transicao 2026 2033",
+    "monofasia combustiveis",
     "lc 214/2025",
     "iva dual",
+    "split payment",
     "nfe",
     "nfse",
-    "tributos",
     "calculadora tributaria",
-    "calculadora reforma tributaria",
     "receita federal",
-    "nfce",
-    "cte",
-    "bpe",
-    "nf3e",
-    "xml",
+    "simulador tributario",
     "javascript",
     "zero-dependencies"
   ],
-  "homepage": "https://github.com/yangoocontabilidade/motor-rtc-js#readme",
+  "homepage": "https://github.com/yangoocontabilidade/calculadora-rtc#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/yangoocontabilidade/motor-rtc-js.git"
+    "url": "git+https://github.com/yangoocontabilidade/calculadora-rtc.git"
   },
   "bugs": {
-    "url": "https://github.com/yangoocontabilidade/motor-rtc-js/issues"
+    "url": "https://github.com/yangoocontabilidade/calculadora-rtc/issues"
   },
   "author": "Yangoo Contabilidade Digital (https://yangoocontabilidadedigital.com/)",
   "type": "module",

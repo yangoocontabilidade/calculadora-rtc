@@ -1,6 +1,8 @@
 # Decisões de projeto
 
-Este documento registra as decisões que definem a forma do motor, com o contexto de cada uma, as alternativas avaliadas e as consequências aceitas. O critério comum a todas é o objetivo do projeto: dar os mesmos resultados da calculadora oficial do regime regular, versão 1.6.1 (commit `150cccbe414d4a5edea703e4f7a424af5aa222c7`), a partir da auditoria do seu código-fonte. Onde uma decisão permite divergir do original, isso é dito explicitamente.
+Este documento registra as decisões que definem a forma da calculadora-rtc, com o contexto de cada uma, as alternativas avaliadas e as consequências aceitas.
+
+As decisões 1 a 21 vêm do [motor-rtc](https://github.com/yangoocontabilidade/motor-rtc-js), cujo objetivo é dar os mesmos resultados da calculadora oficial do regime regular, versão 1.6.1 (commit `150cccbe414d4a5edea703e4f7a424af5aa222c7`). A calculadora-rtc parte dele com outro objetivo: calcular corretamente e sem exigir alíquotas, mantendo o contrato da API oficial. Por isso, as decisões herdadas valem com as alterações indicadas em cada uma, e as decisões 22 a 28 são próprias da calculadora-rtc. Nas decisões herdadas, "o motor" designa a implementação em JavaScript, comum aos dois projetos.
 
 A visão geral dos módulos está em [arquitetura.md](arquitetura.md), e o método de obtenção do comportamento, em [engenharia-reversa.md](engenharia-reversa.md).
 
@@ -40,20 +42,20 @@ A visão geral dos módulos está em [arquitetura.md](arquitetura.md), e o méto
 - O leitor de JSON decimal usa o acesso ao texto de origem do `JSON.parse` quando o ambiente o oferece e, nos demais, um analisador próprio que segue a gramática estrita do JSON. Os dois caminhos produzem o mesmo valor e a mesma escala nas entradas do corpus de verificação.
 - O `Decimal` não tem limite de dígitos, o que cobre os campos sem `@Digits`. As validações de dígitos são reproduzidas onde o original as declara, com a mesma mensagem, e não são inventadas onde não existem.
 
-## 3. Dedução do diferimento reproduzida
+## 3. Dedução do diferimento corrigida
 
 **Contexto.** No cálculo de CBS e IBS do original, o valor diferido é subtraído do tributo calculado e, em seguida, o tributo devido é obtido a partir desse valor já reduzido, com uma nova subtração do valor diferido. O efeito fica oculto porque o percentual de diferimento é sempre 100% nos dados atuais, caso em que os dois caminhos levam a zero.
 
 **Opções consideradas.**
-- Corrigir a dupla dedução no motor.
-- Reproduzir o comportamento do original e tratar a correção como decisão futura e separada.
+- Reproduzir o comportamento do original, como faz o motor-rtc.
+- Corrigir a dupla dedução.
 
-**Decisão.** Reproduzir. O trecho fica isolado numa função própria (`deduzirDiferimento`), comentada com o motivo, com o piso em zero devolvido como zero de escala 0, igual ao `BigDecimal.ZERO` do original.
+**Decisão.** Corrigir. O tributo devido é o calculado menos o valor diferido, uma única vez, com piso zero, e o tributo calculado permanece o da operação. O trecho fica isolado numa função própria (`deduzirDiferimento`).
 
 **Consequências.**
-- O motor dá o mesmo resultado do original para qualquer entrada aceita, inclusive com dados futuros que tragam percentual de diferimento menor que 100%.
-- Uma correção posterior altera um único lugar.
-- O comportamento está descrito em [calculo.md](calculo.md) e coberto por dedução manual em [verificacao.md](verificacao.md).
+- Com os dados atuais, em que o diferimento é sempre de 100%, o resultado é igual ao do original.
+- Com um percentual parcial, o devido passa a ser o correto: 40% de diferimento sobre 100 resultam em devido de 60, e não de 20.
+- O comportamento está descrito em [calculo.md](calculo.md) e coberto por teste.
 
 ## 4. Redutor de compra governamental como dado versionado
 
@@ -88,7 +90,7 @@ A visão geral dos módulos está em [arquitetura.md](arquitetura.md), e o méto
 - Sem interface, sem painel e sem servidor HTTP. Funções como `paraRespostaDeErro` e `consultarDadosAbertos` devolvem o mesmo corpo que a API oficial, para quem quiser expor o motor por HTTP.
 
 **Consequências.**
-- A única parte que importa `node:fs` é `motor-rtc/dados/arquivos`, fora da exportação principal de `motor-rtc/dados`. No navegador, os dados entram por uma fonte em memória (ver [dados.md](dados.md) e [uso.md](uso.md)).
+- A única parte que importa `node:fs` é `calculadora-rtc/dados/arquivos`, fora da exportação principal de `calculadora-rtc/dados`. No navegador, os dados entram por uma fonte em memória (ver [dados.md](dados.md) e [uso.md](uso.md)).
 - A verificação do manifesto dos dados usa Web Crypto, disponível nos dois ambientes.
 - O projeto não tem etapa de build para executar o motor. A verificação de tipos com o compilador do TypeScript ainda não foi feita (ver [limitacoes.md](limitacoes.md)).
 
@@ -100,7 +102,7 @@ A visão geral dos módulos está em [arquitetura.md](arquitetura.md), e o méto
 - Incluir geração e validação de XML no núcleo.
 - Gerar XML num módulo opcional e deixar a validação para um módulo separado, voltado ao servidor.
 
-**Decisão.** O núcleo não depende de XML. A geração do grupo de tributação é o módulo opcional `motor-rtc/xml`, para os sete documentos que o original gera. A validação contra XSD fica fora do motor nesta versão e, quando for feita, será um módulo separado.
+**Decisão.** O núcleo não depende de XML. A geração do grupo de tributação é o módulo opcional `calculadora-rtc/xml`, para os sete documentos que o original gera. A validação contra XSD fica fora do motor nesta versão e, quando for feita, será um módulo separado.
 
 **Consequências.**
 - Quem usa só o cálculo não carrega nada relacionado a XML.
@@ -150,7 +152,7 @@ A visão geral dos módulos está em [arquitetura.md](arquitetura.md), e o méto
 - Avaliar as expressões com `eval` ou `Function`.
 - Manter as expressões como dado e avaliá-las com um avaliador próprio de gramática restrita.
 
-**Decisão.** As expressões continuam nos dados versionados e são avaliadas pelo módulo `motor-rtc/expressoes`, que aceita números, variáveis, as quatro operações e parênteses, sem `eval`, com a semântica de precisão do original. A escolha de qual expressão aplicar e as guardas contra expressão vazia ou nula ficam no código e reproduzem o original, inclusive a ausência de guarda para a base e para o tributo calculado.
+**Decisão.** As expressões continuam nos dados versionados e são avaliadas pelo módulo `calculadora-rtc/expressoes`, que aceita números, variáveis, as quatro operações e parênteses, sem `eval`, com a semântica de precisão do original. A escolha de qual expressão aplicar e as guardas contra expressão vazia ou nula ficam no código e reproduzem o original, inclusive a ausência de guarda para a base e para o tributo calculado.
 
 **Consequências.**
 - Uma mudança de fórmula publicada pela Receita Federal é uma troca de dados.
@@ -159,22 +161,22 @@ A visão geral dos módulos está em [arquitetura.md](arquitetura.md), e o méto
 
 ## 10. Licença MIT e redistribuição dos dados
 
-**Contexto.** O motor precisa das tabelas fiscais do repositório oficial (alíquotas, classificações, tratamentos, NCM, NBS, municípios, vigências), convertidas em arquivos próprios. O repositório oficial é distribuído sob a licença MIT, com direitos autorais da Receita Federal do Brasil, que permite copiar, modificar e distribuir desde que o aviso de direitos autorais e a permissão acompanhem as cópias. O repositório oficial não declara a fonte primária das tabelas de NCM, NBS e municípios.
+**Contexto.** A calculadora precisa das tabelas fiscais do repositório oficial (alíquotas, classificações, tratamentos, NCM, NBS, municípios, vigências), convertidas em arquivos próprios. O repositório oficial é distribuído sob a licença MIT, com direitos autorais da Receita Federal do Brasil, que permite copiar, modificar e distribuir desde que o aviso de direitos autorais e a permissão acompanhem as cópias. A calculadora-rtc acrescenta alíquotas levantadas em publicações oficiais e os dados curados da base dados-reforma-tributaria.
 
 **Opções consideradas.**
 - Não distribuir dados e exigir que cada usuário os gere.
-- Distribuir os dados derivados do repositório oficial com a procedência declarada.
-- Complementar os dados com outras fontes.
+- Distribuir os dados derivados do repositório oficial com a procedência declarada e acrescentar os dados próprios em arquivos separados.
 
 **Decisão.**
-- O motor adota a licença MIT.
-- Distribui apenas dados que já estão no repositório oficial, sem incorporar nenhuma outra fonte.
-- O arquivo `NOTICE` na raiz e o `dados/NOTICE.md` declaram a procedência exata (repositório oficial, versão 1.6.1, commit) e reproduzem a licença MIT original.
-- Cada arquivo de dados traz no campo `procedencia` a tabela de origem e as migrações que a alteram.
+- A calculadora adota a licença MIT.
+- As tabelas do repositório oficial são distribuídas sem alteração, com a procedência exata no `NOTICE`, no `dados/NOTICE.md` e no campo `procedencia` de cada arquivo.
+- As alíquotas próprias da calculadora ficam em arquivos separados, fora do manifesto das tabelas oficiais, e cada valor cita a fonte primária.
+- Os dados curados da base dados-reforma-tributaria, também sob MIT, ficam em `dados/reforma`.
 
 **Consequências.**
-- O motor funciona sem etapa de geração por parte de quem o usa.
-- Os termos de uso das fontes primárias de NCM, NBS e municípios não foram verificados; essa verificação é recomendada antes de uma redistribuição ampla dos dados. Esta é uma leitura técnica da licença, não um parecer jurídico.
+- A calculadora funciona sem etapa de geração por parte de quem a usa.
+- As tabelas oficiais continuam conferíveis pelo SHA-256 do manifesto, e o que é próprio da calculadora fica identificável.
+- Os termos de uso das fontes primárias de NCM, NBS e municípios não foram verificados. Esta é uma leitura técnica da licença, não um parecer jurídico.
 
 ## 11. Contrato de entrada e saída igual ao da API oficial
 
@@ -185,7 +187,7 @@ A visão geral dos módulos está em [arquitetura.md](arquitetura.md), e o méto
 - Definir um contrato próprio, mais idiomático em JavaScript.
 - Descrever o resultado por um esquema por classe, com a forma de cada campo tirada da anotação do original.
 
-**Decisão.** Esquema por classe (`src/contrato/esquema-roc.js`), com os grupos e campos na ordem do original e a forma de cada campo conforme a anotação. Campos nulos são omitidos, `calculoSimulado` é sempre escrito, valores negativos em campos formatados são recusados com a mensagem do original. O texto JSON faz parte da equivalência, inclusive a ordem dos campos. As mensagens padrão das violações de estrutura, que no original vêm do provedor de validação e do idioma da JVM, ficam numa tabela substituível, com português do Brasil por padrão.
+**Decisão.** Esquema por classe (`src/contrato/esquema-roc.js`), com os grupos e campos na ordem do original e a forma de cada campo conforme a anotação. As informações que a calculadora-rtc acrescenta ficam fora do resultado (decisão 24). Campos nulos são omitidos, `calculoSimulado` é sempre escrito, valores negativos em campos formatados são recusados com a mensagem do original. O texto JSON faz parte da equivalência, inclusive a ordem dos campos. As mensagens padrão das violações de estrutura, que no original vêm do provedor de validação e do idioma da JVM, ficam numa tabela substituível, com português do Brasil por padrão.
 
 **Consequências.**
 - O JSON produzido para a regressão oficial de 262 itens é idêntico ao gabarito, caractere por caractere.
@@ -231,7 +233,7 @@ A visão geral dos módulos está em [arquitetura.md](arquitetura.md), e o méto
 - Escrever a validação de cada modelo à mão.
 - Um validador genérico, dirigido por tabelas de regras transcritas das anotações de cada modelo.
 
-**Decisão.** O módulo `motor-rtc/validacao` implementa a semântica de cada anotação uma única vez. Cada módulo de entrada declara as regras dos seus modelos na ordem de declaração dos campos e das anotações do original. As mensagens vêm de uma tabela substituível (`criarValidadorDeEstrutura({ mensagens })`), com português do Brasil por padrão e uma tabela em inglês.
+**Decisão.** O módulo `calculadora-rtc/validacao` implementa a semântica de cada anotação uma única vez. Cada módulo de entrada declara as regras dos seus modelos na ordem de declaração dos campos e das anotações do original. As mensagens vêm de uma tabela substituível (`criarValidadorDeEstrutura({ mensagens })`), com português do Brasil por padrão e uma tabela em inglês.
 
 **Consequências.**
 - Uma correção de semântica (por exemplo, a contagem de dígitos de `@Digits` depois de retirar zeros à direita) vale para todos os modelos.
@@ -255,33 +257,31 @@ A visão geral dos módulos está em [arquitetura.md](arquitetura.md), e o méto
 
 ## 16. Falhas técnicas do original como erros nativos do JavaScript
 
-**Contexto.** Em alguns caminhos o original falha com exceções técnicas, sem tratamento próprio: referência nula (por exemplo, alíquota efetiva nula em compra governamental, ou soma de IBS com o valor estadual ausente) e falhas aritméticas. Esses caminhos não têm código de erro no catálogo.
+**Contexto.** Em alguns caminhos o original falha com exceções técnicas, sem tratamento próprio: referência nula e falhas aritméticas. Esses caminhos não têm código de erro no catálogo.
 
 **Opções consideradas.**
 - Criar códigos de erro próprios para essas situações.
 - Ignorar o caso e seguir com valor padrão.
 - Falhar no mesmo ponto, com um erro nativo do JavaScript.
 
-**Decisão.** O motor falha no mesmo ponto do original, com `TypeError` ou com o erro aritmético do módulo numérico. Não inventa código de erro nem segue com valor padrão.
+**Decisão.** Onde a falha não decorre de defeito corrigido, a calculadora falha no mesmo ponto do original, com `TypeError` ou com o erro aritmético do módulo numérico. Não inventa código de erro nem segue com valor padrão. Onde a falha decorria de defeito corrigido (por exemplo, a compra governamental com um tributo não calculado, ou a expressão inválida, hoje `CAL-008`), vale a correção.
 
 **Consequências.**
-- O fato de falhar, e o ponto em que falha, é equivalente ao original; o tipo do erro difere.
-- Nenhuma situação que o original recusa passa a produzir resultado no motor.
+- Nenhuma situação passa a produzir resultado com valor presumido.
+- Situações que o original recusa por falta de implementação passam a produzir resultado só quando a calculadora-rtc implementa o cálculo com regra documentada (decisões 26 e 27).
 
-## 17. Falha de formatação de CAL-012 reproduzida
+## 17. Mensagem de CAL-012 corrigida
 
-**Contexto.** A mensagem da exceção associada a CAL-012 (tributo da situação tributária não encontrado) contém `s%` no lugar de `%s`. Pela especificação do formatador do Java, `% n` é lido como quebra de linha com a opção de espaço, combinação inválida, e a montagem da mensagem lança `IllegalFormatFlagsException`, com a mensagem `Flags = ' '`, antes de a exceção de negócio existir. A varredura do código oficial encontrou esse defeito numa única mensagem.
+**Contexto.** A mensagem da exceção associada a CAL-012 (tributo da situação tributária não encontrado) contém `s%` no lugar de `%s`. Pela especificação do formatador do Java, a montagem da mensagem lança `IllegalFormatFlagsException` antes de a exceção de negócio existir, e a resposta vira erro interno.
 
 **Opções consideradas.**
-- Usar o texto corrigido de CAL-012.
-- Reproduzir o efeito observável da falha.
+- Reproduzir o efeito observável da falha, como faz o motor-rtc.
+- Responder o erro de negócio previsto.
 
-**Decisão.** Reproduzir. O catálogo declara a falha na montagem dessa mensagem, e o módulo de dados e o catálogo de erros produzem o mesmo erro.
+**Decisão.** Responder `CAL-012` (404), com a mensagem "Tributo não encontrado para situação tributária com id ... e data ...".
 
 **Consequências.**
-- No modo normal o resultado é erro de sistema não previsto (500), com detalhe `Flags = ' '`; na observabilidade, `FALHA_TECNICA`.
-- O caminho só é alcançado na consulta do tributo de uma situação tributária sem vínculo vigente, nos dados abertos.
-- O efeito é inferido da especificação do formatador, sem execução.
+- O caminho, alcançado na consulta do tributo de uma situação tributária sem vínculo vigente nos dados abertos, responde como um erro de entidade não encontrada.
 
 ## 18. XML gerado a partir do ROC formatado
 
@@ -341,3 +341,97 @@ A visão geral dos módulos está em [arquitetura.md](arquitetura.md), e o méto
 - `npm test` roda sem rede e sem o clone, com cobertura parcial.
 - A verificação completa exige o clone no commit de referência, e toda contribuição deve passar com a variável definida (ver [verificacao.md](verificacao.md)).
 - Não há duplicação dos arquivos oficiais que possa divergir da fonte.
+
+## 22. Alíquotas embutidas, com situação explícita
+
+**Contexto.** A partir de 2027 a calculadora oficial exige as alíquotas nominais na entrada, porque os dados oficiais não trazem alíquota de referência depois de 2026. A CBS de 2027 em diante e o IBS de 2029 em diante ainda não estão fixados, mas há cálculos oficiais (TCU e Comitê Gestor do IBS) que permitem estimá-los.
+
+**Opções consideradas.**
+- Manter as alíquotas obrigatórias na entrada.
+- Embutir só as alíquotas fixadas em lei.
+- Embutir alíquotas oficiais e projeções, rotulando cada uma.
+
+**Decisão.** Embutir alíquotas oficiais e projeções em `dados/aliquotas-gerais.json`, com a metodologia e as premissas no próprio arquivo, e rotular cada uma (`OFICIAL`, `PROJECAO`). A alíquota informada na entrada prevalece, componente a componente, e a lei do ente registrada prevalece sobre a projeção a partir de 2029.
+
+**Consequências.**
+- A calculadora calcula e simula a transição sem que o usuário procure alíquotas.
+- O item calculado com projeção sai como cálculo simulado, e o resultado informa a situação, a fundamentação e a fonte de cada alíquota.
+- As projeções envelhecem: não há compromisso de atualização (ver o [aviso legal](../AVISO-LEGAL.md)), e a substituição de uma projeção por alíquota oficial é uma troca de dados.
+- A metodologia está em [aliquotas.md](aliquotas.md).
+
+## 23. Só o comportamento corrigido, sem modo de compatibilidade
+
+**Contexto.** As correções mudam o resultado em relação à calculadora oficial em pontos específicos. Quem precisa do resultado exato da oficial, inclusive nos defeitos, tem o motor-rtc.
+
+**Opções consideradas.**
+- Uma opção para escolher entre o comportamento oficial e o corrigido.
+- Só o comportamento corrigido.
+
+**Decisão.** Só o comportamento corrigido. Cada correção tem teste e está descrita em [achados.md](achados.md), com o comportamento oficial correspondente.
+
+**Consequências.**
+- O código não carrega dois caminhos para cada ponto corrigido.
+- A regressão oficial de 262 itens continua idêntica, porque nenhum dos seus itens passa por um defeito corrigido.
+
+## 24. Contrato da API mantido; informações novas à parte
+
+**Contexto.** As alíquotas aplicadas, a situação de cada uma e os dados da monofasia não têm lugar no resultado da API oficial (ROC). Acrescentar campos ao ROC quebraria quem compara o JSON com o da oficial ou gera o XML a partir dele.
+
+**Opções consideradas.**
+- Acrescentar os campos ao ROC.
+- Devolver as informações novas ao lado do resultado.
+
+**Decisão.** O resultado mantém exatamente o contrato oficial. `calcularOperacao` e `calcularTributosDetalhado` devolvem, ao lado dele, a lista `aliquotasAplicadas`, e `calcularTributos` continua devolvendo só o resultado. O grupo `combustivel` da entrada é o único campo de entrada novo, e só é exigido nos itens monofásicos.
+
+**Consequências.**
+- A serialização e a geração de XML não mudam.
+- Quem quiser expor as alíquotas aplicadas por HTTP decide o formato (por exemplo, um campo próprio na resposta ou um cabeçalho).
+
+## 25. Imposto Seletivo pelo NCM só quando não há ambiguidade
+
+**Contexto.** A MP 1.399/2026 fixa alíquotas do Imposto Seletivo por produto, com efeitos a partir de 2027-02-02. Parte delas depende de dado que o NCM não traz: teor alcoólico, destaque Ex da TIPI, características de veículos. A incidência do imposto, por sua vez, é decidida pelo grupo `impostoSeletivo` da entrada e pelos dados oficiais.
+
+**Opções consideradas.**
+- Aplicar a alíquota a todo item com NCM tributado.
+- Aplicar só quando o item traz o grupo do imposto e o NCM determina a alíquota sem ambiguidade.
+
+**Decisão.** A alíquota automática vale só para o item com grupo `impostoSeletivo`, sem alíquota informada, com NCM completo e com regra inequívoca pelo prefixo mais longo. Os NCM ambíguos continuam exigindo a alíquota informada.
+
+**Consequências.**
+- A calculadora não escolhe entre duas alíquotas possíveis para o mesmo código.
+- A situação `MP_EFEITOS_FUTUROS` e o cálculo simulado indicam que a medida provisória pode mudar.
+
+## 26. Regimes de alíquota fixa distribuídos pelas referências
+
+**Contexto.** A incorporação imobiliária e o parcelamento do solo pagam um montante fixo sobre a receita (2,08%, 0,53% e 3,65%), que a lei distribui entre CBS e IBS na proporção das alíquotas de referência (LC 214/2025, arts. 485 e 486). Na oficial, esses tratamentos têm ajuste e respondem erro de falta de implementação.
+
+**Decisão.** A parcela de cada tributo é o total multiplicado pela referência do tributo e dividido pela soma das referências, com 8 casas, e entra no cálculo como alíquota do tributo. Em 2027 e 2028 as referências são a CBS sem a redução de 0,1 ponto e o IBS de 0,05% em cada esfera (art. 344, IV). Os demais tratamentos com ajuste continuam respondendo `CAL-007`.
+
+**Consequências.**
+- A soma das parcelas é o montante fixado em lei, conferida por teste em vários anos.
+- A parcela é projeção sempre que uma das referências for projetada.
+
+## 27. Monofasia com parâmetros do item
+
+**Contexto.** As expressões oficiais da monofasia (tratamentos 23 a 28) usam alíquota ad rem principal e secundária, percentual de biocombustível, variação da mistura e percentual de diferimento, que a oficial fixa como constantes no código. A CBS ad rem foi fixada pela Portaria MF 3.074/2026; o IBS de 2027 e 2028 incide sobre o valor da operação; o IBS ad rem de 2029 em diante não está fixado. Nem os dados oficiais nem o decreto regulamentador trazem a correspondência entre NCM ou código ANP e o combustível.
+
+**Opções consideradas.**
+- Deduzir o combustível pelo NCM.
+- Identificar o combustível num grupo próprio do item.
+
+**Decisão.** O item informa o combustível no grupo `combustivel`, e a calculadora resolve, por tributo, as alíquotas e os percentuais que as expressões oficiais usam: a CBS da portaria ou a informada; o IBS sobre o valor da operação em 2027 e 2028; o IBS ad rem informado a partir de 2029. O percentual de biocombustível é exigido quando a expressão o usa, sem valor presumido. O IBS monofásico é calculado inteiro na posição do IBS estadual, porque é único no País.
+
+**Consequências.**
+- As expressões continuam sendo as dos dados oficiais.
+- Sem alíquota cadastrada nem informada, o item é recusado com mensagem que indica o campo; a calculadora nunca assume zero.
+- A dedução do IBS da CBS a recolher em 2027 e 2028 (art. 347, § 2º) fica com a apuração, fora do documento fiscal.
+
+## 28. Erros de entrada como erros de entrada
+
+**Contexto.** Em vários pontos a oficial responde erro interno (500) para entrada inválida do cliente: NCM ou NBS fora do formato nos dados abertos, ROC incompatível com o documento na geração de XML, falha de expressão e a mensagem defeituosa de CAL-012.
+
+**Decisão.** Esses casos respondem o erro previsto no catálogo oficial para a situação: campo inválido (`REG-024`, 400), `CAL-008` ou `CAL-012`. Os códigos e títulos continuam os do catálogo oficial; nenhum código novo foi criado.
+
+**Consequências.**
+- Quem integra a calculadora distingue erro de entrada de falha técnica.
+- O catálogo de erros continua o mesmo da oficial.
