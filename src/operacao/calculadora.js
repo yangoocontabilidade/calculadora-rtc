@@ -1,3 +1,4 @@
+import { aliquotasParaJson } from '../aliquotas/resolvedor.js';
 import { ErroEstruturaEntrada } from '../erros/index.js';
 import { dataDoFatoGerador, tipoEnteDaOperacao } from './entrada.js';
 import { criarValidadorDeEstrutura } from './estrutura/validacao.js';
@@ -68,21 +69,7 @@ export function calcularItemDetalhado({ operacao, item, data, tipoDfe }, opcoes)
 }
 
 /** Alíquotas aplicadas a um item em formato JSON, com os decimais em texto. */
-export function aliquotasAplicadasParaJson(nObj, aliquotas) {
-  if (aliquotas === null) return { nObj, cbs: null, ibsEstadual: null, ibsMunicipal: null };
-  const paraJson = (aplicada) => ({
-    valor: aplicada.valor.paraTextoPlano(),
-    situacao: aplicada.situacao,
-    fundamentacao: aplicada.fundamentacao,
-    fonte: aplicada.fonte,
-  });
-  return {
-    nObj,
-    cbs: paraJson(aliquotas.cbs),
-    ibsEstadual: paraJson(aliquotas.ibsEstadual),
-    ibsMunicipal: paraJson(aliquotas.ibsMunicipal),
-  };
-}
+export const aliquotasAplicadasParaJson = (nObj, aliquotas) => ({ nObj, ...aliquotasParaJson(aliquotas) });
 
 /** Ordem crescente de nObj com nulos primeiro; a ordenação é estável. */
 export function compararNumeroDoObjeto(a, b) {

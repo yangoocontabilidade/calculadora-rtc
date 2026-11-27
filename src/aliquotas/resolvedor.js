@@ -29,6 +29,21 @@ const SITUACOES = new Set(['OFICIAL', 'PROJECAO']);
  * @property {string | null} [fonte]
  */
 
+/**
+ * Alíquotas resolvidas em formato JSON, com os valores em texto. Sem alíquotas resolvidas, os três
+ * componentes saem nulos.
+ * @param {Record<string, AliquotaResolvida> | null} aliquotas
+ */
+export function aliquotasParaJson(aliquotas) {
+  const paraJson = (aliquota) => ({
+    valor: aliquota.valor.paraTextoPlano(),
+    situacao: aliquota.situacao,
+    fundamentacao: aliquota.fundamentacao,
+    fonte: aliquota.fonte,
+  });
+  return Object.fromEntries(COMPONENTES.map((componente) => [componente, aliquotas === null ? null : paraJson(aliquotas[componente])]));
+}
+
 function erroDeTabela(mensagem) {
   return new Error(`aliquotas-gerais.json: ${mensagem}`);
 }

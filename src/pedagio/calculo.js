@@ -2,6 +2,7 @@ import { Decimal, dividir, dividirPorCem, multiplicar } from '../numerico/index.
 import { criarErro } from '../erros/index.js';
 import { TRIBUTOS } from '../calculo/tributos.js';
 import { AVISOS_DE_DADOS_SIMULADOS } from '../operacao/aviso-dados-simulados.js';
+import { aliquotasParaJson } from '../aliquotas/resolvedor.js';
 
 /**
  * Trechos de pedágio e totais por tributo. Cada trecho recebe a alíquota padrão de CBS, de IBS
@@ -37,14 +38,37 @@ function tributoDoTrecho(aliquota, aliquotaEfetiva, baseCalculo) {
   };
 }
 
-function calcularTrecho(trecho, { baseCalculo, data, total, dados }) {
+/**
+ * Alíquotas do trecho como fração. A partir de 2027 vêm das alíquotas gerais da calculadora (lei
+ * do ente, alíquota oficial ou projeção), porque as tabelas oficiais só têm referência para 2026 e
+ * a calculadora oficial responde alíquota não encontrada nesses anos.
+ */
+function aliquotasDoTrecho(trecho, codigoUf, { data, dados }) {
+  const resolvidas = Number(data.slice(0, 4)) >= 2027 ? dados.resolverAliquotasGerais({ data, codigoUf, codigoMunicipio: trecho.municipio }) : null;
+  if (resolvidas !== null) {
+    return {
+      cbs: dividirPorCem(resolvidas.cbs.valor),
+      ibsEstadual: dividirPorCem(resolvidas.ibsEstadual.valor),
+      ibsMunicipal: dividirPorCem(resolvidas.ibsMunicipal.valor),
+      resolvidas,
+    };
+  }
+  return {
+    cbs: aliquotaPadrao(dados, TRIBUTOS.CBS, data, null, null),
+    ibsEstadual: aliquotaPadrao(dados, TRIBUTOS.IBS_ESTADUAL, data, codigoUf, null),
+    ibsMunicipal: aliquotaPadrao(dados, TRIBUTOS.IBS_MUNICIPAL, data, null, trecho.municipio),
+    resolvidas: dados.resolverAliquotasGerais({ data, codigoUf, codigoMunicipio: trecho.municipio }),
+  };
+}
+
+function calcularTrecho(trecho, contexto) {
+  const { baseCalculo, total, dados } = contexto;
   const codigoUf = dados.buscarCodigoUf(trecho.uf);
-  const cbs = aliquotaPadrao(dados, TRIBUTOS.CBS, data, null, null);
-  const ibsEstadual = aliquotaPadrao(dados, TRIBUTOS.IBS_ESTADUAL, data, codigoUf, null);
-  const ibsMunicipal = aliquotaPadrao(dados, TRIBUTOS.IBS_MUNICIPAL, data, null, trecho.municipio);
+  const { cbs, ibsEstadual, ibsMunicipal, resolvidas } = aliquotasDoTrecho(trecho, codigoUf, contexto);
   if (cbs === null || ibsEstadual === null || ibsMunicipal === null) throw campoInvalido('Erro ao obter alíquotas');
   const efetiva = (aliquota) => dividir(aliquota.multiplicar(trecho.extensao), total);
   return {
+    aliquotasAplicadas: resolvidas,
     numero: trecho.numero,
     municipio: trecho.municipio,
     uf: trecho.uf,
@@ -73,6 +97,14 @@ function totalDoTributo(trechos, campo) {
  *   ou alíquota não encontrada
  */
 export function calcularPedagio(entrada, dados) {
+  return calcularPedagioDetalhado(entrada, dados).resultado;
+}
+
+/**
+ * Mesmo cálculo de {@link calcularPedagio}, devolvendo também as alíquotas gerais aplicadas a cada
+ * trecho, com a situação e a fundamentação de cada uma.
+ */
+export function calcularPedagioDetalhado(entrada, dados) {
   const { trechos } = entrada;
   validarNumerosUnicos(trechos);
   dados.validarMunicipio(entrada.codigoMunicipioOrigem, entrada.ufMunicipioOrigem);
@@ -84,7 +116,13 @@ export function calcularPedagio(entrada, dados) {
     total: extensaoTotal(trechos),
     dados,
   };
-  const calculados = trechos.map((trecho) => calcularTrecho(trecho, contexto)).sort((a, b) => a.numero - b.numero);
+  const comAliquotas = trechos.map((trecho) => calcularTrecho(trecho, contexto)).sort((a, b) => a.numero - b.numero);
+  const calculados = comAliquotas.map(({ aliquotasAplicadas, ...trecho }) => trecho);
+  const aliquotasAplicadas = comAliquotas.map(({ numero, aliquotasAplicadas: aplicadas }) => ({ numero, ...aliquotasParaJson(aplicadas) }));
+  return { resultado: montarResultado(entrada, contexto, calculados), aliquotasAplicadas };
+}
+
+function montarResultado(entrada, contexto, calculados) {
   return {
     dataHoraEmissao: entrada.dataHoraEmissao,
     municipioOrigem: entrada.codigoMunicipioOrigem,

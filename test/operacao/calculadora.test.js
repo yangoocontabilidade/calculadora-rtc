@@ -213,11 +213,25 @@ describe('modo de observabilidade', () => {
 
 describe('aviso de dados simulados', () => {
   const operacao = (data, itens) => ({ dhFatoGerador: `${data}T00:00:00-03:00`, itens });
-  test('regras na ordem do original', () => {
-    assert.equal(avisoDeDadosSimulados(operacao('2027-01-01', [])), 6);
+  test('2026: alíquotas fictícias para CST 010, 220 e 221; antes e nos demais, nenhum aviso', () => {
     assert.equal(avisoDeDadosSimulados(operacao('2026-01-01', [{ cst: '010' }])), 5);
     assert.equal(avisoDeDadosSimulados(operacao('2025-12-31', [{ cst: '220' }])), null);
     assert.equal(avisoDeDadosSimulados(operacao('2026-06-01', [{ cst: '000', impostoSeletivo: {} }])), null);
+  });
+
+  test('a partir de 2027 o caso depende do conteúdo da operação', () => {
+    const compra = { gCompraGov: { tpEnteGov: 1, tpOperGov: 1 } };
+    assert.equal(avisoDeDadosSimulados(operacao('2027-01-01', [{ cst: '000' }])), 1);
+    assert.equal(avisoDeDadosSimulados({ ...operacao('2027-01-01', [{ cst: '000' }]), ...compra }), 2);
+    assert.equal(avisoDeDadosSimulados(operacao('2027-01-01', [{ cst: '000', impostoSeletivo: {} }])), 3);
+    assert.equal(avisoDeDadosSimulados({ ...operacao('2027-01-01', [{ cst: '000', impostoSeletivo: {} }]), ...compra }), 4);
+    assert.equal(avisoDeDadosSimulados(operacao('2027-01-01', [{ cst: '010' }])), 1);
+  });
+
+  test('alíquotas informadas pelo usuário a partir de 2027 são cálculo simulado', () => {
+    assert.equal(avisoDeDadosSimulados(operacao('2027-01-01', [{ cst: '000', aliquotasNominais: { cbs: '10' } }])), 6);
+    assert.equal(avisoDeDadosSimulados(operacao('2030-01-01', [{ cst: '000', aliquotasNominais: { impostoSeletivo: { adValorem: '5' } } }])), 6);
+    assert.equal(avisoDeDadosSimulados(operacao('2027-01-01', [{ cst: '000', aliquotasNominais: {} }])), 1);
   });
 });
 

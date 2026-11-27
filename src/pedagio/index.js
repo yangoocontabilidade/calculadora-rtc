@@ -2,7 +2,7 @@ import { ErroEstruturaEntrada, ErroLeituraEntrada } from '../erros/index.js';
 import { lerJsonDecimal, serializarMoeda } from '../numerico/index.js';
 import { paraJsonComDecimais } from '../contrato/json-numerico.js';
 import { validarPorModelo } from '../validacao/index.js';
-import { avisoDeDadosSimuladosDoPedagio, calcularPedagio, extensaoTotal } from './calculo.js';
+import { avisoDeDadosSimuladosDoPedagio, calcularPedagio, calcularPedagioDetalhado, extensaoTotal } from './calculo.js';
 import { MODELOS_DO_PEDAGIO, converterPedagio } from './entrada.js';
 
 export { MODELOS_DO_PEDAGIO, converterPedagio, extensaoTotal };
@@ -21,7 +21,7 @@ export function lerPedagioJson(textoJson) {
  *
  * @param {object} bruto entrada lida do JSON
  * @param {{ dados: object, validar?: boolean, mensagens?: Record<string, string> }} opcoes
- * @returns {{ resultado: ReturnType<typeof calcularPedagio>, avisoDadosSimulados: number | null }}
+ * @returns {{ resultado: ReturnType<typeof calcularPedagio>, aliquotasAplicadas: object[], avisoDadosSimulados: number | null }}
  */
 export function calcularPedagioDaEntrada(bruto, { dados, validar = true, mensagens } = {}) {
   const entrada = converterPedagio(bruto);
@@ -29,7 +29,8 @@ export function calcularPedagioDaEntrada(bruto, { dados, validar = true, mensage
     const violacoes = validarPorModelo(MODELOS_DO_PEDAGIO, 'PedagioInput', entrada, { mensagens });
     if (violacoes.length > 0) throw new ErroEstruturaEntrada(violacoes);
   }
-  return { resultado: calcularPedagio(entrada, dados), avisoDadosSimulados: avisoDeDadosSimuladosDoPedagio(entrada) };
+  const { resultado, aliquotasAplicadas } = calcularPedagioDetalhado(entrada, dados);
+  return { resultado, aliquotasAplicadas, avisoDadosSimulados: avisoDeDadosSimuladosDoPedagio(entrada) };
 }
 
 /** Data e hora como o original as escreve: deslocamento zero vira `Z`. */
@@ -49,4 +50,4 @@ export function resultadoDoPedagioParaJson(resultado) {
   return paraJsonComDecimais({ ...resultado, dataHoraEmissao: dataHoraDeSaida(resultado.dataHoraEmissao), total });
 }
 
-export { avisoDeDadosSimuladosDoPedagio, calcularPedagio };
+export { avisoDeDadosSimuladosDoPedagio, calcularPedagio, calcularPedagioDetalhado };

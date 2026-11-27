@@ -141,9 +141,19 @@ describe('regras do pedágio', () => {
     assert.match(resultadoDoPedagioParaJson(resultado), /"dataHoraEmissao":"2026-06-03T12:00:00Z"/);
   });
 
-  test('sem alíquota de referência vigente o pedágio não é calculado', () => {
-    const r = resposta(() => calcularPedagioDaEntrada(pedagio({ dataHoraEmissao: '2027-01-01T00:00:00-03:00' }), { dados }));
-    assert.equal(r.status, 404);
+  test('a partir de 2027 o pedágio usa as alíquotas gerais da calculadora', () => {
+    const { resultado, aliquotasAplicadas } = calcularPedagioDaEntrada(pedagio({ dataHoraEmissao: '2027-01-01T00:00:00-03:00' }), { dados });
+    assert.equal(resultado.trechos[0].cbs.aliquota.paraTextoPlano(), '11.200000');
+    assert.equal(resultado.trechos[0].ibsEstadual.aliquota.paraTextoPlano(), '0.050000');
+    assert.equal(aliquotasAplicadas[0].numero, 1);
+    assert.equal(aliquotasAplicadas[0].cbs.situacao, 'PROJECAO');
+    assert.equal(aliquotasAplicadas[0].ibsMunicipal.situacao, 'OFICIAL');
+  });
+
+  test('em 2026 as alíquotas vêm das tabelas oficiais e são registradas como oficiais', () => {
+    const { resultado, aliquotasAplicadas } = calcularPedagioDaEntrada(pedagio(), { dados });
+    assert.equal(resultado.trechos[0].cbs.aliquota.paraTextoPlano(), '0.900000');
+    assert.equal(aliquotasAplicadas[0].cbs.situacao, 'OFICIAL');
   });
 
   test('estrutura: obrigatórios, tamanhos e limites, na ordem de declaração', () => {
