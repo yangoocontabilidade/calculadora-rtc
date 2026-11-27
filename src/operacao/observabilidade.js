@@ -6,7 +6,7 @@ import {
   erroDeValidacao,
 } from '../erros/index.js';
 import {
-  calcularItem,
+  calcularItemDetalhado,
   compararNumeroDoObjeto,
   montarOperacaoDeConsumo,
   prepararOperacao,
@@ -96,8 +96,7 @@ function processarItem({ operacao, item, indice, data, tipoDfe }, opcoes) {
   if (violacoes.length > 0) return itemComViolacoes(item, indice, violacoes, baseUrl);
   const nObj = item.numero ?? indice + 1;
   try {
-    const tribCalc = calcularItem({ operacao, item, data, tipoDfe }, opcoes);
-    const simulado = item.aliquotasNominais !== null && item.aliquotasNominais !== undefined;
+    const { tribCalc, simulado } = calcularItemDetalhado({ operacao, item, data, tipoDfe }, opcoes);
     return { nObj, estadoItem: simulado ? ESTADO_ITEM.CALCULO_SIMULADO : ESTADO_ITEM.CALCULADO, tribCalc, erros: null };
   } catch (erro) {
     const { estado, erro: detalhe } = erroDeObservabilidade(erro, { indice, baseUrl });

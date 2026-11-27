@@ -156,7 +156,10 @@ export function converterBaseUnificadaNfse(bruto) {
     vPIS: decimal(bruto.vPIS, 'vPIS'),
     vCOFINS: decimal(bruto.vCOFINS, 'vCOFINS'),
     regApIBSCBSSN: lerRegimeDeApuracao(bruto.regApIBSCBSSN, 'regApIBSCBSSN'),
-    documentos: ausente(bruto.documentos) ? null : bruto.documentos.map(converterDocumento),
+    documentos: ausente(bruto.documentos) ? null : bruto.documentos.map((documento) => {
+      if (ausente(documento)) throw new ErroLeituraEntrada('Campo documentos não pode conter documento nulo');
+      return converterDocumento(documento);
+    }),
     locacao: converterLocacao(bruto.locacao),
   };
 }

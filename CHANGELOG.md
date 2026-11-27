@@ -16,7 +16,7 @@ Primeira versão. Baseada no motor-rtc 0.1.0, que reproduz a calculadora oficial
 - Lista `aliquotasAplicadas` no resultado de `calcularOperacao` e `calcularTributosDetalhado`, com situação, fundamentação e fonte de cada alíquota usada.
 - Registro de alíquotas próprias de Estados e Municípios a partir de 2029 (`dados/aliquotas-proprias.json`).
 - Imposto Seletivo pelo NCM, conforme os Anexos IV e V da MP 1.399/2026, a partir de 2027-02-02.
-- Cálculo dos regimes de alíquota fixa da incorporação imobiliária (220001, 220002, 221002, 221003) e do parcelamento do solo (220003, 221004).
+- Cálculo dos regimes de alíquota fixa da incorporação imobiliária (220001, 220002, 221002, 221003), do parcelamento do solo (220003, 221004) e da locação de imóvel sobre a receita bruta (221001), com a parcela de cada tributo em `aliquotasAplicadas`.
 - Cálculo da monofasia dos combustíveis (620001 a 620006), com o grupo de entrada `combustivel`, as alíquotas ad rem da CBS da Portaria MF 3.074/2026 e o IBS sobre o valor da operação em 2027 e 2028.
 - Pedágio calculado a partir de 2027, com as alíquotas aplicadas por trecho.
 - Dados curados da base dados-reforma-tributaria em `dados/reforma`.
@@ -34,3 +34,6 @@ Primeira versão. Baseada no motor-rtc 0.1.0, que reproduz a calculadora oficial
 - Aviso de dados simulados conforme os casos documentados a partir de 2027.
 - Data e hora com fração de segundo aceita; ponteiro de erro do item como JSON Pointer também para campos aninhados.
 - Na monofasia: cálculo não mais descartado na situação monofásica, volume de biocombustível retido sem arredondamento antecipado e total do item sem valor negativo.
+- Estado `CALCULO_SIMULADO` da observabilidade pelo mesmo critério do `calculoSimulado` do modo normal.
+- Extensão de trecho de pedágio zero ou negativa, lista com elemento nulo e objeto do ROC sem `tribCalc` recusados como erro de entrada.
+- Mensagem do `CAL-007` sem o anúncio de funcionalidade em versão futura.

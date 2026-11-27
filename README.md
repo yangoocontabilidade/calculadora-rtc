@@ -3,7 +3,7 @@
 [![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue.svg)](LICENSE)
 [![Node.js 22+](https://img.shields.io/badge/node-%3E%3D22-339933.svg)](package.json)
 [![Sem dependências](https://img.shields.io/badge/depend%C3%AAncias-0-brightgreen.svg)](package.json)
-[![Testes](https://img.shields.io/badge/testes-1943-success.svg)](docs/verificacao.md)
+[![Testes](https://img.shields.io/badge/testes-1947-success.svg)](docs/verificacao.md)
 [![Data de corte das alíquotas](https://img.shields.io/badge/al%C3%ADquotas-corte%2026%2F11%2F2026-lightgrey.svg)](docs/aliquotas.md)
 
 A **calculadora-rtc** calcula a **CBS** (Contribuição sobre Bens e Serviços), o **IBS** (Imposto sobre Bens e Serviços, estadual e municipal) e o **Imposto Seletivo (IS)** da **Reforma Tributária do Consumo (RTC)**, conforme a **LC 214/2025**, para qualquer ano da transição, **de 2026 a 2033 e seguintes, sem que seja preciso informar alíquotas**.
@@ -43,10 +43,11 @@ Ela foi construída a partir da **calculadora oficial da Receita Federal** do re
 |---|---|
 | CBS, IBS estadual, IBS municipal e Imposto Seletivo por item e por operação, com totais e memória de cálculo | Igual à oficial, com as correções descritas abaixo |
 | Alíquotas de CBS e IBS de 2026 em diante sem informar nada na entrada | Novo: alíquotas oficiais e projeções embutidas |
-| Alíquotas aplicadas a cada item, com situação (`OFICIAL`, `PROJECAO`, `INFORMADA`, `LEI_DO_ENTE`), fundamentação e fonte | Novo |
+| Alíquotas aplicadas a cada item, com situação (`OFICIAL`, `PROJECAO`, `MP_EFEITOS_FUTUROS`, `INFORMADA`, `LEI_DO_ENTE`), fundamentação e fonte | Novo |
 | Alíquotas próprias de Estados e Municípios a partir de 2029, quando houver lei do ente registrada | Novo |
 | Monofasia dos combustíveis (cClassTrib 620001 a 620006), com as alíquotas ad rem da CBS da Portaria MF 3.074/2026 | Novo: a oficial responde erro de falta de implementação |
 | Regimes de alíquota fixa da incorporação imobiliária (2,08% e 0,53%) e do parcelamento do solo (3,65%) | Novo: a oficial responde erro de falta de implementação |
+| Locação de imóvel tributada sobre a receita bruta (3,65%) a partir de 2027 | Novo: a oficial exige as alíquotas na entrada |
 | Alíquota ad valorem do Imposto Seletivo pelo NCM, conforme a MP 1.399/2026 | Novo, a partir de 2027-02-02 |
 | Compras governamentais, suspensão com tributação regular, diferimento e redução de alíquota | Igual à oficial, com correções |
 | Modo de observabilidade, com um erro por item | Igual à oficial |
@@ -137,7 +138,9 @@ O resultado mantém o formato da API oficial. As alíquotas usadas vêm à parte
 }]
 ```
 
-A mesma operação em 2033 resulta em CBS de 113,00, IBS estadual de 158,53 e IBS municipal de 28,47. Item calculado com alíquota projetada ou informada sai com `calculoSimulado: true`.
+A mesma operação em 2033 resulta em CBS de 113,00, IBS estadual de 158,53 e IBS municipal de 28,47. Item calculado com alíquota projetada, informada ou de medida provisória sai com `calculoSimulado: true`.
+
+Os imports `calculadora-rtc/...` funcionam em scripts dentro do clone. Em outro projeto, instale a partir do clone (`npm install ../calculadora-rtc`) e aponte a fonte de dados para `node_modules/calculadora-rtc/dados`.
 
 Bases de cálculo, pedágio, dados abertos, XML e uso no navegador estão em [docs/uso.md](docs/uso.md).
 
@@ -171,11 +174,11 @@ Os itens com tributação monofásica (CST 620, cClassTrib 620001 a 620006) info
 | IBS em 2027 e 2028 | 0,05% estadual e 0,05% municipal sobre o valor da operação, na etapa em que a CBS é cobrada (LC 214/2025, art. 344, parágrafo único, III) |
 | IBS a partir de 2029 | Alíquota ad rem informada em `combustivel.adRemIbs`, porque ainda não foi fixada nem estimada oficialmente |
 
-No exemplo, a CBS é de 792,50 (1.000 L × 0,7925) e o IBS, de 6,00 (0,10% de 6.000). As alíquotas da CBS podem ser substituídas por `adRemCbs` e `adRemCbsBiocombustivel`. Nas operações com mistura (620002, 620004 a 620006), o percentual de biocombustível é informado em `percentualBiocombustivel`. Os detalhes estão em [docs/aliquotas.md](docs/aliquotas.md#monofasia-dos-combustíveis).
+No exemplo, a CBS é de 792,50 (1.000 L × 0,7925) e o IBS, de 6,00 (0,10% de 6.000). A `unidade` do item deve ser a do combustível (`L` ou `KG`). Em 2026 não há alíquotas ad rem cadastradas, e `adRemCbs` e `adRemIbs` devem ser informadas. Compra governamental com combustível é recusada, por falta de regra de cálculo. As alíquotas da CBS podem ser substituídas por `adRemCbs` e `adRemCbsBiocombustivel`. Nas operações com mistura (620002, 620004 a 620006), o percentual de biocombustível é informado em `percentualBiocombustivel`. Os detalhes estão em [docs/aliquotas.md](docs/aliquotas.md#monofasia-dos-combustíveis).
 
 ## Imposto Seletivo
 
-Quando o item traz o grupo `impostoSeletivo` e não informa a alíquota, a alíquota ad valorem é obtida pelo NCM, conforme os Anexos IV e V da **MP 1.399/2026**, para fatos geradores a partir de 2027-02-02: bebidas açucaradas, cervejas, vinhos, destilados, produtos fumígenos, aeronaves e embarcações. NCM cuja alíquota depende de dado que o código não traz (teor alcoólico, destaque Ex, características de veículos) continua exigindo a alíquota informada. A situação `MP_EFEITOS_FUTUROS` indica que a medida provisória ainda pode ser alterada ou perder a eficácia.
+Quando o item traz o grupo `impostoSeletivo` e não informa a alíquota, a alíquota ad valorem é obtida pelo NCM, conforme os Anexos IV e V da **MP 1.399/2026**, para fatos geradores a partir de 2027-02-02: bebidas açucaradas, cervejas, vinhos, destilados, produtos fumígenos, aeronaves e embarcações. NCM cuja alíquota depende de dado que o código não traz (teor alcoólico, destaque Ex, características de veículos) e a extração de bens minerais continuam exigindo a alíquota informada. A situação `MP_EFEITOS_FUTUROS` indica que a medida provisória ainda pode ser alterada ou perder a eficácia.
 
 ## Diferenças em relação à calculadora oficial
 
@@ -189,6 +192,9 @@ A calculadora-rtc mantém o comportamento da calculadora oficial 1.6.1 em tudo o
 | Base por componentes com Imposto Seletivo | Base de CBS e IBS sem o valor da mercadoria | Derivada dos componentes |
 | Monofasia dos combustíveis | Erro de falta de implementação | Calculada |
 | Incorporação imobiliária e parcelamento do solo | Erro de falta de implementação | Calculados pela alíquota fixa da LC 214/2025 |
+| Locação de imóvel sobre a receita bruta (221001) a partir de 2027 | Alíquotas exigidas na entrada | 3,65% distribuídos pelas referências; as informadas prevalecem |
+| `calculoSimulado` e estado `CALCULO_SIMULADO` | Só com alíquota informada | Também com alíquota projetada ou de medida provisória, nos dois modos |
+| Extensão do trecho de pedágio zero ou negativa | Divisão por zero (500) ou trecho negativo | Recusada na validação (400) |
 | Imposto Seletivo | Alíquotas anuladas nos dados; só com alíquota informada | Pelo NCM, conforme a MP 1.399/2026, a partir de 2027-02-02 |
 | Pedágio a partir de 2027 | Erro de alíquota não encontrada | Calculado com as alíquotas embutidas |
 | Aviso de dados simulados | Sempre 6 a partir de 2027 | Casos 1 a 6, conforme a documentação oficial |
@@ -210,7 +216,7 @@ O método está descrito em [docs/engenharia-reversa.md](docs/engenharia-reversa
 
 ## Verificação
 
-A suíte tem **1.943 testes** (`node --test`), todos passando, entre eles:
+Com o clone oficial (`CALCULADORA_OFICIAL`), a suíte tem **1.947 testes**, todos passando; sem ele, os testes de comparação são pulados. Entre os testes estão:
 
 - a **regressão oficial de 262 itens**, que continua produzindo JSON idêntico ao gabarito oficial, caractere por caractere, inclusive os 738 textos de memória de cálculo;
 - os **valores esperados** extraídos dos testes Java oficiais e os testes de controlador oficiais refeitos na calculadora;
@@ -255,8 +261,9 @@ calculadora-rtc/
 ## O que ainda não está coberto
 
 - Alíquotas ad rem do IBS sobre combustíveis a partir de 2029 e alíquotas próprias de Estados e Municípios: dependem de atos ainda não publicados e devem ser informadas.
-- Classificações que continuam sem cálculo definido: 620007 e as séries 800, 810, 811 e 830001 (transferências, ajustes e estornos), que respondem erro de falta de implementação.
-- Créditos presumidos, ajuste de competência, estorno de crédito e Zona Franca de Manaus.
+- Classificações que continuam sem cálculo definido: a classificação 620007, as séries 800, 810 e 811 e a classificação 830001 (transferências, ajustes e estornos), que respondem erro de falta de implementação.
+- Regime específico dos serviços financeiros, créditos presumidos, ajuste de competência, estorno de crédito e Zona Franca de Manaus.
+- Consultas de NFS-e sobre indicador de operação e locais de fornecimento e incidência.
 - Validação de XML contra os XSD oficiais.
 - Versões da calculadora oficial posteriores à 1.6.1.
 

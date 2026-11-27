@@ -42,6 +42,7 @@ export function criarConsultasDeClassificacao({ tabelas, indices }) {
     return classificacao;
   }
 
+  /** O CST existe e está vigente na data para o tributo. */
   function existeCst(cst, idTributo, data) {
     exigirData(data);
     return (indices.situacoesPorCodigo.get(cst) ?? []).some(

@@ -1,4 +1,6 @@
 import { criarErro, ErroDominio } from '../erros/index.js';
+import { siglaDfeInvalida } from '../dados/erros-de-consulta.js';
+import { normalizarSigla, resolverSiglaDfe } from '../dados/siglas-dfe.js';
 
 const TRIBUTOS_CBS_IBS = 'CBS e IBS';
 const TAMANHO_NCM_COMPLETO = 8;
@@ -10,33 +12,23 @@ const CLASSIFICACOES_DE_EXCECAO = new Set(['200038']);
 /** Documentos em que a nomenclatura é sempre rígida, qualquer que seja o modo. */
 const TRIO_RIGIDO = new Set(['NFE', 'NFCE', 'NFSE']);
 
-const SIGLAS = Object.freeze({
-  NFEABI: 'NFe ABI', NFE: 'NFe', NFCE: 'NFCe', CTE: 'CTe', CTEOS: 'CTe OS', CTESIMPLIFICADO: 'CT-e Simplificado',
-  BPE: 'BPe', BPETA: 'BPe TA', BPETM: 'BPe TM', NF3E: 'NF3e', NFSE: 'NFSe', NFSEVIA: 'NFSe Via', NFCOM: 'NFCom',
-  DERE: 'DERE', DIR: 'DIR', DUIMP: 'Duimp', NFAG: 'NFAg', NFGAS: 'NFGas',
-});
-
 export const MODOS_DE_NOMENCLATURA = Object.freeze({ PERMISSIVO: 'PERMISSIVO', RIGIDO: 'RIGIDO' });
 
 const preenchido = (texto) => typeof texto === 'string' && texto.trim() !== '';
 const comprimento = (texto) => (typeof texto === 'string' ? texto.length : 0);
 
-/** Maiúsculas, sem espaço, hífen nem sublinhado. */
-export function normalizarSigla(sigla) {
-  return sigla == null ? '' : sigla.toUpperCase().replace(/[\s\-_]/g, '');
-}
-
 /**
  * Chave do documento no enumerado de siglas.
  * @throws {ErroDominio} SiglaDFeNaoEncontradaException
  */
-export function chaveDaSigla(sigla) {
-  const chave = normalizarSigla(sigla);
-  if (!Object.hasOwn(SIGLAS, chave)) {
-    throw new ErroDominio({ excecao: 'SiglaDFeNaoEncontradaException', mensagem: `Sigla DFe inválida: ${sigla}` });
-  }
-  return chave;
+function chaveDaSigla(sigla) {
+  const resolvida = resolverSiglaDfe(sigla);
+  if (resolvida === null) throw siglaDfeInvalida(sigla);
+  return resolvida.chave;
 }
+
+/** Sigla de exibição do documento a partir da chave. */
+const siglaDaChave = (chave) => resolverSiglaDfe(chave).sigla;
 
 /** O documento admite Imposto Seletivo (NF-e e NFC-e). */
 export const admiteImpostoSeletivo = (sigla) => ['NFE', 'NFCE'].includes(normalizarSigla(sigla));
@@ -117,7 +109,7 @@ function incompativel(nomenclatura, classificacao, chave) {
   return criarErro('NomenclaturaIncompativelTipoDfeException', {
     nomenclatura,
     cClassTrib: classificacao.codigo,
-    siglaDfe: SIGLAS[chave],
+    siglaDfe: siglaDaChave(chave),
   });
 }
 
@@ -131,7 +123,7 @@ function exigirUnica(contexto, tipo) {
 function exigirNcmOuNbs({ dados, classificacao, ncm, nbs, data, chave }) {
   if (preenchido(ncm)) return exigirCompleto(dados, 'NCM', ncm, classificacao, data);
   if (preenchido(nbs)) return exigirCompleto(dados, 'NBS', nbs, classificacao, data);
-  throw criarErro('NomenclaturaObrigatoriaNaoInformadaException', { cClassTrib: classificacao.codigo, siglaDfe: SIGLAS[chave] });
+  throw criarErro('NomenclaturaObrigatoriaNaoInformadaException', { cClassTrib: classificacao.codigo, siglaDfe: siglaDaChave(chave) });
 }
 
 function validarSemExigencia({ dados, classificacao, ncm, nbs, data, chave, modo }) {
@@ -144,7 +136,7 @@ function validarSemExigencia({ dados, classificacao, ncm, nbs, data, chave, modo
     return;
   }
   if (modo === MODOS_DE_NOMENCLATURA.RIGIDO) {
-    throw criarErro('NomenclaturaNaoPermitidaTipoDfeException', { cClassTrib: classificacao.codigo, siglaDfe: SIGLAS[chave] });
+    throw criarErro('NomenclaturaNaoPermitidaTipoDfeException', { cClassTrib: classificacao.codigo, siglaDfe: siglaDaChave(chave) });
   }
   if (ncmInformado) dados.validarNcmAplicavel(ncm, classificacao.id, classificacao.codigo, data, TRIBUTOS_CBS_IBS);
   else dados.validarNbsAplicavel(nbs, classificacao.id, classificacao.codigo, data, TRIBUTOS_CBS_IBS);

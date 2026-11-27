@@ -51,11 +51,14 @@ export function converterPedagio(bruto) {
     cst: texto(bruto.cst),
     cClassTrib: texto(bruto.cClassTrib),
     baseCalculo: decimal(bruto.baseCalculo, 'baseCalculo'),
-    trechos: ausente(bruto.trechos) ? null : bruto.trechos.map(converterTrecho),
+    trechos: ausente(bruto.trechos) ? null : bruto.trechos.map((trecho) => {
+      if (ausente(trecho)) throw new ErroLeituraEntrada('Campo trechos não pode conter trecho nulo');
+      return converterTrecho(trecho);
+    }),
   };
 }
 
-const { notNull, notEmpty, positiveOrZero, min, max, size, digits } = REGRAS;
+const { notNull, notEmpty, positive, positiveOrZero, min, max, size, digits } = REGRAS;
 
 /** Regras de estrutura do pedágio, na ordem de declaração do modelo de entrada do original. */
 export const MODELOS_DO_PEDAGIO = Object.freeze({
@@ -72,6 +75,6 @@ export const MODELOS_DO_PEDAGIO = Object.freeze({
     { campo: 'numero', regras: [notNull, min(1)] },
     { campo: 'municipio', regras: [notNull, min(0), max(9999999)] },
     { campo: 'uf', regras: [notNull, size(2, 2)] },
-    { campo: 'extensao', regras: [notNull] },
+    { campo: 'extensao', regras: [notNull, positive] },
   ],
 });

@@ -18,7 +18,7 @@ Inclua, se possível:
 - passos ou entrada para reproduzir;
 - versão da calculadora e do Node.js ou navegador.
 
-Procuramos confirmar o recebimento em até 7 dias e manter quem relatou informado sobre a análise. Depois de publicada a correção, o relato pode ser divulgado com crédito a quem o fez, se essa pessoa desejar.
+Sempre que possível, o recebimento é confirmado e quem relatou é mantido informado sobre a análise. Depois de publicada a correção, o relato pode ser divulgado com crédito a quem o fez, se essa pessoa desejar.
 
 ## O que relatar por este canal
 

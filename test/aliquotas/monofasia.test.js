@@ -31,7 +31,7 @@ function calcular(data, cClassTrib, combustivel, item = {}) {
 }
 
 describe('alíquotas ad rem da CBS (Portaria MF 3.074/2026)', () => {
-  test('valem a partir de 8 de janeiro de 2027, o 91º dia da publicação', () => {
+  test('valem a partir de 8 de janeiro de 2027', () => {
     assert.equal(monofasia.cbsAdRem('GASOLINA', '2027-01-07'), null);
     assert.equal(texto(monofasia.cbsAdRem('GASOLINA', '2027-01-08').valor), '0.7925');
     assert.equal(monofasia.cbsAdRem('GASOLINA', '2027-01-08').situacao, 'OFICIAL');
@@ -60,6 +60,7 @@ describe('alíquotas ad rem da CBS (Portaria MF 3.074/2026)', () => {
     assert.notEqual(monofasia.ibsSobreOValor('2027-01-01'), null);
     assert.notEqual(monofasia.ibsSobreOValor('2028-12-31'), null);
     assert.equal(monofasia.ibsSobreOValor('2029-01-01'), null);
+    assert.deepEqual(monofasia.periodoDoIbsSobreOValor(), { inicio: '2027-01-01', fim: '2028-12-31' });
   });
 });
 
@@ -131,5 +132,35 @@ describe('cálculo da monofasia', () => {
   test('sem o grupo combustivel ou com código desconhecido o item é recusado', () => {
     assert.match(capturarErro(() => calcular('2027-03-10', '620001', undefined)).message, /grupo combustivel/);
     assert.match(capturarErro(() => calcular('2027-03-10', '620001', { codigo: 'XYZ' })).message, /Combustível desconhecido/);
+    assert.match(capturarErro(() => calcular('2027-03-10', '620001', { codigo: 'toString' })).message, /Combustível desconhecido/);
+  });
+
+  test('a unidade do item deve ser a do combustível', () => {
+    assert.match(capturarErro(() => calcular('2027-03-10', '620001', { codigo: 'GASOLINA' }, { unidade: 'UN' })).message, /em L/);
+    assert.match(capturarErro(() => calcular('2027-03-10', '620001', { codigo: 'GLP' })).message, /em KG/);
+    assert.doesNotThrow(() => calcular('2027-03-10', '620001', { codigo: 'GASOLINA' }, { unidade: 'l' }));
+  });
+
+  test('em 2026 o IBS ad rem é exigido sem citar outro ano', () => {
+    const erro = capturarErro(() => calcular('2026-06-01', '620001', { codigo: 'GASOLINA', adRemCbs: '0.10' }));
+    assert.match(erro.message, /fixada para 2026-06-01/);
+  });
+
+  test('compra governamental com combustível é recusada', () => {
+    const erro = capturarErro(() =>
+      calcularOperacao(
+        converterOperacao({
+          id: 'x',
+          versao: '1',
+          dhFatoGerador: '2027-03-10T10:00:00-03:00',
+          municipio: 4314902,
+          uf: 'RS',
+          gCompraGov: { tpEnteGov: 1, tpOperGov: 1 },
+          itens: [{ numero: 1, ncm: '27101259', cst: '620', cClassTrib: '620001', baseCalculo: '6000', quantidade: '1000', unidade: 'L', combustivel: { codigo: 'GASOLINA' } }],
+        }),
+        { dados },
+      ),
+    );
+    assert.match(erro.message, /Compra governamental/);
   });
 });

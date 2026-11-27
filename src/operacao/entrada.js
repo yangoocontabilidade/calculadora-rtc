@@ -91,6 +91,10 @@ function dataHoraValida(partes) {
  * Data e hora com deslocamento obrigatório, formato fixo e data existente no calendário. A fração
  * de segundo é aceita e não altera a data do fato gerador; a calculadora oficial a recusa, embora
  * o formato ISO 8601 a admita.
+ *
+ * @param {unknown} valor texto lido do JSON
+ * @param {string} campo nome do campo, citado na mensagem de erro
+ * @returns {string | null} o texto validado, ou nulo se ausente
  */
 export function lerDataHora(valor, campo) {
   if (ausente(valor)) return null;
@@ -177,7 +181,8 @@ export function converterItem(bruto) {
 function converterItens(bruto) {
   if (ausente(bruto)) return null;
   if (!Array.isArray(bruto)) throw new ErroLeituraEntrada('Campo itens deve ser uma lista');
-  return bruto.map((item) => (ausente(item) ? null : converterItem(item)));
+  if (bruto.some(ausente)) throw new ErroLeituraEntrada('Campo itens não pode conter item nulo');
+  return bruto.map(converterItem);
 }
 
 function converterCompraGovernamental(bruto) {

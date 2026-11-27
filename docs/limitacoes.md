@@ -7,15 +7,27 @@
 - **Alíquotas próprias de Estados e Municípios.** Nenhuma lei de ente está registrada; a partir de 2029, a calculadora usa a referência da esfera.
 - **IBS sobre combustíveis a partir de 2029.** Não há alíquota ad rem fixada nem estimada oficialmente; ela deve ser informada.
 - **Combustível pelo NCM ou pelo código ANP.** Não há correspondência oficial; o combustível é informado no item.
-- **Imposto Seletivo.** NCM cuja alíquota depende de teor alcoólico, destaque Ex ou características do veículo exige a alíquota informada. A alíquota ad rem dos cigarros não é aplicada automaticamente.
+- **Imposto Seletivo.** NCM cuja alíquota depende de teor alcoólico, destaque Ex ou características do veículo exige a alíquota informada. A alíquota ad rem dos cigarros não é aplicada automaticamente. A extração de bens minerais com incidência registrada nos dados oficiais (minério de ferro, petróleo e gás natural, NCM 2601, 2709 e 2711) também não tem alíquota automática e exige a alíquota informada.
+- **Unidade do combustível.** A quantidade do item com monofasia deve estar na unidade cadastrada do combustível (`L` ou `KG`); outra unidade é recusada. A conversão do volume a 20 °C cabe a quem informa a quantidade.
+- **Combustível em 2026.** Antes de 2027-01-08 não há alíquota ad rem da CBS cadastrada, e em 2026 não há alíquota ad rem do IBS; os itens com monofasia exigem as duas informadas.
 
 ## Sem cálculo definido
 
 Continuam respondendo erro de falta de implementação (`CAL-007`), como na calculadora oficial:
 
 - a classificação 620007 (perecimento, deterioração, roubo, furto ou extravio no regime monofásico);
-- as séries 800, 810 e 811 e a classificação 830001 (transferências, ajustes e estornos);
-- os grupos de transferência de crédito, ajuste de competência, estorno de crédito, crédito presumido e devolução de tributos, sempre ausentes no cálculo.
+- as séries 800, 810 e 811 e a classificação 830001 (transferências, ajustes e estornos).
+
+Não são produzidos pelo cálculo, como na oficial, os grupos de transferência de crédito, ajuste de competência, estorno de crédito, crédito presumido e devolução de tributos.
+
+Não respondem erro, mas usam as alíquotas gerais por falta de regime específico na calculadora:
+
+- os serviços financeiros e as operações do FGTS (010001 e 010002), cujo regime específico (LC 214/2025, arts. 181 e seguintes) não está implementado;
+- as operações da Zona Franca de Manaus e das áreas de livre comércio, sem os créditos presumidos próprios.
+
+Nesses casos, as alíquotas do regime podem ser informadas em `aliquotasNominais`.
+
+A compra governamental com combustível de tributação monofásica é recusada, porque a redução da compra governamental se aplica a alíquota ad valorem e não há regra de cálculo para a alíquota ad rem.
 
 ## Fora do escopo atual
 

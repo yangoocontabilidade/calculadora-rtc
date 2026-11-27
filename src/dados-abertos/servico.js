@@ -33,6 +33,11 @@ function dataDeAtualizacao(valor) {
 /** Parâmetro inválido é erro de entrada (400); na calculadora oficial esses casos respondem erro interno. */
 const erroValidacao = (mensagem) => criarErro('CampoInvalidoException', { mensagem });
 
+/**
+ * Serviço com as consultas de dados abertos do controlador oficial, uma função por rota.
+ *
+ * @param {object} dados repositório criado por `criarRepositorio`
+ */
 export function criarServicoDeDadosAbertos(dados) {
   /** Sigla do DF-e no conjunto conhecido; desconhecida é erro de sigla inválida. */
   function siglaConhecida(sigla) {

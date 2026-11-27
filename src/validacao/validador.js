@@ -20,7 +20,9 @@ const ausente = (valor) => valor === null || valor === undefined;
 const quantidadeDeDigitos = (valor) => (valor < 0n ? -valor : valor).toString().length;
 
 function comoDecimal(valor) {
-  return valor instanceof Decimal ? valor : Decimal.de(typeof valor === 'number' ? BigInt(valor) : valor);
+  if (valor instanceof Decimal) return valor;
+  if (typeof valor === 'number') return Decimal.de(Number.isInteger(valor) ? BigInt(valor) : String(valor));
+  return Decimal.de(valor);
 }
 
 /** O texto tem algum caractere acima do espaço, como o `trim` do Java considera. */

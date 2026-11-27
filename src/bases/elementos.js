@@ -33,6 +33,14 @@ export const CAMPOS_DOS_COMPONENTES = Object.freeze(ELEMENTOS_DA_BASE.map(({ cam
 const anoValido = (item, ano) => ano >= item.anoInicio && ano <= item.anoFim;
 const naturezaValida = (item, natureza) => item.natureza === null || (natureza !== null && item.natureza === natureza);
 
+/**
+ * O elemento compõe a base no ano, na natureza da operação e no tipo de documento informados.
+ *
+ * @param {object} item elemento da base
+ * @param {number} ano
+ * @param {string | null} natureza
+ * @param {string} tipoDocumento
+ */
 export function compoeBase(item, ano, natureza, tipoDocumento) {
   return anoValido(item, ano) && naturezaValida(item, natureza) && item.tiposDocumento.has(tipoDocumento);
 }

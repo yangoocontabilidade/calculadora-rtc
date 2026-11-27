@@ -91,7 +91,9 @@ Todo erro tem o tipo da exceção do original. `paraRespostaDeErro(erro, { baseU
 | Regra de negócio violada, inclusive base negativa, item repetido e alíquota de combustível ausente | 422 |
 | Erro sem tratador próprio | 500, "Erro de sistema não previsto" |
 
-No modo de observabilidade, `calcularTributosComObservabilidade` devolve cada item com `estadoItem` (`CALCULADO`, `CALCULO_SIMULADO`, `INCONSISTENCIA_ENTRADA`, `FALHA_TECNICA`, `NAO_IMPLEMENTADO`) e a lista `erros` com `type`, `title`, `code`, `pointer` (JSON Pointer, também para campos aninhados) e `detail`. Erros que impedem a operação inteira lançam `ErrosDoCalculo`.
+As mensagens seguem o catálogo oficial, com uma exceção: a do `CAL-007` (classificação sem tratamento implementado) mantém a primeira frase, "A classificação tributária {código} ainda não possui tratamento tributário implementado na Calculadora.", sem a segunda, que no original anuncia a funcionalidade para uma versão futura.
+
+No modo de observabilidade, `calcularTributosComObservabilidade` devolve cada item com `estadoItem` (`CALCULADO`, `CALCULO_SIMULADO`, `INCONSISTENCIA_ENTRADA`, `FALHA_TECNICA`, `NAO_IMPLEMENTADO`) e a lista `erros` com `type`, `title`, `code`, `pointer` (JSON Pointer, também para campos aninhados) e `detail`. O item sai como `CALCULO_SIMULADO` pelo mesmo critério do `calculoSimulado` do modo normal: alíquota informada, projetada ou de medida provisória. Erros que impedem a operação inteira lançam `ErrosDoCalculo`.
 
 ## Aviso de dados simulados
 

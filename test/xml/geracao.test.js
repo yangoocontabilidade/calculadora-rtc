@@ -116,6 +116,14 @@ describe('geração de XML', () => {
     assert.match(gerarXml(comUnidade, 'nfe'), /<uTrib>A&lt;&amp;&gt;<\/uTrib>/);
   });
 
+  test('objeto do ROC nulo ou sem tribCalc é campo inválido (400)', () => {
+    for (const roc of [{ objetos: [{ nObj: 1 }], total: { tribCalc: {} } }, { objetos: [null], total: { tribCalc: {} } }]) {
+      const erro = paraRespostaDeErro(capturarErro(() => gerarXml(roc, 'nfe')), { baseUrl: 'http://localhost:8080', instante: '2026-01-01T00:00:00Z' });
+      assert.equal(erro.status, 400);
+      assert.equal(erro.detail, 'Objeto do ROC sem o grupo tribCalc');
+    }
+  });
+
   test('listagens de documentos de geração e de validação', () => {
     assert.deepEqual(listarDocumentosDeGeracao().map(({ mnemonico }) => mnemonico), DOCUMENTOS);
     assert.deepEqual(listarDocumentosDeValidacao()[2], { nome: 'NFSe', mnemonico: 'nfse', versaoNotaTecnica: 'v1.01.03 - NT004' });

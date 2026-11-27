@@ -7,7 +7,7 @@ Esta pasta traz os dados curados da base [dados-reforma-tributaria](https://gith
 | `registros.json` | Os 203 parâmetros curados, de todos os grupos |
 | `aliquotas/registros.json` | Alíquotas de CBS e IBS por ano de transição |
 | `cbs/aliquotas.json` | Alíquotas e cenários da CBS |
-| `ibs/estadual`, `ibs/municipal`, `ibs/referencia` | Alíquotas do IBS e cadastro dos entes (27 UF e 5.571 localidades) |
+| `ibs/estadual`, `ibs/municipal`, `ibs/referencia` | Alíquotas do IBS e cadastro dos entes (27 UFs e 5.571 localidades) |
 | `imposto-seletivo/registros.json` | Parâmetros do Imposto Seletivo (MP 1.399/2026) |
 | `reducoes/registros.json` | Reduções de alíquota |
 | `cashback/registros.json` | Devolução de tributos a pessoas físicas |

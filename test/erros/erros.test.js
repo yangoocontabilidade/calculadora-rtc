@@ -224,7 +224,7 @@ describe('fábrica de erros', () => {
     );
     assert.equal(
       criarErro('ErroFaltaImplementacaoException', { classificacao: '550001' }).message,
-      'A classificação tributária 550001 ainda não possui tratamento tributário implementado na Calculadora. Essa funcionalidade está prevista no roadmap e será disponibilizada em versão futura.',
+      'A classificação tributária 550001 ainda não possui tratamento tributário implementado na Calculadora.',
     );
     assert.equal(
       criarErro('ErroFaltaImplementacaoException', { tpDoc: 9, sigla: 'DERE' }, { variante: 'tipoDfe' }).message,

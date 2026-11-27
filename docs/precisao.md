@@ -22,7 +22,7 @@ A calculadora oficial calcula com `BigDecimal` do Java. A calculadora reproduz e
 | Alíquota | arredonda a 4 casas, retira zeros à direita e mantém no mínimo 2 | `0.20800000` → `"0.208"`; `8.8` → `"8.80"` |
 | Quantidade | inteiro se não há parte fracionária; senão 4 casas | `1000.0000` → `"1000"`; `55.55` → `"55.5500"` |
 
-Valor negativo num campo de moeda, alíquota ou quantidade é recusado antes do arredondamento, com a mensagem do original ("Números negativos não são permitidos para TDec1302").
+Na serialização do resultado, valor negativo num campo de moeda, alíquota ou quantidade é recusado antes do arredondamento, com a mensagem do original ("Números negativos não são permitidos para TDec1302").
 
 ## Forma textual
 

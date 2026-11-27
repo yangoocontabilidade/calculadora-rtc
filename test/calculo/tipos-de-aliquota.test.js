@@ -90,7 +90,7 @@ describe('tipo Padrão', () => {
 
   test('sem monofasia, as variáveis da monofasia são nulas', () => {
     const { monofasia } = selecionar({});
-    assert.deepEqual(Object.values(monofasia), [null, null, null, null, null, null]);
+    assert.deepEqual(Object.values(monofasia), [null, null, null, null, null]);
   });
 });
 

@@ -11,7 +11,7 @@ import { DOCUMENTOS, TIPOS_DE_DOCUMENTO } from './esquema-xml.js';
  * `BigDecimal`, como no original, que não reformata os números do ROC.
  */
 
-/** Recuo e fim do texto dos exemplos de saída do repositório oficial, gerados pelo próprio sistema. */
+/** Recuo dos exemplos de saída do repositório oficial, gerados pelo próprio sistema. */
 const RECUO_PADRAO = '  ';
 const ausente = (valor) => valor === null || valor === undefined;
 /** ROC inválido é erro de entrada (400); na calculadora oficial esses casos respondem erro interno. */
@@ -107,6 +107,7 @@ const numeroDoObjeto = (objeto) => String(objeto.nObj);
 function corpoDoDocumento(documento, roc) {
   const objetos = roc.objetos ?? [];
   const { itens } = documento;
+  if (objetos.some((objeto) => ausente(objeto) || ausente(objeto.tribCalc))) throw erroDeEntrada('Objeto do ROC sem o grupo tribCalc');
   if (itens.forma === 'varios' || itens.forma === 'nf3e') {
     const mensagem = itens.forma === 'nf3e' ? 'ROC deve conter ao menos um item' : 'ROC deve conter ao menos um objeto';
     if (objetos.length === 0) throw erroDeEntrada(mensagem);

@@ -16,9 +16,9 @@ Achados que dizem respeito à documentação oficial, e não ao código, estão 
 
 | Tratamento | Achados |
 |---|---|
-| Corrigido | 1, 3, 5, 6, 7, 11, 19, 22, 23, 24, 29, 30, 31 (validação de NCM e NBS), 33 |
+| Corrigido | 1, 3, 5, 6, 7, 11, 19, 22, 23, 24, 28 (extensão do trecho), 29, 30, 31 (validação de NCM e NBS), 33 |
 | Implementado | 9, 12, 13, 15 (em parte) |
-| Mantido | 2, 4, 8, 10, 14, 16, 17, 18, 20, 21, 25, 26, 27, 28, 31 (transferência do IBS), 32 |
+| Mantido | 2, 4, 8, 10, 14, 16, 17, 18, 20, 21, 25, 26, 27, 28 (rateio por trecho), 31 (transferência do IBS), 32 |
 | Informativo (testes oficiais) | 34 a 38 |
 
 ## Sumário
@@ -284,7 +284,7 @@ A vigência de ICMS e ISS até 2032 gera aviso na base unificada de NF-e e NFC-e
 
 **Efeito.** As frações somam 1 qualquer que seja o sinal, então o total é sempre base vezes alíquota, a menos do resíduo de arredondamento a 8 casas por trecho. Um trecho isolado pode ficar negativo (trechos de extensão -3 e 1 dão um trecho de -0.90 e total de 1.80), e o tributo por trecho, sem serializador próprio, é escrito negativo; o total, não. Extensão total zero resulta em divisão por zero (500). O tributo de cada trecho tem escala 8 e o total é arredondado uma única vez, como no achado 2.
 
-**Na calculadora-rtc.** Mantido. Os trechos são calculados em sequência; com falha em mais de um, vale a do primeiro.
+**Na calculadora-rtc.** Mantido o rateio, que dá sempre base vezes alíquota. Corrigida a extensão: o campo `extensao` deve ser maior que zero (validação `Positive`, erro 400), o que elimina o trecho negativo e a divisão por zero. Os trechos são calculados em sequência; com falha em mais de um, vale a do primeiro.
 
 ### 29. Pedágio sem alíquota a partir de 2027
 

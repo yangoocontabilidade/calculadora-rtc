@@ -16,6 +16,7 @@ const ID_CBS = TRIBUTOS.CBS.codigo;
 const TAMANHO_NCM_COMPLETO = 8;
 const TAMANHO_NBS_COMPLETO = 9;
 const UNIDADE_PADRAO = 'UN';
+const COMPONENTES_GERAIS = Object.freeze(['cbs', 'ibsEstadual', 'ibsMunicipal']);
 
 const ausente = (valor) => valor === null || valor === undefined;
 const vazio = (texto) => ausente(texto) || texto.trim() === '';
@@ -116,6 +117,13 @@ function validarBaseCalculo(operacao, item) {
   else validarBaseCalculoLegado(item);
 }
 
+/**
+ * Confere que o item não traz NCM e NBS ao mesmo tempo e que o código informado existe na data.
+ *
+ * @param {{ ncm?: string | null, nbs?: string | null }} item
+ * @param {string} data yyyy-MM-dd
+ * @param {object} dados repositório
+ */
 export function validarNcmNbs({ ncm, nbs }, data, dados) {
   if (preenchido(ncm) && preenchido(nbs)) throw criarErro('NcmNbsSimultaneasException');
   if (preenchido(ncm) && !dados.existeNcm(ncm, data)) throw criarErro('NcmNaoEncontradaException', { ncm, data });
@@ -194,7 +202,7 @@ function validarClassificacaoCbsIbs(classificacao, cst) {
 }
 
 function resolverClassificacaoCbsIbs(contexto, cClassTrib, cst) {
-  const { dados, item, data, tipoDfe } = contexto;
+  const { dados, data, tipoDfe } = contexto;
   const classificacao = dados.buscarClassificacaoTributariaCbsIbs(cClassTrib, data);
   validarClassificacaoCbsIbs(classificacao, cst);
   validarVinculoTipoDfe(dados, tipoDfe, classificacao, data);
@@ -240,6 +248,8 @@ function validarNomenclaturaCbsIbs({ dados, item, data, tipoDfe }, classificacao
   if (!vazio(nbs) && vazio(ncm)) validarNbs();
 }
 
+const ORIGEM_INFORMADA = Object.freeze({ situacao: 'INFORMADA', fundamentacao: 'Alíquota informada na entrada', fonte: null });
+
 function aliquotasNominaisDoImpostoSeletivo(item) {
   if (ausente(item.impostoSeletivo)) return null;
   return item.aliquotasNominais?.impostoSeletivo ?? null;
@@ -282,7 +292,6 @@ export function analisarAliquotaImpostoSeletivo(item, data, dados) {
   return { aliquotaAdValorem, aliquotaAdRem, unidadeMedida, origem };
 }
 
-const ORIGEM_INFORMADA = Object.freeze({ situacao: 'INFORMADA', fundamentacao: 'Alíquota informada na entrada', fonte: null });
 
 /** Incidência pelo registro de alíquota, mesmo sem valor definido em lei. */
 function existeIncidenciaImpostoSeletivo({ ncm, nbs }, data, dados) {
@@ -296,6 +305,13 @@ function existeIncidenciaImpostoSeletivo({ ncm, nbs }, data, dados) {
   return false;
 }
 
+/**
+ * Quantidade e unidade exigidas pela alíquota ad rem do Imposto Seletivo e quantidade do item
+ * maior que zero.
+ *
+ * @param {object} item item normalizado
+ * @param {{ aliquotaAdRem: import('../numerico/index.js').Decimal | null }} aliquotaImpostoSeletivo
+ */
 export function validarQuantidadeEUnidade(item, aliquotaImpostoSeletivo) {
   const impostoSeletivo = item.impostoSeletivo;
   if (aliquotaImpostoSeletivo.aliquotaAdRem !== null && !ausente(impostoSeletivo)) {
@@ -414,17 +430,24 @@ export function prepararItem({ operacao, item: entrada, data, tipoDfe, dados }) 
   validarAliquotasNominais(item, data, dados);
   const tratamentoClassificacao = obterTratamentoClassificacao({ dados, item, data, tipoDfe: tipoDfe ?? null });
   const monofasia = monofasiaDoItem({ item, data, tratamentoClassificacao, aliquotasAplicadas, dados });
+  const local = { data, codigoUf, codigoMunicipio: operacao.municipio };
+  const aliquotaFixa = monofasia === null ? aliquotasDaAliquotaFixa(tratamentoClassificacao, local, aliquotasAplicadas, dados) : null;
   const tpEnteGov = tipoEnteDaOperacao(operacao);
+  if (monofasia !== null && !ausente(tpEnteGov)) {
+    // A redução da compra governamental incide sobre alíquota ad valorem; para a alíquota ad rem dos
+    // combustíveis não há regra de cálculo definida.
+    throw erroGenerico('Compra governamental não tem cálculo definido para a tributação monofásica de combustíveis');
+  }
   return {
-    item,
+    item: aliquotaFixa?.prevaleceInformada && ano(data) >= ANO_DAS_ALIQUOTAS_NOMINAIS ? comNominaisDaAliquotaFixa(item, aliquotaFixa) : item,
     data,
     codigoMunicipio: operacao.municipio,
     codigoUf,
     tpEnteGov,
     pRedutor: dados.buscarValorRedutorCompraGovernamental(tpEnteGov, data),
     tratamentoClassificacao,
-    aliquotasAplicadas: monofasia === null ? aliquotasAplicadas : aliquotasDoItemMonofasico(aliquotasAplicadas, monofasia),
-    simulado: monofasia === null ? simulado : monofasiaSimulada(monofasia),
+    aliquotasAplicadas: aplicadasDoItem({ aliquotasAplicadas, monofasia, aliquotaFixa }),
+    simulado: simuladoDoItem({ simulado, monofasia, aliquotaFixa }),
     monofasia,
   };
 }
@@ -453,3 +476,42 @@ function aliquotasDoItemMonofasico(aliquotasAplicadas, monofasia) {
 }
 
 const monofasiaSimulada = ({ aplicadas }) => [aplicadas.cbs.situacao, aplicadas.ibs.situacao].some((situacao) => situacao !== 'OFICIAL');
+
+/**
+ * Alíquotas do regime de alíquota fixa, que substituem as alíquotas gerais; nulo quando o item não
+ * é desse regime. Nos tratamentos com ajuste, que a calculadora oficial não calcula, a parcela do
+ * regime vale sempre. Nos demais (locação sobre a receita bruta), a alíquota informada na entrada
+ * prevalece, como na oficial, e a parcela só preenche o componente não informado.
+ *
+ * @returns {{ aliquotas: Record<string, import('../aliquotas/resolvedor.js').AliquotaResolvida>, prevaleceInformada: boolean } | null}
+ */
+function aliquotasDaAliquotaFixa(tratamentoClassificacao, local, aliquotasAplicadas, dados) {
+  const vinculo = tratamentoClassificacao.tratamentoClassificacaoCbsIbs;
+  if (ausente(vinculo)) return null;
+  const { codigo } = dados.buscarClassificacaoTributariaParaCalculo(vinculo.classificacaoId);
+  const parcelas = Object.fromEntries(COMPONENTES_GERAIS.map((componente) => [componente, dados.resolverAliquotaFixa(codigo, componente, local)]));
+  if (Object.values(parcelas).some((parcela) => parcela === null)) return null;
+  const prevaleceInformada = !dados.buscarTratamentoTributario(vinculo.tratamentoId).inPossuiAjuste;
+  const informada = (componente) => prevaleceInformada && aliquotasAplicadas?.[componente]?.situacao === 'INFORMADA';
+  const aliquotas = Object.fromEntries(
+    COMPONENTES_GERAIS.map((componente) => [componente, informada(componente) ? aliquotasAplicadas[componente] : parcelas[componente]]),
+  );
+  return { aliquotas, prevaleceInformada };
+}
+
+/** Item com as alíquotas nominais do regime de alíquota fixa, para o tratamento que calcula pelas nominais. */
+function comNominaisDaAliquotaFixa(item, { aliquotas }) {
+  const nominais = Object.fromEntries(COMPONENTES_GERAIS.map((componente) => [componente, aliquotas[componente].valor]));
+  return { ...item, aliquotasNominais: { ...item.aliquotasNominais, ...nominais } };
+}
+
+function aplicadasDoItem({ aliquotasAplicadas, monofasia, aliquotaFixa }) {
+  if (monofasia !== null) return aliquotasDoItemMonofasico(aliquotasAplicadas, monofasia);
+  return aliquotaFixa?.aliquotas ?? aliquotasAplicadas;
+}
+
+function simuladoDoItem({ simulado, monofasia, aliquotaFixa }) {
+  if (monofasia !== null) return monofasiaSimulada(monofasia);
+  if (aliquotaFixa !== null) return Object.values(aliquotaFixa.aliquotas).some((aliquota) => aliquota.situacao !== 'OFICIAL');
+  return simulado;
+}

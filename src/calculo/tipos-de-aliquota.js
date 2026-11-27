@@ -18,7 +18,6 @@ const SEM_MONOFASIA = Object.freeze({
   variacaoPontoPercentual: null,
   percentualBiocombustivel: null,
   percentualDiferimento: null,
-  adValorem: null,
 });
 
 /**
@@ -81,7 +80,8 @@ function monofasiaSetorial(monofasia) {
 
 /**
  * Seleciona o valor da alíquota conforme o tipo da classificação. A alíquota nominal informada
- * prevalece sobre a busca, exceto no ramo setorial com monofasia, que a ignora.
+ * prevalece sobre a busca, exceto no ramo setorial com monofasia e no de alíquotas combinadas,
+ * que a ignoram.
  *
  * @param {object} entrada
  * @param {string | null} entrada.tipoAliquota

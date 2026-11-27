@@ -32,10 +32,6 @@ export function resolverLocalidade(entrada, dados) {
 }
 
 /**
- * Validações da operação que antecedem os itens: UF, município, data do fato gerador e tipo de
- * documento fiscal.
- */
-/**
  * Itens com o mesmo número são recusados. A calculadora oficial os aceita, calcula e soma nos
  * totais, o que torna ambígua a referência ao item na resposta.
  */
@@ -49,6 +45,14 @@ function validarNumerosDosItens(itens) {
   }
 }
 
+/**
+ * Validações da operação que antecedem os itens: números de item, UF, município, data do fato
+ * gerador e tipo de documento fiscal.
+ *
+ * @param {object} entrada operação lida por `lerOperacaoJson`
+ * @param {object} dados repositório
+ * @returns {{ operacao: object, data: string, tipoDfe: object | null }}
+ */
 export function prepararOperacao(entrada, dados) {
   validarNumerosDosItens(entrada.itens);
   const operacao = resolverLocalidade(entrada, dados);

@@ -112,20 +112,17 @@ describe('regras do pedágio', () => {
     assert.equal(r.detail, 'Número de trecho duplicado: 1');
   });
 
-  test('extensão total zero interrompe com erro interno', () => {
-    const r = resposta(() => calcularPedagioDaEntrada(pedagio({}, [{ numero: 1, uf: 'AC', municipio: 1200013, extensao: '0' }]), { dados }));
-    assert.equal(r.status, 500);
+  test('extensão zero ou negativa é recusada na validação de estrutura (o original divide por zero ou gera trecho negativo)', () => {
+    for (const extensao of ['0', '-3']) {
+      const r = resposta(() => calcularPedagioDaEntrada(pedagio({}, [{ numero: 1, uf: 'AC', municipio: 1200013, extensao }]), { dados }));
+      assert.equal(r.status, 400);
+    }
   });
 
-  test('extensão negativa: o trecho pode ficar negativo, mas o total é sempre base vezes alíquota', () => {
-    const trechos = [
-      { numero: 1, uf: 'AC', municipio: 1200013, extensao: '-3' },
-      { numero: 2, uf: 'AC', municipio: 1200013, extensao: '1' },
-    ];
-    const { resultado } = calcularPedagioDaEntrada(pedagio({}, trechos), { dados });
-    assert.equal(resultado.trechos[1].cbs.tributoCalculado.paraTexto(), '-0.90000000');
-    assert.equal(resultado.total.cbsTotal.valorTributo.paraTexto(), '1.80000000');
-    assert.match(resultadoDoPedagioParaJson(resultado), /"cbsTotal":{"baseCalculo":"200.00","valorApurado":"1.80"/);
+  test('trecho nulo é recusado na leitura', () => {
+    const r = resposta(() => calcularPedagioDaEntrada(pedagio({}, [null]), { dados }));
+    assert.equal(r.status, 400);
+    assert.match(r.detail, /trecho nulo/);
   });
 
   test('total negativo é rejeitado na escrita da resposta', () => {

@@ -1,7 +1,10 @@
 import { Decimal, dividirPorCem } from '../numerico/index.js';
 import { criarErro } from '../erros/index.js';
 
-/** Período em que o IBS dos combustíveis incide sobre o valor da operação (LC 214/2025, art. 344, parágrafo único, III). */
+/**
+ * Período em que o IBS dos combustíveis incide sobre o valor da operação (LC 214/2025, art. 344,
+ * parágrafo único, III), usado quando a tabela dos combustíveis não o registra.
+ */
 const IBS_SOBRE_O_VALOR = Object.freeze({ inicio: '2027-01-01', fim: '2028-12-31' });
 
 const FUNDAMENTACAO_DO_IBS_SOBRE_O_VALOR = 'LC 214/2025, art. 344, parágrafo único, III';
@@ -80,10 +83,10 @@ function aliquotasDaCbs({ entrada, combustivel, data, usa, dados }) {
   return { principal, secundaria };
 }
 
-function aliquotasDoIbsAdRem({ entrada, usa }) {
+function aliquotasDoIbsAdRem({ entrada, data, usa }) {
   const principal = exigir(
     informadaOuCadastrada(entrada.adRemIbs, null),
-    'As alíquotas ad rem do IBS sobre combustíveis, devidas a partir de 2029, ainda não foram fixadas; informe-a em combustivel.adRemIbs',
+    `Não há alíquota ad rem do IBS sobre combustíveis fixada para ${data}; informe-a em combustivel.adRemIbs`,
   );
   if (!usa.secundaria) return { principal, secundaria: null };
   const secundaria = exigir(
@@ -157,18 +160,23 @@ export function prepararMonofasia({ item, data, tratamento, aliquotasAplicadas, 
     throw erro('Item com tributação monofásica de combustíveis: informe o grupo combustivel com o código do combustível');
   }
   const combustivel = identificarCombustivel(entrada, dados);
+  const unidade = combustivel.cadastro?.unidade;
+  if (unidade !== undefined && item.unidade?.toUpperCase() !== unidade) {
+    throw erro(`A quantidade de ${combustivel.codigo} deve ser informada em ${unidade}: informe a unidade ${unidade} no item`);
+  }
   const usa = variaveisUsadas(tratamento);
   const pBio = percentualDoBiocombustivel(entrada, usa.pBio);
   const variacao = entrada.variacaoPontoPercentual ?? Decimal.ZERO;
   const cbs = aliquotasDaCbs({ entrada, combustivel, data, usa, dados });
 
-  const sobreOValor = data >= IBS_SOBRE_O_VALOR.inicio && data <= IBS_SOBRE_O_VALOR.fim;
+  const periodo = dados.periodoDoIbsSobreOValorDoCombustivel() ?? IBS_SOBRE_O_VALOR;
+  const sobreOValor = data >= periodo.inicio && data <= periodo.fim;
   if (sobreOValor && (!ausente(entrada.adRemIbs) || !ausente(entrada.adRemIbsBiocombustivel))) {
     throw erro('Em 2027 e 2028 o IBS sobre combustíveis não é ad rem: incide sobre o valor da operação pelas alíquotas de aliquotasNominais');
   }
   const regra = sobreOValor ? dados.regraDoIbsSobreOValorDoCombustivel(data) : null;
   const ibsAdValorem = sobreOValor ? ibsSobreOValor(item, aliquotasAplicadas) : null;
-  const ibs = sobreOValor ? { principal: null, secundaria: null } : aliquotasDoIbsAdRem({ entrada, usa });
+  const ibs = sobreOValor ? { principal: null, secundaria: null } : aliquotasDoIbsAdRem({ entrada, data, usa });
 
   const comuns = { pBio, variacao };
   const zerado = parametros({ principal: Decimal.ZERO, secundaria: Decimal.ZERO, ...comuns });

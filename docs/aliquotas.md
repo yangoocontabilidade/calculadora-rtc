@@ -90,21 +90,26 @@ Quando o item traz o grupo `impostoSeletivo` sem alíquota informada, e a data �
 | 89033 | Barcos a motor | 12% |
 | 8903 | Demais embarcações de recreio ou esporte | 7,8% |
 
-Não recebem alíquota automática os NCM cuja alíquota depende de dado que o código não traz: teor alcoólico (22060090, 22089000), tipo de destilado (22084000), tipo de vinho (22042100, 22042211, 22042219, 22042910), destaque Ex de cigarros (24021000, 24022000), aeronaves excluídas (88026000), automóveis (8703) e utilitários (870421, 870431, 87044100, 87045100, 87046000, 87049000). Nesses casos, a alíquota deve ser informada em `aliquotasNominais.impostoSeletivo`.
+Não recebem alíquota automática os NCM cuja alíquota depende de dado que o código não traz: teor alcoólico (22060090, 22089000), tipo de destilado (22084000), tipo de vinho (22042100, 22042211, 22042219, 22042910), destaque Ex de cigarros (24021000, 24022000), aeronaves excluídas (88026000), automóveis (8703) e utilitários (870421, 870431, 87044100, 87045100, 87046000, 87049000). Nesses casos, quando o cadastro oficial registra incidência do imposto para o NCM, a alíquota deve ser informada em `aliquotasNominais.impostoSeletivo`; sem incidência registrada, o item é calculado sem Imposto Seletivo. A extração de bens minerais (NCM 2601, 2709 e 2711) também exige a alíquota informada.
 
 A situação `MP_EFEITOS_FUTUROS` indica que a medida provisória ainda pode ser alterada ou perder a eficácia. O item com alíquota automática do Imposto Seletivo sai marcado como cálculo simulado.
 
 ## Regimes de alíquota fixa
 
-A incorporação imobiliária e o parcelamento do solo no regime especial pagam um montante fixo sobre a receita, que a lei distribui entre CBS, IBS estadual e IBS municipal na proporção das respectivas alíquotas de referência (`dados/regimes-aliquota-fixa.json`):
+A incorporação imobiliária, o parcelamento do solo e a locação de imóvel tributada sobre a receita bruta pagam um montante fixo sobre a receita, que a lei distribui entre CBS, IBS estadual e IBS municipal na proporção das respectivas alíquotas de referência (`dados/regimes-aliquota-fixa.json`):
 
 | cClassTrib | Regime | Total |
 |---|---|---:|
 | 220001, 221002 | Incorporação imobiliária (LC 214/2025, art. 485, I) | 2,08% |
 | 220002, 221003 | Incorporação imobiliária de interesse social (art. 485, II) | 0,53% |
 | 220003, 221004 | Parcelamento do solo (art. 486) | 3,65% |
+| 221001 | Locação, cessão onerosa ou arrendamento de bem imóvel sobre a receita bruta (art. 487) | 3,65% |
 
-A parcela de cada tributo é `total × referência do tributo / soma das referências`, com 8 casas. Em 2027 e 2028, as referências são a CBS sem a redução de 0,1 ponto (11,3%) e o IBS de 0,05% em cada esfera (art. 344, IV). Exemplo em 2026, com referências 0,9%, 0,1% e 0%: os 2,08% viram 1,872% de CBS e 0,208% de IBS estadual. A parcela sai como projeção sempre que uma das referências for projetada.
+Nos dados oficiais, as classificações 220001 a 220003 vigoram apenas em 2026-01-01; nas demais datas valem 221002 a 221004.
+
+A parcela de cada tributo é `total × referência do tributo / soma das referências`, com 8 casas. Em 2027 e 2028, as referências são a CBS sem a redução de 0,1 ponto (11,3%) e o IBS de 0,05% em cada esfera (art. 344, IV). Exemplo em 2026, com referências 0,9%, 0,1% e 0%: os 2,08% viram 1,872% de CBS e 0,208% de IBS estadual. A parcela sai como projeção sempre que uma das referências for projetada, e é ela, com a fundamentação do regime, que aparece em `aliquotasAplicadas`.
+
+Na incorporação imobiliária e no parcelamento do solo, cujo tratamento oficial tem ajuste e não é calculado pela oficial, a parcela vale mesmo com alíquota informada. Na locação (221001), a oficial calcula pelas alíquotas nominais: a alíquota informada prevalece, e a parcela só preenche o componente não informado. Em 2026 a distribuição coincide com as alíquotas dos dados oficiais (3,285% de CBS e 0,365% de IBS estadual).
 
 ## Monofasia dos combustíveis
 
@@ -117,13 +122,13 @@ Os itens com CST 620 e cClassTrib 620001 a 620006 seguem o regime específico do
 | `percentualBiocombustivel` | Percentual do biocombustível na mistura; obrigatório em 620002 e 620004 a 620006 |
 | `variacaoPontoPercentual` | Diferença entre a mistura e o percentual obrigatório, em pontos percentuais; padrão 0 |
 | `adRemCbs`, `adRemCbsBiocombustivel` | Alíquotas ad rem da CBS, em reais por unidade, que substituem as cadastradas |
-| `adRemIbs`, `adRemIbsBiocombustivel` | Alíquotas ad rem do IBS, em reais por unidade, exigidas a partir de 2029 |
+| `adRemIbs`, `adRemIbsBiocombustivel` | Alíquotas ad rem do IBS, em reais por unidade, exigidas em 2026 e a partir de 2029 |
 
-A quantidade do item deve estar na unidade do combustível: litros, com o volume convertido a 20 °C, ou quilogramas.
+A quantidade do item deve estar na unidade do combustível, informada em `unidade`: `L` (litros, com o volume convertido a 20 °C) ou `KG` (quilogramas). Outra unidade é recusada. Item com monofasia em operação de compra governamental também é recusado, porque não há regra de cálculo da redução sobre alíquota ad rem.
 
 ### CBS
 
-Alíquotas ad rem da **Portaria MF 3.074/2026**, com efeitos a partir de **2027-01-08** (91º dia da publicação, em 09/10/2026):
+Alíquotas ad rem da **Portaria MF 3.074/2026**, com efeitos a partir de **2027-01-08** (publicação em 09/10/2026):
 
 | Código | Combustível | Alíquota |
 |---|---|---:|
@@ -142,7 +147,8 @@ A redução de 0,1 ponto percentual de 2027 e 2028 não se aplica aos combustív
 
 ### IBS
 
-- **2027 e 2028**: 0,05% estadual e 0,05% municipal sobre o **valor da operação** (`baseCalculo`), no momento da incidência da CBS (art. 344, parágrafo único, III). O valor entra no grupo monofásico das operações em que a CBS é cobrada (620001 e 620002); nas demais etapas o IBS é zero. As alíquotas são as de `aliquotasNominais` do item, embutidas ou informadas. O campo `adRemIBS` sai zero, porque a alíquota não é por unidade.
+- **2027 e 2028**: 0,05% estadual e 0,05% municipal sobre o **valor da operação** (`baseCalculo`), no momento da incidência da CBS (art. 344, parágrafo único, III). O valor entra no grupo monofásico das operações em que a CBS é cobrada (620001 e 620002); nas demais etapas o IBS é zero. O período vem de `ibs_sobre_o_valor` em `dados/monofasia-combustiveis.json`; sem o arquivo, vale o período da lei. As alíquotas são as de `aliquotasNominais` do item, embutidas ou informadas. O campo `adRemIBS` sai zero, porque a alíquota não é por unidade.
+- **2026**: não há alíquota ad rem do IBS fixada para os combustíveis; ela deve ser informada em `adRemIbs`.
 - **A partir de 2029**: alíquota ad rem, nacional e uniforme, ainda não fixada nem estimada oficialmente. A Portaria Conjunta MF/CGIBS nº 14/2026 define a metodologia, mas não os valores. A alíquota deve ser informada em `adRemIbs`; sem ela, o item é recusado com mensagem que indica o campo. A calculadora nunca assume zero.
 
 O IBS monofásico é um só para o País e é calculado inteiro na posição do IBS estadual; a posição municipal fica zerada.
@@ -176,7 +182,7 @@ A alíquota da mistura é `(1 − pBio) × ad rem do combustível + pBio × ad r
 | `nObj` | Número do item |
 | `cbs`, `ibsEstadual`, `ibsMunicipal` | `valor`, `situacao`, `fundamentacao` e `fonte` da alíquota usada; nulo quando o componente não usa a alíquota geral (como a CBS dos combustíveis) |
 | `impostoSeletivo` | `adValorem`, `adRem`, `situacao`, `fundamentacao` e `fonte`, ou nulo |
-| `monofasia` | Combustível, unidade, ressalva, biocombustível, percentual da mistura e os grupos `cbs` e `ibs`, com `adRem`, `adRemBiocombustivel`, `adValorem`, situação, fundamentação e fonte; nulo fora da monofasia |
+| `monofasia` | Combustível, descrição, unidade, ressalva, biocombustível, percentual da mistura e os grupos `cbs` e `ibs`, com `adRem`, `adRemBiocombustivel`, `adValorem`, situação, fundamentação e fonte; nulo fora da monofasia |
 
 O item calculado com alíquota projetada, informada ou de medida provisória sai com `calculoSimulado: true`. O aviso de dados simulados da operação segue os casos da documentação oficial: 6 quando algum item informa alíquota, 4 para compra governamental com Imposto Seletivo, 3 para Imposto Seletivo, 2 para compra governamental e 1 nos demais casos a partir de 2027.
 

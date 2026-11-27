@@ -52,7 +52,7 @@ import { criarFonteArquivos } from 'calculadora-rtc/dados/arquivos'; // só no N
 const dados = criarRepositorio(await carregarDados(criarFonteArquivos('./dados')));
 ```
 
-O carregador confere a estrutura de cada tabela oficial (colunas esperadas) e, quando a fonte permite, o hash do manifesto. Os arquivos de alíquotas são opcionais: sem eles, a calculadora volta a exigir as alíquotas na entrada, como a oficial. Arquivo de alíquotas presente, mas malformado, interrompe a carga com a indicação do problema. No navegador, monte uma fonte em memória com os JSON obtidos por `fetch`.
+O carregador confere a estrutura de cada tabela oficial (colunas esperadas) e, quando a fonte permite, o hash do manifesto. Os arquivos de alíquotas são opcionais: sem eles, a calculadora volta a exigir as alíquotas na entrada, como a oficial. Arquivo de alíquotas presente, mas malformado, interrompe a carga com o nome do arquivo e a indicação do problema. A conferência do manifesto pode ser desligada com `carregarDados(fonte, { verificarManifesto: false })`. O gerador de dados só substitui os arquivos listados no manifesto e preserva os arquivos de alíquotas da mesma pasta. No navegador, monte uma fonte em memória com os JSON obtidos por `fetch`.
 
 ## Vigência
 

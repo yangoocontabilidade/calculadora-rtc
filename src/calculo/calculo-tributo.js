@@ -329,14 +329,16 @@ export function calcularCbsIbs(contexto) {
   const { cst, cClassTrib } = identificarTributacaoRegular(item, temTributacaoRegular);
 
   // Dos tratamentos com ajuste, têm cálculo definido em lei a monofasia dos combustíveis e os
-  // regimes de alíquota fixa.
+  // regimes de alíquota fixa. A locação de imóvel sobre a receita bruta (221001), cujo tratamento
+  // não tem ajuste, calcula pelas alíquotas nominais, que a preparação do item preenche com a
+  // parcela do regime quando a entrada não as informa.
   const componente = COMPONENTE_DO_TRIBUTO[tributo.codigo];
   const monofasia = tratamento.inPossuiMonofasia ? (contexto.monofasia?.[componente] ?? null) : null;
-  const aliquotaFixa =
-    tratamento.inPossuiAjuste && !tratamento.inPossuiMonofasia
-      ? dados.resolverAliquotaFixa(classificacao.codigo, componente, { data, codigoUf, codigoMunicipio })
-      : null;
-  if (tratamento.inPossuiAjuste && !tratamento.inPossuiMonofasia && aliquotaFixa === null) {
+  const ajusteSemMonofasia = tratamento.inPossuiAjuste && !tratamento.inPossuiMonofasia;
+  const aliquotaFixa = ajusteSemMonofasia
+    ? dados.resolverAliquotaFixa(classificacao.codigo, componente, { data, codigoUf, codigoMunicipio })
+    : null;
+  if (ajusteSemMonofasia && aliquotaFixa === null) {
     throw criarErro('ErroFaltaImplementacaoException', { classificacao: classificacao.codigo });
   }
 

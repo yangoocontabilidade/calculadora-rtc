@@ -20,6 +20,7 @@ const entrada = lerOperacaoJson(textoDaRequisicao);
 
 try {
   const { resultado, aliquotasAplicadas, avisoDadosSimulados } = calcularOperacao(entrada, { dados });
+  // responder é a função de resposta do seu servidor HTTP
   responder(200, resultadoParaJson(resultado), { 'x-warning-dados-simulados': avisoDadosSimulados });
 } catch (erro) {
   const corpo = paraRespostaDeErro(erro, { baseUrl: 'https://minha-api', instante: new Date() });
@@ -28,6 +29,7 @@ try {
 
 // Um erro por item, sem interromper a operação:
 const observado = calcularTributosComObservabilidade(entrada, { dados, baseUrl: 'https://minha-api' });
+// O mesmo, com o aviso de dados simulados: calcularOperacaoComObservabilidade(entrada, { dados, baseUrl })
 ```
 
 `aliquotasAplicadas` traz, por item, a alíquota usada em cada tributo, com situação, fundamentação e fonte (ver [contrato.md](contrato.md#alíquotas-aplicadas)).
@@ -121,7 +123,7 @@ O caminho pode vir com ou sem o prefixo `/calculadora/dados-abertos`. Parâmetro
 import { gerarXml, gerarXmlDoResultado } from 'calculadora-rtc/xml';
 
 gerarXmlDoResultado(resultado, 'nfe');   // a partir do resultado do cálculo
-gerarXml(rocLidoDoJson, 'cte');          // a partir do ROC em JSON
+gerarXml(lerJsonDecimal(textoDoRoc), 'cte'); // a partir do ROC em JSON já lido (lerJsonDecimal, de calculadora-rtc/numerico)
 ```
 
 Documentos: `nfe`, `nfce`, `cte`, `cte-simplificado`, `bpe`, `bpe-tm`, `nf3e`.
@@ -134,7 +136,11 @@ O núcleo não usa APIs do Node.js. Carregue os JSON de `dados/` e monte uma fon
 import { carregarDados, criarRepositorio, criarFonteEmMemoria } from './calculadora-rtc/src/dados/index.js';
 
 const tabelas = {};
-for (const nome of nomesDasTabelas) tabelas[`${nome}.json`] = await (await fetch(`/dados/${nome}.json`)).json();
+// Os nomes das tabelas estão em MANIFESTO.json (arquivos[].arquivo); os arquivos de alíquotas são opcionais.
+const manifesto = await (await fetch('/dados/MANIFESTO.json')).json();
+const nomes = [...manifesto.arquivos.map(({ arquivo }) => arquivo), 'aliquotas-gerais.json', 'aliquotas-proprias.json',
+  'imposto-seletivo-automatico.json', 'regimes-aliquota-fixa.json', 'monofasia-combustiveis.json'];
+for (const nome of nomes) tabelas[nome] = await (await fetch(`/dados/${nome}`)).json();
 const dados = criarRepositorio(await carregarDados(criarFonteEmMemoria(tabelas)));
 ```
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Gera os dados do motor a partir da calculadora oficial. Fica fora do pacote publicado.
+// Gera os dados da calculadora a partir da calculadora oficial. Não é usado pelo cálculo.
 //
 // Aplica os scripts SQL do repositório oficial, na ordem do Flyway, em um
 // SQLite temporário e grava o estado final de cada tabela em dados/*.json.
@@ -17,7 +17,7 @@
 
 import { DatabaseSync } from 'node:sqlite';
 import { createHash } from 'node:crypto';
-import { readFileSync, readdirSync, writeFileSync, mkdirSync, rmSync, mkdtempSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, writeFileSync, mkdirSync, rmSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -514,9 +514,16 @@ function montarArquivosDeTabelas(tabelas, historico) {
   }));
 }
 
+/**
+ * Remove os arquivos da geração anterior, listados no manifesto. Os arquivos de alíquotas mantidos
+ * à mão na mesma pasta não constam do manifesto e são preservados.
+ */
 function removerJsonAnteriores(saida) {
   mkdirSync(saida, { recursive: true });
-  for (const nome of readdirSync(saida).filter((n) => n.endsWith('.json'))) rmSync(join(saida, nome));
+  const manifesto = join(saida, 'MANIFESTO.json');
+  if (!existsSync(manifesto)) return;
+  const anteriores = JSON.parse(readFileSync(manifesto, 'utf8')).arquivos.map((entrada) => entrada.arquivo);
+  for (const nome of [...anteriores, 'MANIFESTO.json']) rmSync(join(saida, nome), { force: true });
 }
 
 function montarManifesto(arquivos) {

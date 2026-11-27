@@ -177,6 +177,17 @@ describe('modo de observabilidade', () => {
     assert.equal(avisoDadosSimulados, AVISOS_DE_DADOS_SIMULADOS.CASO_CALCULOS_SIMULADOS);
   });
 
+  test('item com alíquota projetada fica como cálculo simulado, como no modo normal', () => {
+    const operacao = operacaoComItem({ ncm: null }, { dhFatoGerador: '2027-06-01T00:00:00-03:00' });
+    assert.equal(calcularTributosComObservabilidade(operacao, { dados }).objetos[0].estadoItem, 'CALCULO_SIMULADO');
+    assert.equal(calcularTributos(operacao, { dados }).objetos[0].calculoSimulado, true);
+  });
+
+  test('item nulo na lista é recusado na leitura', () => {
+    assert.throws(() => lerOperacaoJson(JSON.stringify({ id: 'x', versao: '1', dhFatoGerador: '2026-01-01T00:00:00-03:00', municipio: 4314902, itens: [null] })), (erro) =>
+      erro instanceof ErroLeituraEntrada && /item nulo/.test(erro.message));
+  });
+
   test('item com alíquotas nominais fica como cálculo simulado e entra nos totais', () => {
     const operacao = operacaoComItem({ ncm: null, aliquotasNominais: NOMINAIS_2027 }, { dhFatoGerador: '2027-01-01T00:00:00-03:00' });
     const { objetos, total } = calcularTributosComObservabilidade(operacao, { dados });

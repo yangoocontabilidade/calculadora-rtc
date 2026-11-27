@@ -4,7 +4,8 @@ import { Decimal } from '../numerico/index.js';
 export const COMPONENTES = Object.freeze(['cbs', 'ibsEstadual', 'ibsMunicipal']);
 
 /** As alíquotas próprias de Estados e Municípios só valem a partir de 2029: em 2027 e 2028 a lei fixa o IBS (LC 214/2025, art. 344). */
-export const ANO_DAS_ALIQUOTAS_PROPRIAS = 2029;
+const ANO_DAS_ALIQUOTAS_PROPRIAS = 2029;
+const DATA = /^\d{4}-\d{2}-\d{2}$/;
 
 const ESFERAS = Object.freeze({ ibsEstadual: 'estadual', ibsMunicipal: 'municipal' });
 const SITUACOES = new Set(['OFICIAL', 'PROJECAO']);
@@ -63,13 +64,18 @@ function validarTabela(tabela) {
 }
 
 function validarProprias(proprias) {
+  const erro = (mensagem) => new Error(`aliquotas-proprias.json: ${mensagem}`);
+  if (!Array.isArray(proprias)) throw erro('o conteúdo deve ser uma lista');
   for (const propria of proprias) {
-    const descricao = `alíquota própria ${propria.esfera} ${propria.codigo}`;
-    if (!['estadual', 'municipal'].includes(propria.esfera)) throw new Error(`${descricao}: esfera inválida`);
+    const descricao = `alíquota própria ${propria?.esfera} ${propria?.codigo}`;
+    if (!['estadual', 'municipal'].includes(propria?.esfera)) throw erro(`${descricao}: esfera inválida`);
+    if (!Number.isInteger(propria.codigo)) throw erro(`${descricao}: código inválido`);
     if ((propria.valor === undefined) === (propria.variacao === undefined)) {
-      throw new Error(`${descricao}: informe valor ou variacao, não os dois`);
+      throw erro(`${descricao}: informe valor ou variacao, não os dois`);
     }
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(propria.inicio ?? '')) throw new Error(`${descricao}: início inválido`);
+    Decimal.de(propria.valor ?? propria.variacao);
+    if (!DATA.test(propria.inicio ?? '')) throw erro(`${descricao}: início inválido`);
+    if (propria.fim !== undefined && propria.fim !== null && !DATA.test(propria.fim)) throw erro(`${descricao}: fim inválido`);
   }
 }
 
@@ -91,12 +97,7 @@ export function criarResolvedorDeAliquotas(tabela, proprias = []) {
   validarProprias(proprias);
   const primeiroAno = tabela.anos[0].ano;
 
-  /**
-   * @param {{ data: string, codigoUf: number | null, codigoMunicipio: number | null }} local
-   * @returns {Record<'cbs' | 'ibsEstadual' | 'ibsMunicipal', AliquotaResolvida> | null} nulo antes do primeiro ano da tabela
-   */
-  function resolver({ data, codigoUf, codigoMunicipio }) {
-    const ano = Number(data.slice(0, 4));
+  function gerais(ano) {
     if (ano < primeiroAno) return null;
     const linha = tabela.anos.filter((candidata) => candidata.ano <= ano).pop();
     const resultado = {};
@@ -109,7 +110,17 @@ export function criarResolvedorDeAliquotas(tabela, proprias = []) {
         fonte: tabela.fontes?.[geral.fonte] ?? null,
       };
     }
-    if (ano >= ANO_DAS_ALIQUOTAS_PROPRIAS) {
+    return resultado;
+  }
+
+  /**
+   * @param {{ data: string, codigoUf: number | null, codigoMunicipio: number | null }} local
+   * @returns {Record<'cbs' | 'ibsEstadual' | 'ibsMunicipal', AliquotaResolvida> | null} nulo antes do primeiro ano da tabela
+   */
+  function resolver({ data, codigoUf, codigoMunicipio }) {
+    const ano = Number(data.slice(0, 4));
+    const resultado = gerais(ano);
+    if (resultado !== null && ano >= ANO_DAS_ALIQUOTAS_PROPRIAS) {
       for (const [componente, esfera] of Object.entries(ESFERAS)) {
         const codigo = esfera === 'estadual' ? codigoUf : codigoMunicipio;
         const propria = proprias.find((candidata) => candidata.esfera === esfera && candidata.codigo === codigo && vigente(candidata, data));
@@ -128,19 +139,22 @@ export function criarResolvedorDeAliquotas(tabela, proprias = []) {
 
   /**
    * Alíquotas de referência da data, usadas para distribuir montantes fixos entre os tributos. São
-   * as alíquotas gerais, exceto a CBS de 2027 e 2028, que volta à referência sem a redução de
-   * 0,1 ponto percentual do art. 347 da LC 214/2025.
+   * as alíquotas gerais da tabela, sem as alíquotas próprias dos entes, exceto a CBS de 2027 e
+   * 2028, que volta à referência sem a redução de 0,1 ponto percentual do art. 347 da LC 214/2025.
+   *
+   * @param {{ data: string }} local
+   * @returns {Record<'cbs' | 'ibsEstadual' | 'ibsMunicipal', AliquotaResolvida> | null} nulo antes do primeiro ano da tabela
    */
-  function referencias(local) {
-    const resolvidas = resolver(local);
+  function referencias({ data }) {
+    const ano = Number(data.slice(0, 4));
+    const resolvidas = gerais(ano);
     if (resolvidas === null) return null;
-    const ano = Number(local.data.slice(0, 4));
     const referenciaCbs = tabela.premissas?.cbs_referencia;
-    if ((ano === 2027 || ano === 2028) && referenciaCbs && resolvidas.cbs.situacao !== 'LEI_DO_ENTE') {
+    if ((ano === 2027 || ano === 2028) && referenciaCbs) {
       return { ...resolvidas, cbs: { ...resolvidas.cbs, valor: Decimal.de(referenciaCbs.valor), fundamentacao: referenciaCbs.fundamentacao } };
     }
     return resolvidas;
   }
 
-  return Object.freeze({ resolver, referencias, premissas: tabela.premissas ?? {}, dataDeCorte: tabela.data_de_corte ?? null });
+  return Object.freeze({ resolver, referencias });
 }

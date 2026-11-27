@@ -33,6 +33,11 @@ function distintas(linhas, tupla) {
   });
 }
 
+/**
+ * Consultas usadas pelas rotas de dados abertos, sobre as tabelas e os índices carregados.
+ *
+ * @param {import('./carregador.js').Dados} dados
+ */
 export function criarConsultasDeDadosAbertos({ tabelas, indices }) {
   const classificacao = (id) => indices.classificacoesPorId.get(id);
   const situacao = (id) => indices.situacoesPorId.get(id);

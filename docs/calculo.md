@@ -1,6 +1,6 @@
 # Cálculo de CBS, IBS e Imposto Seletivo
 
-Este documento descreve o cálculo da calculadora-rtc. A base legal é a Lei Complementar 214/2025. O cálculo parte do da calculadora oficial 1.6.1, com as correções descritas em [achados.md](achados.md); as alíquotas estão em [aliquotas.md](aliquotas.md).
+Este documento descreve o cálculo da calculadora-rtc. A base legal é a Lei Complementar 214/2025. O cálculo parte do cálculo da calculadora oficial 1.6.1, com as correções descritas em [achados.md](achados.md); as alíquotas estão em [aliquotas.md](aliquotas.md).
 
 ## Tributos
 

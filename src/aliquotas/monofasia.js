@@ -8,14 +8,15 @@ function validarTabela(tabela) {
   if (combustiveis === null || typeof combustiveis !== 'object') throw erroDeTabela('combustiveis ausentes');
   for (const [codigo, combustivel] of Object.entries(combustiveis)) {
     if (!['L', 'KG'].includes(combustivel.unidade)) throw erroDeTabela(`${codigo}: unidade inválida`);
-    if (combustivel.biocombustivel !== undefined && !(combustivel.biocombustivel in combustiveis)) {
+    if (combustivel.biocombustivel !== undefined && !Object.hasOwn(combustiveis, combustivel.biocombustivel)) {
       throw erroDeTabela(`${codigo}: biocombustível ${combustivel.biocombustivel} não cadastrado`);
     }
   }
   for (const vigencia of tabela.cbs ?? []) {
     if (!DATA.test(vigencia.inicio ?? '')) throw erroDeTabela('vigência da CBS sem início');
-    for (const [codigo, valor] of Object.entries(vigencia.aliquotas ?? {})) {
-      if (!(codigo in combustiveis)) throw erroDeTabela(`alíquota da CBS para combustível não cadastrado: ${codigo}`);
+    if (vigencia.aliquotas === null || typeof vigencia.aliquotas !== 'object') throw erroDeTabela(`vigência da CBS de ${vigencia.inicio} sem alíquotas`);
+    for (const [codigo, valor] of Object.entries(vigencia.aliquotas)) {
+      if (!Object.hasOwn(combustiveis, codigo)) throw erroDeTabela(`alíquota da CBS para combustível não cadastrado: ${codigo}`);
       Decimal.de(valor);
     }
   }
@@ -44,7 +45,7 @@ export function criarResolvedorDaMonofasia(tabela) {
    * @returns {import('./resolvedor.js').AliquotaResolvida | null} nulo sem alíquota vigente
    */
   function cbsAdRem(codigo, data) {
-    const vigencia = (tabela.cbs ?? []).find((candidata) => vigente(candidata, data) && codigo in candidata.aliquotas);
+    const vigencia = (tabela.cbs ?? []).find((candidata) => vigente(candidata, data) && Object.hasOwn(candidata.aliquotas, codigo));
     if (vigencia === undefined) return null;
     return {
       valor: Decimal.de(vigencia.aliquotas[codigo]),
@@ -66,10 +67,23 @@ export function criarResolvedorDaMonofasia(tabela) {
     return { fundamentacao: regra.fundamentacao, fonte: fonte(regra.fonte) };
   }
 
+  /**
+   * Período em que o IBS incide sobre o valor da operação, como registrado na tabela.
+   *
+   * @returns {{ inicio: string, fim: string } | null} nulo se a tabela não o registra
+   */
+  function periodoDoIbsSobreOValor() {
+    const regra = tabela.ibs_sobre_o_valor;
+    return regra === undefined ? null : { inicio: regra.inicio, fim: regra.fim };
+  }
+
   return Object.freeze({
-    combustivel: (codigo) => tabela.combustiveis[codigo] ?? null,
+    /** Cadastro do combustível, ou nulo se o código não está na tabela. */
+    combustivel: (codigo) => (Object.hasOwn(tabela.combustiveis, codigo) ? tabela.combustiveis[codigo] : null),
+    /** Códigos dos combustíveis cadastrados. */
     codigos: () => Object.keys(tabela.combustiveis),
     cbsAdRem,
     ibsSobreOValor,
+    periodoDoIbsSobreOValor,
   });
 }

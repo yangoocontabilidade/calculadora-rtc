@@ -22,6 +22,10 @@ const nomeDoArquivo = (tabela) => `${tabela}.json`;
  * @property {boolean} manifestoVerificado verdadeiro se hash e contagens foram conferidos
  * @property {import('./indices.js').Tabelas} tabelas linhas de cada tabela, com decimais já convertidos
  * @property {ReturnType<typeof construirIndices>} indices estruturas de consulta
+ * @property {ReturnType<typeof criarResolvedorDeAliquotas> | null} aliquotas alíquotas gerais e próprias dos entes
+ * @property {ReturnType<typeof criarResolvedorDoImpostoSeletivo> | null} impostoSeletivo regras automáticas do Imposto Seletivo
+ * @property {ReturnType<typeof criarResolvedorDeAliquotaFixa> | null} aliquotaFixa regimes de alíquota fixa
+ * @property {ReturnType<typeof criarResolvedorDaMonofasia> | null} monofasia regime dos combustíveis
  */
 
 async function lerArquivo(fonte, arquivo) {
@@ -32,12 +36,26 @@ async function lerArquivo(fonte, arquivo) {
   }
 }
 
-/** Arquivo opcional: devolve o valor padrão quando a fonte não o tem. */
+/**
+ * Arquivo opcional: devolve o valor padrão quando a fonte não o tem. Arquivo presente com JSON
+ * inválido interrompe a carga, para que um erro de edição não desligue as alíquotas em silêncio.
+ */
 async function lerOpcional(fonte, arquivo, padrao) {
   try {
     return await fonte.ler(arquivo);
-  } catch {
+  } catch (causa) {
+    if (causa instanceof SyntaxError) throw new ErroCarregamentoDeDados(`${arquivo}: JSON inválido: ${causa.message}`);
     return padrao;
+  }
+}
+
+/** Monta o resolvedor de um arquivo opcional; uma estrutura inválida interrompe a carga com o nome do arquivo. */
+function montar(arquivo, criar) {
+  try {
+    return criar();
+  } catch (causa) {
+    const mensagem = causa instanceof Error ? causa.message : String(causa);
+    throw new ErroCarregamentoDeDados(/^[\w-]+\.json: /.test(mensagem) ? mensagem : `${arquivo}: ${mensagem}`);
   }
 }
 
@@ -49,25 +67,29 @@ async function lerOpcional(fonte, arquivo, padrao) {
 async function carregarAliquotas(fonte) {
   const tabela = await lerOpcional(fonte, ARQUIVO_ALIQUOTAS_GERAIS, null);
   if (tabela === null) return null;
-  return criarResolvedorDeAliquotas(tabela, await lerOpcional(fonte, ARQUIVO_ALIQUOTAS_PROPRIAS, []));
+  const proprias = await lerOpcional(fonte, ARQUIVO_ALIQUOTAS_PROPRIAS, []);
+  return montar(ARQUIVO_ALIQUOTAS_GERAIS, () => criarResolvedorDeAliquotas(tabela, proprias));
 }
 
 /** Regras automáticas do Imposto Seletivo; sem o arquivo, a alíquota volta a ser exigida na entrada. */
 async function carregarImpostoSeletivo(fonte) {
   const tabela = await lerOpcional(fonte, ARQUIVO_IMPOSTO_SELETIVO, null);
-  return tabela === null ? null : criarResolvedorDoImpostoSeletivo(tabela);
+  return tabela === null ? null : montar(ARQUIVO_IMPOSTO_SELETIVO, () => criarResolvedorDoImpostoSeletivo(tabela));
 }
 
-/** Regimes de alíquota fixa; sem o arquivo, essas classificações seguem sem cálculo (CAL-007). */
+/**
+ * Regimes de alíquota fixa. Sem este arquivo ou sem as alíquotas gerais, que dão a proporção entre
+ * os tributos, essas classificações seguem sem cálculo (CAL-007).
+ */
 async function carregarAliquotaFixa(fonte) {
   const tabela = await lerOpcional(fonte, ARQUIVO_ALIQUOTA_FIXA, null);
-  return tabela === null ? null : criarResolvedorDeAliquotaFixa(tabela);
+  return tabela === null ? null : montar(ARQUIVO_ALIQUOTA_FIXA, () => criarResolvedorDeAliquotaFixa(tabela));
 }
 
 /** Regime dos combustíveis; sem o arquivo, todas as alíquotas da monofasia devem ser informadas. */
 async function carregarMonofasia(fonte) {
   const tabela = await lerOpcional(fonte, ARQUIVO_MONOFASIA, null);
-  return tabela === null ? null : criarResolvedorDaMonofasia(tabela);
+  return tabela === null ? null : montar(ARQUIVO_MONOFASIA, () => criarResolvedorDaMonofasia(tabela));
 }
 
 async function calcularSha256(bytes) {

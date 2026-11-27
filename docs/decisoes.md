@@ -2,7 +2,7 @@
 
 Este documento registra as decisões que definem a forma da calculadora-rtc, com o contexto de cada uma, as alternativas avaliadas e as consequências aceitas.
 
-As decisões 1 a 21 vêm do [motor-rtc](https://github.com/yangoocontabilidade/motor-rtc-js), cujo objetivo é dar os mesmos resultados da calculadora oficial do regime regular, versão 1.6.1 (commit `150cccbe414d4a5edea703e4f7a424af5aa222c7`). A calculadora-rtc parte dele com outro objetivo: calcular corretamente e sem exigir alíquotas, mantendo o contrato da API oficial. Por isso, as decisões herdadas valem com as alterações indicadas em cada uma, e as decisões 22 a 28 são próprias da calculadora-rtc. Nas decisões herdadas, "o motor" designa a implementação em JavaScript, comum aos dois projetos.
+As decisões 1 a 21 vêm do [motor-rtc](https://github.com/yangoocontabilidade/motor-rtc-js), cujo objetivo é dar os mesmos resultados da calculadora oficial do regime regular, versão 1.6.1 (commit `150cccbe414d4a5edea703e4f7a424af5aa222c7`). A calculadora-rtc parte dele com outro objetivo: calcular corretamente e sem exigir alíquotas, mantendo o contrato da API oficial. Por isso, as decisões herdadas valem com as alterações indicadas em cada uma, e as decisões 22 a 30 são próprias da calculadora-rtc. Nas decisões herdadas, "o motor" designa a implementação em JavaScript, comum aos dois projetos.
 
 A visão geral dos módulos está em [arquitetura.md](arquitetura.md), e o método de obtenção do comportamento, em [engenharia-reversa.md](engenharia-reversa.md).
 
@@ -435,3 +435,24 @@ A visão geral dos módulos está em [arquitetura.md](arquitetura.md), e o méto
 **Consequências.**
 - Quem integra a calculadora distingue erro de entrada de falha técnica.
 - O catálogo de erros continua o mesmo da oficial.
+- Pelo mesmo critério, listas com elemento nulo (itens, trechos do pedágio, documentos da base de NFS-e), objeto do ROC sem `tribCalc` e extensão de trecho zero ou negativa respondem erro de entrada, em vez de falha técnica.
+
+## 29. Alíquota fixa da locação sobre a receita bruta
+
+**Contexto.** A classificação 221001 (locação, cessão onerosa ou arrendamento de bem imóvel com alíquota sobre a receita bruta, LC 214/2025, art. 487) tem nos dados oficiais de 2026 as alíquotas 3,285% de CBS, 0,365% de IBS estadual e 0% de IBS municipal, que somam 3,65%. O tratamento é "Alíquota fixa fictícia", sem ajuste, e a partir de 2027 a oficial exige as alíquotas na entrada. Sem regra própria, o preenchimento automático aplicaria a alíquota geral cheia.
+
+**Decisão.** A 221001 entra nos regimes de alíquota fixa com total de 3,65%, distribuído pelas referências como os demais regimes. Como o tratamento oficial calcula pelas alíquotas nominais, a alíquota informada prevalece por componente, e a parcela do regime só preenche o componente não informado.
+
+**Consequências.**
+- Em 2026 o resultado coincide com o dos dados oficiais, e a regressão oficial permanece idêntica.
+- A partir de 2027 o item é calculado sem alíquota informada, com a parcela do regime em `aliquotasAplicadas`.
+
+## 30. Compra governamental com combustível
+
+**Contexto.** A redução da compra governamental incide sobre a alíquota ad valorem. Na monofasia a CBS é ad rem, e as expressões dos tratamentos 23 e 25 não têm alíquota efetiva. A oficial não chega a esse ponto, porque não calcula a monofasia.
+
+**Decisão.** Item com monofasia em operação com compra governamental é recusado com erro de validação que explica o motivo.
+
+**Consequências.**
+- Nenhum valor é produzido por uma regra que a lei não define.
+- Quando houver regra publicada, o caso poderá ser implementado sem mudar o contrato.

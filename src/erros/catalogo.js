@@ -287,7 +287,7 @@ const definicoes = [
     excecao: 'ErroFaltaImplementacaoException', superclasse: VALIDACAO, codigo: 'CAL-007', campo: 'cClassTrib', estado: NI,
     tipoProblema: 'ERRO_FALTA_IMPLEMENTACAO', titulo: 'Classificação tributária em desenvolvimento', caminho: 'erro-falta-implementacao',
     descricao: 'A classificação tributária informada ainda não possui implementação completa no sistema.',
-    mensagem: 'A classificação tributária {classificacao} ainda não possui tratamento tributário implementado na Calculadora. Essa funcionalidade está prevista no roadmap e será disponibilizada em versão futura.',
+    mensagem: 'A classificação tributária {classificacao} ainda não possui tratamento tributário implementado na Calculadora.',
     variantes: {
       tipoDfe: 'Tipo de documento fiscal (tpDoc) de código {tpDoc} ({sigla}) não possui tratamento implementado na Calculadora',
     },

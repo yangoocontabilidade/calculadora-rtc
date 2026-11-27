@@ -6,7 +6,7 @@ Os arquivos desta pasta derivam do banco de dados da calculadora oficial do regi
 - Versão: 1.6.1
 - Commit: 150cccbe414d4a5edea703e4f7a424af5aa222c7
 - Licença do projeto oficial: MIT
-- Processo de geração: `ferramentas/gerar-dados.js` (não faz parte do pacote publicado)
+- Processo de geração: `ferramentas/gerar-dados.js` (incluído no repositório; não é usado pelo cálculo)
 
 Os dados foram reorganizados em arquivos JSON por tabela. Os valores decimais são gravados como texto e as datas como texto ISO. Os scripts de origem não foram alterados.
 
