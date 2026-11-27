@@ -1,4 +1,4 @@
-import { ErroDominio, criarErro } from '../erros/index.js';
+import { criarErro } from '../erros/index.js';
 import { AVISOS_DE_DADOS_SIMULADOS } from '../operacao/aviso-dados-simulados.js';
 import { nomenclaturaPorAnexos } from '../operacao/documento-fiscal.js';
 import { normalizarSigla, resolverSiglaDfe } from '../dados/siglas-dfe.js';
@@ -30,8 +30,8 @@ function dataDeAtualizacao(valor) {
   return data.getUTCMonth() === mes - 1 && data.getUTCDate() === dia ? valor : undefined;
 }
 
-/** Validação de parâmetro do original, sem entrada no catálogo: o cliente a recebe como erro de sistema. */
-const erroValidacao = (mensagem) => new ErroDominio({ excecao: 'ValidationException', mensagem });
+/** Parâmetro inválido é erro de entrada (400); na calculadora oficial esses casos respondem erro interno. */
+const erroValidacao = (mensagem) => criarErro('CampoInvalidoException', { mensagem });
 
 export function criarServicoDeDadosAbertos(dados) {
   /** Sigla do DF-e no conjunto conhecido; desconhecida é erro de sigla inválida. */

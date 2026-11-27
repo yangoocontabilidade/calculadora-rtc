@@ -72,9 +72,10 @@ describe('parâmetros e erros como no controlador do original', () => {
     assert.equal(consultar('/aliquota-uf', { codigoUf: '0xC', data: '2026-01-01' }).corpo.aliquotaReferencia.paraTexto(), '0.1');
   });
 
-  test('NCM e NBS fora do formato são erro de sistema com a mensagem da validação', () => {
+  test('NCM e NBS fora do formato são campo inválido (400), com a mensagem da validação', () => {
     const r = resposta('/ncm', { ncm: '2402a', data: '2027-01-01' });
-    assert.equal(r.status, 500);
+    assert.equal(r.status, 400);
+    assert.equal(r.title, 'Campo inválido');
     assert.equal(r.detail, 'O campo NCM deve conter somente dígitos.');
     assert.equal(resposta('/classificacoes-tributarias/ncm-aplicavel', { cClassTrib: '000001', ncm: '1234', dataOcorrenciaFatoGerador: '2027-01-01' }).detail, 'O campo NCM deve ter exatamente 8 dígitos.');
   });

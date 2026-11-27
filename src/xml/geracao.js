@@ -1,6 +1,6 @@
 import { Decimal, formatarAliquota, lerJsonDecimal } from '../numerico/index.js';
 import { resultadoParaJson } from '../contrato/serializacao.js';
-import { ErroDominio, ErroLeituraEntrada, ErroParametroInvalido } from '../erros/index.js';
+import { ErroLeituraEntrada, ErroParametroInvalido, criarErro } from '../erros/index.js';
 import { GRUPOS } from '../contrato/esquema-roc.js';
 import { codigoDaOperacaoGovernamental, codigoDoEnte } from '../operacao/entes-governamentais.js';
 import { DOCUMENTOS, TIPOS_DE_DOCUMENTO } from './esquema-xml.js';
@@ -14,7 +14,8 @@ import { DOCUMENTOS, TIPOS_DE_DOCUMENTO } from './esquema-xml.js';
 /** Recuo e fim do texto dos exemplos de saída do repositório oficial, gerados pelo próprio sistema. */
 const RECUO_PADRAO = '  ';
 const ausente = (valor) => valor === null || valor === undefined;
-const erroDoOriginal = (mensagem) => new ErroDominio({ excecao: 'IllegalArgumentException', mensagem });
+/** ROC inválido é erro de entrada (400); na calculadora oficial esses casos respondem erro interno. */
+const erroDeEntrada = (mensagem) => criarErro('CampoInvalidoException', { mensagem });
 
 function decimal(valor, caminho) {
   if (valor instanceof Decimal) return valor;
@@ -97,7 +98,7 @@ function compraGovernamental(documento, roc) {
 }
 
 function exigirTotal(roc) {
-  if (ausente(roc.total?.tribCalc)) throw erroDoOriginal('Total do ROC não informado');
+  if (ausente(roc.total?.tribCalc)) throw erroDeEntrada('Total do ROC não informado');
 }
 
 const numeroDoObjeto = (objeto) => String(objeto.nObj);
@@ -108,10 +109,10 @@ function corpoDoDocumento(documento, roc) {
   const { itens } = documento;
   if (itens.forma === 'varios' || itens.forma === 'nf3e') {
     const mensagem = itens.forma === 'nf3e' ? 'ROC deve conter ao menos um item' : 'ROC deve conter ao menos um objeto';
-    if (objetos.length === 0) throw erroDoOriginal(mensagem);
+    if (objetos.length === 0) throw erroDeEntrada(mensagem);
     exigirTotal(roc);
   } else {
-    if (objetos.length !== 1) throw erroDoOriginal('ROC deve conter um item');
+    if (objetos.length !== 1) throw erroDeEntrada('ROC deve conter um item');
     if (itens.forma === 'viagem') exigirTotal(roc);
   }
   const total = documento.total && { nome: 'total', filhos: montarElementos(documento.total, roc.total.tribCalc) };
@@ -141,7 +142,7 @@ function corpoDoDocumento(documento, roc) {
 }
 
 function grupoIbsCbs(tributacao, origem) {
-  if (ausente(origem)) throw erroDoOriginal('source cannot be null');
+  if (ausente(origem)) throw erroDeEntrada('Objeto do ROC sem o grupo IBSCBS');
   return { nome: 'IBSCBS', filhos: montarElementos(tributacao, origem) };
 }
 
@@ -168,12 +169,12 @@ function escrever(elemento, nivel, recuo, linhas) {
  * Documento do mnemônico informado (`nfe`, `nfce`, `cte`, `cte-simplificado`, `bpe`, `bpe-tm`,
  * `nf3e`), sem diferença entre maiúsculas e minúsculas.
  * @throws {ErroParametroInvalido} mnemônico desconhecido
- * @throws {ErroDominio} NFS-e, que o original valida mas não gera
+ * @throws {import('../erros/index.js').ErroDominio} NFS-e, que o original valida mas não gera (CampoInvalidoException)
  */
 function documentoDoTipo(tipo) {
   const conhecido = TIPOS_DE_DOCUMENTO.find(({ mnemonico }) => typeof tipo === 'string' && mnemonico === tipo.toLowerCase());
   if (conhecido === undefined) throw new ErroParametroInvalido('tipo', tipo);
-  if (!conhecido.geracao) throw erroDoOriginal(`Tipo de documento não suportado: ${conhecido.mnemonico.toUpperCase()}`);
+  if (!conhecido.geracao) throw erroDeEntrada(`Tipo de documento não suportado: ${conhecido.mnemonico.toUpperCase()}`);
   return DOCUMENTOS[conhecido.mnemonico];
 }
 
@@ -186,7 +187,7 @@ function documentoDoTipo(tipo) {
  * @param {{ recuo?: string }} [opcoes] texto de cada nível de recuo; o padrão é o dos exemplos do original
  * @returns {string}
  * @throws {ErroLeituraEntrada} ROC com valor ilegível
- * @throws {ErroDominio} quantidade de objetos ou total incompatível com o documento
+ * @throws {import('../erros/index.js').ErroDominio} quantidade de objetos ou total incompatível com o documento (CampoInvalidoException)
  */
 export function gerarXml(roc, tipo, { recuo = RECUO_PADRAO } = {}) {
   const documento = documentoDoTipo(tipo);

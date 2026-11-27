@@ -78,7 +78,7 @@ describe('geração de XML', () => {
     assert.ok(!xml.includes('vCredPres'));
   });
 
-  test('quantidade de objetos e total, com as mensagens do original', () => {
+  test('quantidade de objetos e total incompatíveis são campo inválido (400)', () => {
     const doisObjetos = rocMinimo();
     doisObjetos.objetos.push({ ...doisObjetos.objetos[0], nObj: 2 });
     const casos = [
@@ -90,7 +90,7 @@ describe('geração de XML', () => {
     ];
     for (const [funcao, mensagem] of casos) {
       const r = resposta(funcao);
-      assert.equal(r.status, 500);
+      assert.equal(r.status, 400);
       assert.equal(r.detail, mensagem);
     }
     assert.doesNotThrow(() => gerarXml(rocMinimo({ total: null }), 'bpe'));
@@ -99,10 +99,10 @@ describe('geração de XML', () => {
     assert.equal((nf3e.match(/<det nItem=/g) ?? []).length, 2);
   });
 
-  test('tipo de documento: sem diferença de caixa, NFS-e não gerada e mnemônico desconhecido', () => {
+  test('tipo de documento: sem diferença de caixa, NFS-e recusada (400) e mnemônico desconhecido', () => {
     assert.doesNotThrow(() => gerarXml(rocMinimo(), 'CTE-Simplificado'));
     const nfse = resposta(() => gerarXml(rocMinimo(), 'nfse'));
-    assert.equal(nfse.status, 500);
+    assert.equal(nfse.status, 400);
     assert.equal(nfse.detail, 'Tipo de documento não suportado: NFSE');
     assert.ok(capturarErro(() => gerarXml(rocMinimo(), 'nfe-x')) instanceof ErroParametroInvalido);
   });
