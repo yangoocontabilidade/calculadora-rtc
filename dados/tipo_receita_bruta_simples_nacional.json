@@ -1,0 +1,13 @@
+{
+  "procedencia": {"repositorioOficial":"https://github.com/ReceitaFederal/calculadora-rtc-regime-regular","versao":"1.6.1","commit":"150cccbe414d4a5edea703e4f7a424af5aa222c7","licenca":"MIT","tabelaOrigem":"TIPO_RECEITA_BRUTA_SIMPLES_NACIONAL","migracoesQueAlteram":["V0050"]},
+  "colunas": [{"nome":"TRBS_ID","tipoDeclarado":"INTEGER","decimal":false},{"nome":"TRBS_CD","tipoDeclarado":"INTEGER","decimal":false},{"nome":"TRBS_DESCRICAO","tipoDeclarado":"TEXT","decimal":false},{"nome":"TRBS_IN_COMPOE_RECEITA","tipoDeclarado":"INTEGER","decimal":false},{"nome":"TRBS_IN_IS_COMPOE_RECEITA","tipoDeclarado":"INTEGER","decimal":false},{"nome":"TRBS_FATOR_RECEITA","tipoDeclarado":"REAL","decimal":true},{"nome":"TRBS_IN_PENDENTE_SUSPENSO","tipoDeclarado":"INTEGER","decimal":false},{"nome":"TRBS_IN_EXIGE_ALIQUOTA","tipoDeclarado":"INTEGER","decimal":false},{"nome":"TRBS_IN_VEDADO_NAO_TRIBUTAVEL","tipoDeclarado":"INTEGER","decimal":false},{"nome":"TRBS_INICIO_VIGENCIA","tipoDeclarado":"TEXT","decimal":false},{"nome":"TRBS_FIM_VIGENCIA","tipoDeclarado":"TEXT","decimal":false}],
+  "linhas": [
+    [1,0,"Não é receita bruta",0,0,"0.0",0,0,0,"2027-01-01",null],
+    [2,1,"Receita bruta - interna",1,0,"1.0",0,1,1,"2027-01-01",null],
+    [3,2,"Receita bruta - interna sem cálculo de IBS e CBS",1,0,"0.0",0,0,1,"2027-01-01",null],
+    [4,3,"Receita bruta - exportação direta",1,0,"0.0",0,0,1,"2027-01-01",null],
+    [5,4,"Receita bruta - exportação indireta",1,0,"1.0",1,1,1,"2027-01-01",null],
+    [6,5,"Receita bruta - mercado interno e exportação",1,0,"0.5",0,1,1,"2027-01-01",null],
+    [7,9,"Fornecimento incompatível com SN",1,0,"0.0",0,0,0,"2027-01-01",null]
+  ]
+}

@@ -1,0 +1,21 @@
+motor-rtc
+Copyright (c) 2026 Yangoo Contabilidade Digital e contribuidores do motor-rtc
+Licenciado sob a licença MIT (ver LICENSE).
+
+Este projeto reproduz o comportamento da calculadora oficial do regime regular da
+Reforma Tributária do Consumo:
+
+  Repositório: https://github.com/ReceitaFederal/calculadora-rtc-regime-regular
+  Versão: 1.6.1
+  Commit: 150cccbe414d4a5edea703e4f7a424af5aa222c7
+  Copyright (c) 2026 Receita Federal do Brasil
+  Licença: MIT
+
+Os arquivos da pasta dados/ derivam dos scripts SQL desse repositório. A procedência
+detalhada e o texto integral da licença original estão em dados/NOTICE.md.
+
+Os arquivos de teste podem ler, de um clone local do repositório oficial, entradas e
+saídas esperadas usadas como gabarito; cópias pequenas desses arquivos estão em
+test/corpus/entradas, sob a mesma licença MIT do original.
+
+Este projeto não tem vínculo com a Receita Federal do Brasil nem com o SERPRO.

@@ -1,0 +1,130 @@
+[
+  {
+    "id": "incidencia",
+    "fonte_id": "LC214",
+    "fundamentacao": "arts. 4–8",
+    "resumo": "Operações onerosas e hipóteses equiparadas; imunidades não equivalem a alíquota zero.",
+    "uso": "DOCUMENTAL_NAO_EXECUTAVEL",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm"
+  },
+  {
+    "id": "local",
+    "fonte_id": "LC214",
+    "fundamentacao": "art. 11",
+    "resumo": "Local da operação depende da natureza; não é necessariamente domicílio do adquirente.",
+    "uso": "DOCUMENTAL_NAO_EXECUTAVEL",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm"
+  },
+  {
+    "id": "base",
+    "fonte_id": "LC214",
+    "fundamentacao": "arts. 12–13",
+    "resumo": "Valor da operação e exclusões legais; separar base de cada regime.",
+    "uso": "DOCUMENTAL_NAO_EXECUTAVEL",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm"
+  },
+  {
+    "id": "creditamento",
+    "fonte_id": "LC214",
+    "fundamentacao": "arts. 47–56",
+    "resumo": "Crédito regime regular sujeito à extinção do débito, documentos e exceções.",
+    "uso": "DOCUMENTAL_NAO_EXECUTAVEL",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm"
+  },
+  {
+    "id": "credito_presumido",
+    "fonte_id": "LC214",
+    "fundamentacao": "arts. 168–171",
+    "resumo": "Aquisições rurais, transporte e outras hipóteses; percentuais não inventados.",
+    "uso": "DOCUMENTAL_NAO_EXECUTAVEL",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm"
+  },
+  {
+    "id": "split",
+    "fonte_id": "LC214",
+    "fundamentacao": "arts. 31–35",
+    "resumo": "Recolhimento na liquidação financeira; documentação técnica em separado.",
+    "uso": "DOCUMENTAL_NAO_EXECUTAVEL",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm"
+  },
+  {
+    "id": "hibrido",
+    "fonte_id": "EC132",
+    "fundamentacao": "CF art. 146 §§2–3",
+    "resumo": "Optante pode apurar IBS/CBS fora do DAS; exclusão das respectivas parcelas; créditos conforme regime.",
+    "uso": "DOCUMENTAL_NAO_EXECUTAVEL",
+    "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm"
+  },
+  {
+    "id": "sn2027",
+    "fonte_id": "CGSN196",
+    "fundamentacao": "Res. CGSN 196/2026",
+    "resumo": "Regras de transição e reconhecimento de receitas; notícia oficial não substitui texto integral.",
+    "uso": "DOCUMENTAL_NAO_EXECUTAVEL",
+    "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/novembro/comite-gestor-do-simples-nacional-publica-novas-regras-para-o-simples-nacional-e-para-a-transicao-da-reforma-tributaria/"
+  },
+  {
+    "id": "monofasia",
+    "fonte_id": "LC214",
+    "fundamentacao": "arts. 172–180",
+    "resumo": "Ad rem por quantidade; constantes do motor podem ser simuladas.",
+    "uso": "DOCUMENTAL_NAO_EXECUTAVEL",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm"
+  },
+  {
+    "id": "financeiros",
+    "fonte_id": "LC214",
+    "fundamentacao": "arts. 181–233",
+    "resumo": "Bases e alíquotas específicas; não usar alíquota geral sem enquadramento.",
+    "uso": "DOCUMENTAL_NAO_EXECUTAVEL",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm"
+  },
+  {
+    "id": "cooperativas",
+    "fonte_id": "LC214",
+    "fundamentacao": "arts. 271–272",
+    "resumo": "Regime específico mediante opção e condições.",
+    "uso": "DOCUMENTAL_NAO_EXECUTAVEL",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm"
+  },
+  {
+    "id": "imoveis",
+    "fonte_id": "LC214",
+    "fundamentacao": "arts. 251–270",
+    "resumo": "Incidência, redutores, base e condições próprias.",
+    "uso": "DOCUMENTAL_NAO_EXECUTAVEL",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm"
+  },
+  {
+    "id": "is",
+    "fonte_id": "MP1399",
+    "fundamentacao": "arts. 3–19 e anexos",
+    "resumo": "MP produz efeitos em 02/02/2027; verificar conversão, alteração, perda de eficácia e regulamentação.",
+    "uso": "DOCUMENTAL_NAO_EXECUTAVEL",
+    "url": "https://legis.senado.leg.br/norma/44331919/publicacao/44333087"
+  },
+  {
+    "id": "transicao2026",
+    "fonte_id": "LC214",
+    "fundamentacao": "art. 348",
+    "resumo": "Dispensa de recolhimento se obrigações acessórias cumpridas; Simples fora das alíquotas teste.",
+    "uso": "DOCUMENTAL_NAO_EXECUTAVEL",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm"
+  },
+  {
+    "id": "referencia",
+    "fonte_id": "LC214",
+    "fundamentacao": "art. 349 §2",
+    "resumo": "Uso subsidiário do cálculo TCU somente nas condições legais; não presumir ativação.",
+    "uso": "DOCUMENTAL_NAO_EXECUTAVEL",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm"
+  },
+  {
+    "id": "beneficios",
+    "fonte_id": "LC214",
+    "fundamentacao": "arts. 125–163",
+    "resumo": "Anexos e condições específicas; NCM/NBS não provam por si a elegibilidade.",
+    "uso": "DOCUMENTAL_NAO_EXECUTAVEL",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm"
+  }
+]

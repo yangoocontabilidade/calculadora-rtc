@@ -1,0 +1,362 @@
+import { Decimal, arredondarInterno, dividir, dividirPorCem, multiplicar } from '../numerico/index.js';
+import { criarErro, ErroDominio } from '../erros/index.js';
+import { TRIBUTOS } from './tributos.js';
+import { obterAliquotaNominal, valorImpostoSeletivoInformado } from './modelo-do-item.js';
+import { ESTAGIOS_CBS_IBS, avaliarNoEstagio, expressaoPreenchida } from './vocabulario-e-estagios.js';
+import { CONSTANTES_DA_MONOFASIA, obterTipoDeAliquota, selecionarAliquota } from './tipos-de-aliquota.js';
+
+/**
+ * Entradas do cálculo de um tributo de CBS e IBS para um item.
+ *
+ * @typedef {object} ContextoCbsIbs
+ * @property {import('./tributos.js').Tributo} tributo CBS, IBS estadual ou IBS municipal
+ * @property {number | null} codigoUf código da UF, usado só no IBS estadual
+ * @property {number | null} codigoMunicipio código do município, usado só no IBS municipal
+ * @property {import('./modelo-do-item.js').ItemNormalizado} item
+ * @property {{ tratamentoId: number, classificacaoId: number }} tratamentoClassificacao
+ *   vínculo cujo tratamento e classificação calculam o tributo
+ * @property {Decimal | null} impostoSeletivoCalculado imposto seletivo apurado para o item
+ * @property {boolean} temTributacaoRegular o item é uma suspensão com tributação regular informada
+ * @property {string} data yyyy-MM-dd
+ * @property {string | null} tpEnteGov tipo de ente da compra governamental, se houver
+ * @property {Decimal | null} pRedutorCompraGov redutor da compra governamental, em percentagem
+ * @property {ReturnType<typeof import('../dados/index.js').criarRepositorio>} dados
+ */
+
+/**
+ * Resultado de um tributo, com os mesmos grupos do original e valores sem formatação.
+ *
+ * @typedef {object} SaidaCbsIbs
+ * @property {Decimal | null} aliquota
+ * @property {Decimal} baseCalculo
+ * @property {Decimal | null} quantidade
+ * @property {Decimal | null} tributoCalculado
+ * @property {Decimal | null} tributoDevido
+ * @property {{ pRedAliq: Decimal, pAliqEfet: Decimal } | null} grupoReducao
+ * @property {object | null} tributacaoRegular
+ * @property {object | null} compraGovernamental
+ * @property {{ vDif: Decimal, pDif: Decimal } | null} grupoDiferimento
+ * @property {object} grupoMonofasia
+ * @property {string | null} memoriaCalculo preenchida pela etapa de memória de cálculo
+ */
+
+const FATOR_PERCENTUAL = 2;
+
+const ZERO = Decimal.ZERO;
+
+/** `\b` do original: a palavra inteira, sem prefixo ou sufixo de identificador. */
+const USO_DE_ALIQUOTA = /\baliquota\b/;
+
+const deslocarParaPercentagem = (valor) => valor.deslocarVirgulaDireita(FATOR_PERCENTUAL);
+
+function expressaoUsaAliquota(expressaoAliquota) {
+  return expressaoPreenchida(expressaoAliquota) && USO_DE_ALIQUOTA.test(expressaoAliquota);
+}
+
+/** A tributação regular só substitui o CST e o cClassTrib quando a suspensão informa o grupo. */
+function identificarTributacaoRegular(item, temTributacaoRegular) {
+  if (!temTributacaoRegular) return { cst: null, cClassTrib: null };
+  return { cst: item.tributacaoRegular.cst, cClassTrib: item.tributacaoRegular.cClassTrib };
+}
+
+function calcularPercentualReducao({ dados, data, tributo }, tratamento, classificacao) {
+  if (!tratamento.inPossuiPercentualReducao) return null;
+  return dividirPorCem(dados.buscarPercentualReducao(classificacao.id, tributo.codigo, data));
+}
+
+function montarValoresIniciais({ item, impostoSeletivoCalculado, pRedutorCompraGov }, selecao, percentualReducao) {
+  const impostoSeletivo = item.impostoSeletivo ?? null;
+  return {
+    aliquota: selecao.valorAliquota,
+    quantidade: item.quantidade,
+    percentualReducao,
+    pRedutorCompraGov,
+    aliquotaAdRemPrincipal: selecao.monofasia.aliquotaAdRemPrincipal,
+    aliquotaAdRemSecundaria: selecao.monofasia.aliquotaAdRemSecundaria,
+    variacaoPontoPercentual: selecao.monofasia.variacaoPontoPercentual,
+    pBio: selecao.monofasia.percentualBiocombustivel,
+    percentualDiferimento: selecao.monofasia.percentualDiferimento,
+    baseCalculoInformada: item.baseCalculo,
+    impostoSeletivoInformado: impostoSeletivo === null ? null : valorImpostoSeletivoInformado(impostoSeletivo),
+    impostoSeletivoCalculado,
+  };
+}
+
+function calcularAliquota(tratamento, selecao, valores) {
+  const { expressaoAliquota } = tratamento;
+  if (selecao.aliquotaInformadaAplicada && !expressaoUsaAliquota(expressaoAliquota)) {
+    // A alíquota nominal informada prevalece sobre uma expressão fixa, como "0" ou "2.08/100".
+    return selecao.valorAliquota;
+  }
+  return expressaoPreenchida(expressaoAliquota)
+    ? avaliarNoEstagio(expressaoAliquota, ESTAGIOS_CBS_IBS.aliquota, valores)
+    : null;
+}
+
+function calcularAliquotaEfetiva(tratamento, valores) {
+  const { expressaoAliquotaEfetiva } = tratamento;
+  return expressaoPreenchida(expressaoAliquotaEfetiva)
+    ? avaliarNoEstagio(expressaoAliquotaEfetiva, ESTAGIOS_CBS_IBS.aliquotaEfetiva, valores)
+    : null;
+}
+
+/** A expressão da base não tem guarda de expressão vazia; uma base negativa é limitada a zero. */
+function calcularBaseCalculo(tratamento, valores) {
+  const base = avaliarNoEstagio(tratamento.expressaoBaseCalculo, ESTAGIOS_CBS_IBS.baseCalculo, valores);
+  return base.sinal() < 0 ? ZERO : base;
+}
+
+function calcularTributoDevido(tratamento, valores) {
+  const { expressaoTributoDevido } = tratamento;
+  return expressaoPreenchida(expressaoTributoDevido)
+    ? avaliarNoEstagio(expressaoTributoDevido, ESTAGIOS_CBS_IBS.tributoDevido, valores)
+    : null;
+}
+
+/**
+ * Dedução do diferimento. O original subtrai o valor diferido do tributo calculado e, em seguida,
+ * subtrai de novo o mesmo valor do tributo calculado já deduzido para obter o tributo devido. Com
+ * o percentual de diferimento dos dados sempre em 1,00, o efeito não aparece.
+ *
+ * @param {Decimal} tributoCalculado
+ * @param {Decimal} valorDiferimento
+ * @returns {{ tributoCalculado: Decimal, tributoDevido: Decimal }}
+ */
+export function deduzirDiferimento(tributoCalculado, valorDiferimento) {
+  const calculado = arredondarInterno(tributoCalculado.subtrair(valorDiferimento));
+  const devido = arredondarInterno(calculado.subtrair(valorDiferimento));
+  return { tributoCalculado: limitarEmZero(calculado), tributoDevido: limitarEmZero(devido) };
+}
+
+function limitarEmZero(valor) {
+  return valor.sinal() < 0 ? ZERO : valor;
+}
+
+function calcularDiferimento(tratamento, valores, tributoCalculado) {
+  const { expressaoPercentualDiferimento, expressaoValorDiferimento } = tratamento;
+  if (!expressaoPreenchida(expressaoPercentualDiferimento) || !expressaoPreenchida(expressaoValorDiferimento)) {
+    return null;
+  }
+  const percentual = avaliarNoEstagio(expressaoPercentualDiferimento, ESTAGIOS_CBS_IBS.percentualDiferimento, valores);
+  const valor = avaliarNoEstagio(expressaoValorDiferimento, ESTAGIOS_CBS_IBS.valorDiferimento, {
+    ...valores,
+    percentualDiferimento: percentual,
+  });
+  return { percentual, valor, ...deduzirDiferimento(tributoCalculado, valor) };
+}
+
+function montarGrupoCompraGovernamental(tpEnteGov, tributo, aliquotaEfetiva, valor) {
+  if (tpEnteGov === null || tpEnteGov === undefined) return null;
+  const grupo = {
+    pAliqIBSUF: ZERO,
+    vTribIBSUF: ZERO,
+    pAliqIBSMun: ZERO,
+    vTribIBSMun: ZERO,
+    pAliqCBS: ZERO,
+    vTribCBS: ZERO,
+  };
+  switch (tributo) {
+    case TRIBUTOS.CBS:
+      return { ...grupo, pAliqCBS: deslocarParaPercentagem(aliquotaEfetiva), vTribCBS: valor };
+    case TRIBUTOS.IBS_ESTADUAL:
+      return { ...grupo, pAliqIBSUF: deslocarParaPercentagem(aliquotaEfetiva), vTribIBSUF: valor };
+    case TRIBUTOS.IBS_MUNICIPAL:
+      return { ...grupo, pAliqIBSMun: deslocarParaPercentagem(aliquotaEfetiva), vTribIBSMun: valor };
+    default:
+      throw new ErroDominio({
+        excecao: 'RuntimeException',
+        mensagem: `Tributo ${tributo.sigla} nao possui compra governamental`,
+      });
+  }
+}
+
+function montarGrupoReducao(classificacao, aliquotaEfetiva, percentualReducao, aliquotaDivididaPorCem) {
+  if (percentualReducao === null || aliquotaEfetiva === null || !classificacao.inGrupoReducao) return null;
+  return {
+    pRedAliq: deslocarParaPercentagem(percentualReducao),
+    pAliqEfet: aliquotaDivididaPorCem ? deslocarParaPercentagem(aliquotaEfetiva) : aliquotaEfetiva,
+  };
+}
+
+function montarTributacaoRegular({ cst, cClassTrib, baseCalculo, aliquota, percentualReducao, aliquotaDivididaPorCem, possuiPercentualReducao }) {
+  let aliquotaEfetiva = aliquota;
+  if (possuiPercentualReducao && percentualReducao !== null) {
+    aliquotaEfetiva = multiplicar(aliquota, Decimal.UM.subtrair(percentualReducao));
+  }
+  return {
+    cst,
+    cClassTrib,
+    baseCalculo,
+    aliquotaEfetiva: aliquotaDivididaPorCem ? deslocarParaPercentagem(aliquotaEfetiva) : aliquotaEfetiva,
+    tributoDevido: multiplicar(baseCalculo, aliquotaEfetiva),
+  };
+}
+
+function montarGrupoDiferimento(diferimento) {
+  if (diferimento === null) return null;
+  return { vDif: diferimento.valor, pDif: deslocarParaPercentagem(diferimento.percentual) };
+}
+
+function fatorBiocombustivel() {
+  const pBio = CONSTANTES_DA_MONOFASIA.percentualBiocombustivel;
+  return dividir(pBio, Decimal.CEM.subtrair(pBio));
+}
+
+function montarEtapaMonofasica(quantidade, aliquotaAdRem, valor) {
+  return { quantidade, aliquotaAdRem, valor };
+}
+
+/**
+ * Grupo de monofasia. Recebe a alíquota e a alíquota efetiva no lugar das alíquotas ad rem principal
+ * e secundária, como o original: nas expressões da monofasia o resultado da alíquota é a ad rem
+ * principal ou a mistura e o da alíquota efetiva é a ad rem secundária.
+ */
+function montarGrupoMonofasia(classificacao, { quantidade, aliquota, aliquotaEfetiva, tributoCalculado, tributoDevido, variacaoPontoPercentual }) {
+  const grupo = { tributoMonofasico: null, tributoSujeitoRetencao: null, tributoRetido: null, tributoDiferido: null };
+  if (classificacao.inGrupoMonofasiaPadrao) {
+    grupo.tributoMonofasico = montarEtapaMonofasica(
+      classificacao.inGrupoMonofasiaRet ? dividir(quantidade.multiplicar(variacaoPontoPercentual), Decimal.CEM) : quantidade,
+      classificacao.inGrupoMonofasiaRet ? aliquotaEfetiva : aliquota,
+      tributoCalculado,
+    );
+  }
+  if (classificacao.inGrupoMonofasiaReten) {
+    grupo.tributoSujeitoRetencao = montarEtapaMonofasica(multiplicar(quantidade, fatorBiocombustivel()), aliquotaEfetiva, tributoDevido);
+  }
+  if (classificacao.inGrupoMonofasiaRet) {
+    grupo.tributoRetido = montarEtapaMonofasica(quantidade, aliquota, tributoDevido);
+  }
+  if (classificacao.inGrupoMonofasiaDiferimento) {
+    const diferido = tributoCalculado.subtrair(tributoDevido);
+    grupo.tributoDiferido = {
+      percentualDiferimento: deslocarParaPercentagem(dividir(diferido, tributoCalculado)),
+      valorDiferimento: diferido,
+    };
+  }
+  return grupo;
+}
+
+function aliquotaDeSaida(aliquota, aliquotaDivididaPorCem) {
+  return aliquotaDivididaPorCem && aliquota !== null ? deslocarParaPercentagem(aliquota) : aliquota;
+}
+
+function montarSaida(contexto, calculo) {
+  const { tributo, item, tpEnteGov, temTributacaoRegular } = contexto;
+  const { classificacao, tratamento, cst, cClassTrib, selecao, valorPercentualReducao, resultados, diferimento } = calculo;
+  const { aliquotaDivididaPorCem } = selecao;
+  const semGrupoDeReducao = !classificacao.inGrupoReducao || (temTributacaoRegular && (tpEnteGov === null || tpEnteGov === undefined));
+  const tributoCalculado = diferimento === null ? resultados.tributoCalculado : diferimento.tributoCalculado;
+  const tributoDevido = diferimento === null ? resultados.tributoDevido : diferimento.tributoDevido;
+
+  return {
+    grupoReducao: semGrupoDeReducao
+      ? null
+      : montarGrupoReducao(classificacao, resultados.aliquotaEfetiva, valorPercentualReducao, aliquotaDivididaPorCem),
+    compraGovernamental: montarGrupoCompraGovernamental(tpEnteGov, tributo, resultados.aliquotaEfetiva, tributoDevido),
+    tributacaoRegular: temTributacaoRegular
+      ? montarTributacaoRegular({
+          cst,
+          cClassTrib,
+          baseCalculo: resultados.baseCalculo,
+          aliquota: resultados.aliquota,
+          percentualReducao: valorPercentualReducao ?? ZERO,
+          aliquotaDivididaPorCem,
+          possuiPercentualReducao: tratamento.inPossuiPercentualReducao,
+        })
+      : null,
+    grupoDiferimento: montarGrupoDiferimento(diferimento),
+    grupoMonofasia: montarGrupoMonofasia(classificacao, {
+      quantidade: item.quantidade,
+      aliquota: resultados.aliquota,
+      aliquotaEfetiva: resultados.aliquotaEfetiva,
+      tributoCalculado,
+      tributoDevido,
+      variacaoPontoPercentual: selecao.monofasia.variacaoPontoPercentual,
+    }),
+    tributoCalculado: temTributacaoRegular ? ZERO : tributoCalculado,
+    tributoDevido: temTributacaoRegular ? ZERO : tributoDevido,
+    aliquota: temTributacaoRegular ? ZERO : aliquotaDeSaida(resultados.aliquota, aliquotaDivididaPorCem),
+    baseCalculo: resultados.baseCalculo,
+    quantidade: item.quantidade,
+    memoriaCalculo: null,
+  };
+}
+
+/**
+ * Calcula um tributo de CBS e IBS para um item.
+ *
+ * Devolve nulo quando a situação tributária do item não tem grupo de IBS e CBS. Caso contrário
+ * devolve `{ saida, dadosDaMemoria }`: a saída do tributo e os dados brutos de que a montagem da
+ * memória de cálculo precisa.
+ *
+ * @param {ContextoCbsIbs} contexto
+ * @returns {{ saida: SaidaCbsIbs, dadosDaMemoria: object } | null}
+ */
+export function calcularCbsIbs(contexto) {
+  const { tributo, item, data, dados, temTributacaoRegular, codigoUf, codigoMunicipio } = contexto;
+
+  const tratamento = dados.buscarTratamentoTributario(contexto.tratamentoClassificacao.tratamentoId);
+  const classificacao = dados.buscarClassificacaoTributariaParaCalculo(contexto.tratamentoClassificacao.classificacaoId);
+  const situacao = dados.consultarSituacaoTributariaPorCodigo(item.cst, tributo.codigo, data);
+  const { cst, cClassTrib } = identificarTributacaoRegular(item, temTributacaoRegular);
+
+  if (tratamento.inPossuiAjuste) {
+    throw criarErro('ErroFaltaImplementacaoException', { classificacao: classificacao.codigo });
+  }
+
+  const valorPercentualReducao = calcularPercentualReducao(contexto, tratamento, classificacao);
+  const selecao = selecionarAliquota({
+    tipoAliquota: obterTipoDeAliquota(classificacao),
+    tributo,
+    classificacao,
+    tratamento,
+    aliquotaInformada: obterAliquotaNominal(tributo, item),
+    item,
+    codigoUf,
+    codigoMunicipio,
+    data,
+    cst,
+    cClassTrib,
+    dados,
+  });
+
+  const valores = montarValoresIniciais(contexto, selecao, valorPercentualReducao);
+  const aliquota = calcularAliquota(tratamento, selecao, valores);
+
+  valores.aliquota = aliquota;
+  const aliquotaEfetiva = calcularAliquotaEfetiva(tratamento, valores);
+
+  valores.aliquotaEfetiva = aliquotaEfetiva;
+  const baseCalculo = calcularBaseCalculo(tratamento, valores);
+
+  valores.baseCalculo = baseCalculo;
+  const tributoCalculado = avaliarNoEstagio(tratamento.expressaoTributoCalculado, ESTAGIOS_CBS_IBS.tributoCalculado, valores);
+
+  valores.tributoCalculado = tributoCalculado;
+  const tributoDevido = calcularTributoDevido(tratamento, valores);
+  const diferimento = calcularDiferimento(tratamento, valores, tributoCalculado);
+
+  if (!situacao.indGibscbs) return null;
+
+  const resultados = { aliquota, aliquotaEfetiva, baseCalculo, tributoCalculado, tributoDevido };
+  const calculo = { classificacao, tratamento, cst, cClassTrib, selecao, valorPercentualReducao, resultados, diferimento };
+  return {
+    saida: montarSaida(contexto, calculo),
+    dadosDaMemoria: {
+      tratamentoTributario: tratamento,
+      classificacao,
+      cst,
+      cClassTrib,
+      quantidade: item.quantidade,
+      unidade: item.unidade ?? null,
+      data,
+      valorPercentualReducao,
+      aliquotaDivididaPorCem: selecao.aliquotaDivididaPorCem,
+      resultados: {
+        ...resultados,
+        percentualDiferimento: diferimento?.percentual ?? null,
+        valorDiferimento: diferimento?.valor ?? null,
+      },
+    },
+  };
+}

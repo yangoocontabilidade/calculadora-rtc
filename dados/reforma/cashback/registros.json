@@ -1,0 +1,98 @@
+[
+  {
+    "id": "CASHBACK-CBS-essenciais",
+    "grupo": "cashback",
+    "tributo": "CBS",
+    "tipo": "percentual_devolucao",
+    "valor": "100",
+    "unidade": "percentual",
+    "status": "OFICIAL_FUTURA",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "arts. 113, 118 e 123",
+    "publicacao": "2025-01-16",
+    "inicio": "2027-01-01",
+    "fim": null,
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "CadÚnico, residência, CPF regular, renda per capita até 1/2 salário mínimo; essenciais art. 118 I; entes podem elevar; observar limites e exclusões.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "CASHBACK-CBS-demais",
+    "grupo": "cashback",
+    "tributo": "CBS",
+    "tipo": "percentual_devolucao",
+    "valor": "20",
+    "unidade": "percentual",
+    "status": "OFICIAL_FUTURA",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "arts. 113, 118 e 123",
+    "publicacao": "2025-01-16",
+    "inicio": "2027-01-01",
+    "fim": null,
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "CadÚnico, residência, CPF regular, renda per capita até 1/2 salário mínimo; essenciais art. 118 I; entes podem elevar; observar limites e exclusões.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "CASHBACK-IBS-essenciais",
+    "grupo": "cashback",
+    "tributo": "IBS",
+    "tipo": "percentual_devolucao",
+    "valor": "20",
+    "unidade": "percentual",
+    "status": "OFICIAL_FUTURA",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "arts. 113, 118 e 123",
+    "publicacao": "2025-01-16",
+    "inicio": "2029-01-01",
+    "fim": null,
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "CadÚnico, residência, CPF regular, renda per capita até 1/2 salário mínimo; essenciais art. 118 I; entes podem elevar; observar limites e exclusões.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "CASHBACK-IBS-demais",
+    "grupo": "cashback",
+    "tributo": "IBS",
+    "tipo": "percentual_devolucao",
+    "valor": "20",
+    "unidade": "percentual",
+    "status": "OFICIAL_FUTURA",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "arts. 113, 118 e 123",
+    "publicacao": "2025-01-16",
+    "inicio": "2029-01-01",
+    "fim": null,
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "CadÚnico, residência, CPF regular, renda per capita até 1/2 salário mínimo; essenciais art. 118 I; entes podem elevar; observar limites e exclusões.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  }
+]

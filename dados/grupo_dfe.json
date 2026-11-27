@@ -1,0 +1,11 @@
+{
+  "procedencia": {"repositorioOficial":"https://github.com/ReceitaFederal/calculadora-rtc-regime-regular","versao":"1.6.1","commit":"150cccbe414d4a5edea703e4f7a424af5aa222c7","licenca":"MIT","tabelaOrigem":"GRUPO_DFE","migracoesQueAlteram":["V0044"]},
+  "colunas": [{"nome":"GRDF_ID","tipoDeclarado":"INTEGER","decimal":false},{"nome":"GRDF_DESCRICAO","tipoDeclarado":"TEXT","decimal":false},{"nome":"GRDF_INICIO_VIGENCIA","tipoDeclarado":"TEXT","decimal":false},{"nome":"GRDF_FIM_VIGENCIA","tipoDeclarado":"TEXT","decimal":false}],
+  "linhas": [
+    [1,"MERCADORIAS","2026-01-01",null],
+    [2,"SERVIÇOS","2026-01-01",null],
+    [3,"TRANSPORTES","2026-01-01",null],
+    [4,"FATURAS","2026-01-01",null],
+    [5,"DOCUMENTOS ESPECIAIS E COMÉRCIO EXTERIOR","2026-01-01",null]
+  ]
+}

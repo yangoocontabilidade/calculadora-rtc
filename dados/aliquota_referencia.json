@@ -1,0 +1,9 @@
+{
+  "procedencia": {"repositorioOficial":"https://github.com/ReceitaFederal/calculadora-rtc-regime-regular","versao":"1.6.1","commit":"150cccbe414d4a5edea703e4f7a424af5aa222c7","licenca":"MIT","tabelaOrigem":"ALIQUOTA_REFERENCIA","migracoesQueAlteram":["B0001","V0053"]},
+  "colunas": [{"nome":"ALRE_ID","tipoDeclarado":"INTEGER","decimal":false},{"nome":"ALRE_VALOR","tipoDeclarado":"REAL","decimal":true},{"nome":"ALRE_INICIO_VIGENCIA","tipoDeclarado":"TEXT","decimal":false},{"nome":"ALRE_FIM_VIGENCIA","tipoDeclarado":"TEXT","decimal":false},{"nome":"ALRE_TBTO_ID","tipoDeclarado":"INTEGER","decimal":false}],
+  "linhas": [
+    [1,"0.9","2026-01-01","2026-12-31",2],
+    [2,"0.1","2026-01-01","2026-12-31",3],
+    [3,"0.0","2026-01-01","2026-12-31",4]
+  ]
+}

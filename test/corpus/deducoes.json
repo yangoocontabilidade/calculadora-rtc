@@ -1,0 +1,5905 @@
+{
+  "versao_esquema": 1,
+  "descricao": "Casos de dedução manual DM-01 a DM-14 (classe D), com passos executáveis e conferência independente.",
+  "deducoes": [
+    {
+      "id": "DM-01",
+      "classe": "D",
+      "titulo": "Empate a duas casas em decimal exato",
+      "origem": {
+        "documento": "docs/verificacao.md",
+        "secao": "Deduções manuais"
+      },
+      "revisao_segunda_pessoa": false,
+      "resultado_esperado": "DM-01.1: 0.12 | DM-01.2: 0.14 | DM-01.3: 0.14 | DM-01.4: 0.00 | DM-01.5: 0.02 | DM-01.6: 1.00 | DM-01.7: 2.68",
+      "conferencia": {
+        "situacao": "CONFERE",
+        "metodo": "Recálculo independente dos passos com o módulo src/numerico (test/corpus/conferencia-deducoes.js)",
+        "passos_conferidos": 21,
+        "divergencias": []
+      },
+      "observacao": "As sete deduções conferem. Em três delas (0.135, 0.015 e 2.675) o empate para o par e o meio para cima dão o mesmo resultado; só 0.125, 0.145, 0.005 e 1.005 distinguem os dois modos.",
+      "casos": [
+        {
+          "id": "DM-01.1",
+          "descricao": "Empate exato de meio em moeda: 0.125",
+          "entrada": {
+            "valor": "0.125",
+            "escala_apresentacao": "2"
+          },
+          "passos": [
+            {
+              "id": "valor",
+              "descricao": "Valor informado, decimal exato",
+              "op": "ler",
+              "args": [
+                "0.125"
+              ],
+              "esperado": "0.125"
+            },
+            {
+              "id": "analise",
+              "descricao": "O terceiro decimal é 5 sem resto: empate exato. par anterior (2), sobe-se só no meio para cima."
+            },
+            {
+              "id": "empate_para_o_par",
+              "descricao": "Apresentação de moeda (escala 2, empate para o par)",
+              "op": "moeda",
+              "args": [
+                "$valor"
+              ],
+              "esperado": "0.12"
+            },
+            {
+              "id": "meio_para_cima",
+              "descricao": "Contraprova: arredondamento de meio para cima",
+              "op": "meio_para_cima",
+              "args": [
+                "$valor"
+              ],
+              "parametros": {
+                "escala": 2
+              },
+              "esperado": "0.13"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "moeda",
+              "passo": "empate_para_o_par",
+              "valor": "0.12"
+            }
+          ],
+          "discrimina_meio_para_cima": true,
+          "resultado_esperado": "0.12"
+        },
+        {
+          "id": "DM-01.2",
+          "descricao": "Empate exato de meio em moeda: 0.135",
+          "entrada": {
+            "valor": "0.135",
+            "escala_apresentacao": "2"
+          },
+          "passos": [
+            {
+              "id": "valor",
+              "descricao": "Valor informado, decimal exato",
+              "op": "ler",
+              "args": [
+                "0.135"
+              ],
+              "esperado": "0.135"
+            },
+            {
+              "id": "analise",
+              "descricao": "O terceiro decimal é 5 sem resto: empate exato. dígito anterior ímpar (3): o par seguinte é 4; coincide com meio para cima."
+            },
+            {
+              "id": "empate_para_o_par",
+              "descricao": "Apresentação de moeda (escala 2, empate para o par)",
+              "op": "moeda",
+              "args": [
+                "$valor"
+              ],
+              "esperado": "0.14"
+            },
+            {
+              "id": "meio_para_cima",
+              "descricao": "Contraprova: arredondamento de meio para cima",
+              "op": "meio_para_cima",
+              "args": [
+                "$valor"
+              ],
+              "parametros": {
+                "escala": 2
+              },
+              "esperado": "0.14"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "moeda",
+              "passo": "empate_para_o_par",
+              "valor": "0.14"
+            }
+          ],
+          "discrimina_meio_para_cima": false,
+          "resultado_esperado": "0.14"
+        },
+        {
+          "id": "DM-01.3",
+          "descricao": "Empate exato de meio em moeda: 0.145",
+          "entrada": {
+            "valor": "0.145",
+            "escala_apresentacao": "2"
+          },
+          "passos": [
+            {
+              "id": "valor",
+              "descricao": "Valor informado, decimal exato",
+              "op": "ler",
+              "args": [
+                "0.145"
+              ],
+              "esperado": "0.145"
+            },
+            {
+              "id": "analise",
+              "descricao": "O terceiro decimal é 5 sem resto: empate exato. dígito anterior ímpar (4 é par): mantém-se 0.14."
+            },
+            {
+              "id": "empate_para_o_par",
+              "descricao": "Apresentação de moeda (escala 2, empate para o par)",
+              "op": "moeda",
+              "args": [
+                "$valor"
+              ],
+              "esperado": "0.14"
+            },
+            {
+              "id": "meio_para_cima",
+              "descricao": "Contraprova: arredondamento de meio para cima",
+              "op": "meio_para_cima",
+              "args": [
+                "$valor"
+              ],
+              "parametros": {
+                "escala": 2
+              },
+              "esperado": "0.15"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "moeda",
+              "passo": "empate_para_o_par",
+              "valor": "0.14"
+            }
+          ],
+          "discrimina_meio_para_cima": true,
+          "resultado_esperado": "0.14"
+        },
+        {
+          "id": "DM-01.4",
+          "descricao": "Empate exato de meio em moeda: 0.005",
+          "entrada": {
+            "valor": "0.005",
+            "escala_apresentacao": "2"
+          },
+          "passos": [
+            {
+              "id": "valor",
+              "descricao": "Valor informado, decimal exato",
+              "op": "ler",
+              "args": [
+                "0.005"
+              ],
+              "esperado": "0.005"
+            },
+            {
+              "id": "analise",
+              "descricao": "O terceiro decimal é 5 sem resto: empate exato. dígito anterior 0 (par): permanece 0.00."
+            },
+            {
+              "id": "empate_para_o_par",
+              "descricao": "Apresentação de moeda (escala 2, empate para o par)",
+              "op": "moeda",
+              "args": [
+                "$valor"
+              ],
+              "esperado": "0.00"
+            },
+            {
+              "id": "meio_para_cima",
+              "descricao": "Contraprova: arredondamento de meio para cima",
+              "op": "meio_para_cima",
+              "args": [
+                "$valor"
+              ],
+              "parametros": {
+                "escala": 2
+              },
+              "esperado": "0.01"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "moeda",
+              "passo": "empate_para_o_par",
+              "valor": "0.00"
+            }
+          ],
+          "discrimina_meio_para_cima": true,
+          "resultado_esperado": "0.00"
+        },
+        {
+          "id": "DM-01.5",
+          "descricao": "Empate exato de meio em moeda: 0.015",
+          "entrada": {
+            "valor": "0.015",
+            "escala_apresentacao": "2"
+          },
+          "passos": [
+            {
+              "id": "valor",
+              "descricao": "Valor informado, decimal exato",
+              "op": "ler",
+              "args": [
+                "0.015"
+              ],
+              "esperado": "0.015"
+            },
+            {
+              "id": "analise",
+              "descricao": "O terceiro decimal é 5 sem resto: empate exato. dígito anterior 1 (ímpar): sobe para 0.02; coincide com meio para cima."
+            },
+            {
+              "id": "empate_para_o_par",
+              "descricao": "Apresentação de moeda (escala 2, empate para o par)",
+              "op": "moeda",
+              "args": [
+                "$valor"
+              ],
+              "esperado": "0.02"
+            },
+            {
+              "id": "meio_para_cima",
+              "descricao": "Contraprova: arredondamento de meio para cima",
+              "op": "meio_para_cima",
+              "args": [
+                "$valor"
+              ],
+              "parametros": {
+                "escala": 2
+              },
+              "esperado": "0.02"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "moeda",
+              "passo": "empate_para_o_par",
+              "valor": "0.02"
+            }
+          ],
+          "discrimina_meio_para_cima": false,
+          "resultado_esperado": "0.02"
+        },
+        {
+          "id": "DM-01.6",
+          "descricao": "Empate exato de meio em moeda: 1.005",
+          "entrada": {
+            "valor": "1.005",
+            "escala_apresentacao": "2"
+          },
+          "passos": [
+            {
+              "id": "valor",
+              "descricao": "Valor informado, decimal exato",
+              "op": "ler",
+              "args": [
+                "1.005"
+              ],
+              "esperado": "1.005"
+            },
+            {
+              "id": "analise",
+              "descricao": "O terceiro decimal é 5 sem resto: empate exato. dígito anterior 0 (par): permanece 1.00."
+            },
+            {
+              "id": "empate_para_o_par",
+              "descricao": "Apresentação de moeda (escala 2, empate para o par)",
+              "op": "moeda",
+              "args": [
+                "$valor"
+              ],
+              "esperado": "1.00"
+            },
+            {
+              "id": "meio_para_cima",
+              "descricao": "Contraprova: arredondamento de meio para cima",
+              "op": "meio_para_cima",
+              "args": [
+                "$valor"
+              ],
+              "parametros": {
+                "escala": 2
+              },
+              "esperado": "1.01"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "moeda",
+              "passo": "empate_para_o_par",
+              "valor": "1.00"
+            }
+          ],
+          "discrimina_meio_para_cima": true,
+          "resultado_esperado": "1.00"
+        },
+        {
+          "id": "DM-01.7",
+          "descricao": "Empate exato de meio em moeda: 2.675",
+          "entrada": {
+            "valor": "2.675",
+            "escala_apresentacao": "2"
+          },
+          "passos": [
+            {
+              "id": "valor",
+              "descricao": "Valor informado, decimal exato",
+              "op": "ler",
+              "args": [
+                "2.675"
+              ],
+              "esperado": "2.675"
+            },
+            {
+              "id": "analise",
+              "descricao": "O terceiro decimal é 5 sem resto: empate exato. dígito anterior 7 (ímpar): sobe para 2.68; coincide com meio para cima."
+            },
+            {
+              "id": "empate_para_o_par",
+              "descricao": "Apresentação de moeda (escala 2, empate para o par)",
+              "op": "moeda",
+              "args": [
+                "$valor"
+              ],
+              "esperado": "2.68"
+            },
+            {
+              "id": "meio_para_cima",
+              "descricao": "Contraprova: arredondamento de meio para cima",
+              "op": "meio_para_cima",
+              "args": [
+                "$valor"
+              ],
+              "parametros": {
+                "escala": 2
+              },
+              "esperado": "2.68"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "moeda",
+              "passo": "empate_para_o_par",
+              "valor": "2.68"
+            }
+          ],
+          "discrimina_meio_para_cima": false,
+          "resultado_esperado": "2.68"
+        }
+      ]
+    },
+    {
+      "id": "DM-02",
+      "classe": "D",
+      "titulo": "Item de CST 000, 2027, base 12.50, CBS nominal 1.0000: empate no valor do tributo",
+      "origem": {
+        "documento": "docs/verificacao.md",
+        "secao": "Deduções manuais"
+      },
+      "revisao_segunda_pessoa": false,
+      "resultado_esperado": "DM-02.1: aliquota=0.01000000; aliquotaEfetiva=0.01000000; baseCalculo=12.50000000; tributoCalculado=0.12500000; vCBS=0.12",
+      "conferencia": {
+        "situacao": "CONFERE",
+        "metodo": "Recálculo independente dos passos com o módulo src/numerico (test/corpus/conferencia-deducoes.js)",
+        "passos_conferidos": 12,
+        "divergencias": []
+      },
+      "observacao": "O recálculo confere. Expressão de alíquota efetiva usada sem o fator do redutor de compra governamental, que vale zero em todas as datas.",
+      "casos": [
+        {
+          "id": "DM-02.1",
+          "descricao": "Item CST 000, cClassTrib 000001, 2027, base 12.50, alíquota nominal de CBS 1.0000, redução zero",
+          "entrada": {
+            "data": "2027-01-01",
+            "cst": "000",
+            "cClassTrib": "000001",
+            "baseCalculo": "12.50",
+            "aliquotaNominalCBS": "1.0000",
+            "percentualReducao": "0"
+          },
+          "passos": [
+            {
+              "id": "aliquota_nominal",
+              "descricao": "Alíquota nominal informada, em pontos percentuais",
+              "op": "ler",
+              "args": [
+                "1.0000"
+              ],
+              "esperado": "1.0000"
+            },
+            {
+              "id": "aliquota",
+              "descricao": "Fração: dividir por 100 com escala 8",
+              "op": "dividir_por_cem",
+              "args": [
+                "$aliquota_nominal"
+              ],
+              "esperado": "0.01000000"
+            },
+            {
+              "id": "reducao",
+              "descricao": "Fração de redução (zero) com escala 8",
+              "op": "dividir_por_cem",
+              "args": [
+                "0"
+              ],
+              "esperado": "0.00000000"
+            },
+            {
+              "id": "um_menos_reducao",
+              "descricao": "1 menos a redução",
+              "op": "subtrair",
+              "args": [
+                "1",
+                "$reducao"
+              ],
+              "esperado": "1.00000000"
+            },
+            {
+              "id": "produto_aliquota",
+              "descricao": "aliquota * (1 - reducao), produto exato",
+              "op": "multiplicar",
+              "args": [
+                "$aliquota",
+                "$um_menos_reducao"
+              ],
+              "esperado": "0.0100000000000000"
+            },
+            {
+              "id": "aliquota_efetiva",
+              "descricao": "Um único arredondamento interno (escala 8)",
+              "op": "arredondar_interno",
+              "args": [
+                "$produto_aliquota"
+              ],
+              "esperado": "0.01000000"
+            },
+            {
+              "id": "base_informada",
+              "descricao": "Base de cálculo informada",
+              "op": "ler",
+              "args": [
+                "12.50"
+              ],
+              "esperado": "12.50"
+            },
+            {
+              "id": "base",
+              "descricao": "Base com escala interna 8",
+              "op": "arredondar_interno",
+              "args": [
+                "$base_informada"
+              ],
+              "esperado": "12.50000000"
+            },
+            {
+              "id": "produto_tributo",
+              "descricao": "base * aliquotaEfetiva, produto exato",
+              "op": "multiplicar",
+              "args": [
+                "$base",
+                "$aliquota_efetiva"
+              ],
+              "esperado": "0.1250000000000000"
+            },
+            {
+              "id": "tributo",
+              "descricao": "tributoCalculado com escala 8: empate exato de meio na terceira casa",
+              "op": "arredondar_interno",
+              "args": [
+                "$produto_tributo"
+              ],
+              "esperado": "0.12500000"
+            },
+            {
+              "id": "vcbs",
+              "descricao": "vCBS apresentado, empate para o par",
+              "op": "moeda",
+              "args": [
+                "$tributo"
+              ],
+              "esperado": "0.12"
+            },
+            {
+              "id": "vcbs_meio_para_cima",
+              "descricao": "Contraprova: meio para cima daria 0.13",
+              "op": "meio_para_cima",
+              "args": [
+                "$tributo"
+              ],
+              "parametros": {
+                "escala": 2
+              },
+              "esperado": "0.13"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "aliquota",
+              "passo": "aliquota",
+              "valor": "0.01000000"
+            },
+            {
+              "campo": "aliquotaEfetiva",
+              "passo": "aliquota_efetiva",
+              "valor": "0.01000000"
+            },
+            {
+              "campo": "baseCalculo",
+              "passo": "base",
+              "valor": "12.50000000"
+            },
+            {
+              "campo": "tributoCalculado",
+              "passo": "tributo",
+              "valor": "0.12500000"
+            },
+            {
+              "campo": "vCBS",
+              "passo": "vcbs",
+              "valor": "0.12"
+            }
+          ],
+          "observacao_modelo": "A expressão de alíquota efetiva foi tomada sem o fator do redutor de compra governamental, que vale zero em todas as datas (dados finais).",
+          "resultado_esperado": "aliquota=0.01000000; aliquotaEfetiva=0.01000000; baseCalculo=12.50000000; tributoCalculado=0.12500000; vCBS=0.12"
+        }
+      ]
+    },
+    {
+      "id": "DM-03",
+      "classe": "D",
+      "titulo": "Divisão pBio/(1-pBio) com 34 dígitos significativos",
+      "origem": {
+        "documento": "docs/verificacao.md",
+        "secao": "Deduções manuais"
+      },
+      "revisao_segunda_pessoa": false,
+      "resultado_esperado": "DM-03.1: quociente34=0.4285714285714285714285714285714286; resultadoEscala8=0.42857143 | DM-03.2: 0.4285714285714285714285714285714286 | DM-03.3: 0.05000000",
+      "conferencia": {
+        "situacao": "CONFERE",
+        "metodo": "Recálculo independente dos passos com o módulo src/numerico (test/corpus/conferencia-deducoes.js)",
+        "passos_conferidos": 9,
+        "divergencias": []
+      },
+      "observacao": "O recálculo confere: 34 dígitos significativos e, depois, escala 8 (0.42857143).",
+      "casos": [
+        {
+          "id": "DM-03.1",
+          "descricao": "pBio/(1-pBio) com pBio = 0.30000000",
+          "entrada": {
+            "pBio": "0.30000000"
+          },
+          "passos": [
+            {
+              "id": "p_bio",
+              "descricao": "Variável pBio",
+              "op": "ler",
+              "args": [
+                "0.30000000"
+              ],
+              "esperado": "0.30000000"
+            },
+            {
+              "id": "um_menos",
+              "descricao": "1 - pBio",
+              "op": "subtrair",
+              "args": [
+                "1",
+                "$p_bio"
+              ],
+              "esperado": "0.70000000"
+            },
+            {
+              "id": "quociente",
+              "descricao": "Divisão com 34 dígitos significativos, empate para o par",
+              "op": "dividir_34",
+              "args": [
+                "$p_bio",
+                "$um_menos"
+              ],
+              "esperado": "0.4285714285714285714285714285714286"
+            },
+            {
+              "id": "resultado",
+              "descricao": "Resultado da expressão com escala 8",
+              "op": "arredondar_interno",
+              "args": [
+                "$quociente"
+              ],
+              "esperado": "0.42857143"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "quociente34",
+              "passo": "quociente",
+              "valor": "0.4285714285714285714285714285714286"
+            },
+            {
+              "campo": "resultadoEscala8",
+              "passo": "resultado",
+              "valor": "0.42857143"
+            }
+          ],
+          "resultado_esperado": "quociente34=0.4285714285714285714285714285714286; resultadoEscala8=0.42857143"
+        },
+        {
+          "id": "DM-03.2",
+          "descricao": "Divisão 0.3/0.7",
+          "entrada": {
+            "dividendo": "0.3",
+            "divisor": "0.7"
+          },
+          "passos": [
+            {
+              "id": "dividendo",
+              "descricao": "Dividendo",
+              "op": "ler",
+              "args": [
+                "0.3"
+              ],
+              "esperado": "0.3"
+            },
+            {
+              "id": "divisor",
+              "descricao": "Divisor",
+              "op": "ler",
+              "args": [
+                "0.7"
+              ],
+              "esperado": "0.7"
+            },
+            {
+              "id": "quociente",
+              "descricao": "Divisão com 34 dígitos significativos",
+              "op": "dividir_34",
+              "args": [
+                "$dividendo",
+                "$divisor"
+              ],
+              "esperado": "0.4285714285714285714285714285714286"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "quociente34",
+              "passo": "quociente",
+              "valor": "0.4285714285714285714285714285714286"
+            }
+          ],
+          "resultado_esperado": "0.4285714285714285714285714285714286"
+        },
+        {
+          "id": "DM-03.3",
+          "descricao": "Divisão exata por 100 (percentual para fração)",
+          "entrada": {
+            "dividendo": "5",
+            "divisor": "100"
+          },
+          "passos": [
+            {
+              "id": "quociente",
+              "descricao": "5/100 é exato",
+              "op": "dividir_34",
+              "args": [
+                "5",
+                "100"
+              ],
+              "esperado": "0.05"
+            },
+            {
+              "id": "resultado",
+              "descricao": "Resultado da expressão com escala 8 (teste do avaliador)",
+              "op": "arredondar_interno",
+              "args": [
+                "$quociente"
+              ],
+              "esperado": "0.05000000"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "resultadoEscala8",
+              "passo": "resultado",
+              "valor": "0.05000000"
+            }
+          ],
+          "resultado_esperado": "0.05000000"
+        }
+      ]
+    },
+    {
+      "id": "DM-04",
+      "classe": "D",
+      "titulo": "Limite de 34 dígitos em adição, subtração e multiplicação",
+      "origem": {
+        "documento": "docs/verificacao.md",
+        "secao": "Deduções manuais"
+      },
+      "revisao_segunda_pessoa": false,
+      "resultado_esperado": "DM-04.1: 22 | DM-04.2: digitos_produto=25; digitos_limite_superior=27 | DM-04.3: 31",
+      "conferencia": {
+        "situacao": "CONFERE",
+        "metodo": "Recálculo independente dos passos com o módulo src/numerico (test/corpus/conferencia-deducoes.js)",
+        "passos_conferidos": 16,
+        "divergencias": []
+      },
+      "observacao": "O recálculo confere: 22 dígitos para a base derivada, 9 para a alíquota efetiva, no máximo 31 no produto e 27 na alíquota efetiva intermediária (25 no pior caso de dados). A limitação de 34 dígitos não atua.",
+      "casos": [
+        {
+          "id": "DM-04.1",
+          "descricao": "Dígitos da base derivada no limite de @Digits(13,2) somado ao imposto seletivo calculado",
+          "entrada": {
+            "base_maxima": "9999999999999.99",
+            "imposto_seletivo_maximo": "9999999999999.99"
+          },
+          "passos": [
+            {
+              "id": "soma",
+              "descricao": "Soma dos dois máximos",
+              "op": "somar",
+              "args": [
+                "9999999999999.99",
+                "9999999999999.99"
+              ],
+              "esperado": "19999999999999.98"
+            },
+            {
+              "id": "com_escala_8",
+              "descricao": "Escala interna 8",
+              "op": "arredondar_interno",
+              "args": [
+                "$soma"
+              ],
+              "esperado": "19999999999999.98000000"
+            },
+            {
+              "id": "digitos",
+              "descricao": "Dígitos do valor não escalado",
+              "op": "digitos",
+              "args": [
+                "$com_escala_8"
+              ],
+              "esperado": "22"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "digitos",
+              "passo": "digitos",
+              "valor": "22"
+            }
+          ],
+          "resultado_esperado": "22"
+        },
+        {
+          "id": "DM-04.2",
+          "descricao": "Dígitos da alíquota efetiva no limite de @Digits(3,4)",
+          "entrada": {
+            "aliquota_nominal_maxima": "999.9999"
+          },
+          "passos": [
+            {
+              "id": "aliquota",
+              "descricao": "Fração da alíquota máxima",
+              "op": "dividir_por_cem",
+              "args": [
+                "999.9999"
+              ],
+              "esperado": "9.99999900"
+            },
+            {
+              "id": "digitos_aliquota",
+              "descricao": "Dígitos da fração",
+              "op": "digitos",
+              "args": [
+                "$aliquota"
+              ],
+              "esperado": "9"
+            },
+            {
+              "id": "fator",
+              "descricao": "Cada fator (1 - redução) e (1 - redutor/100) no máximo 1, com escala 8",
+              "op": "subtrair",
+              "args": [
+                "1",
+                "0.00000000"
+              ],
+              "esperado": "1.00000000"
+            },
+            {
+              "id": "produto_parcial",
+              "descricao": "aliquota * fator, produto exato",
+              "op": "multiplicar",
+              "args": [
+                "$aliquota",
+                "$fator"
+              ],
+              "esperado": "9.9999990000000000"
+            },
+            {
+              "id": "produto",
+              "descricao": "aliquota * fator * fator, produto exato",
+              "op": "multiplicar",
+              "args": [
+                "$produto_parcial",
+                "$fator"
+              ],
+              "esperado": "9.999999000000000000000000"
+            },
+            {
+              "id": "digitos_produto",
+              "descricao": "Dígitos do produto exato",
+              "op": "digitos",
+              "args": [
+                "$produto"
+              ],
+              "esperado": "25"
+            },
+            {
+              "id": "limite_parcial",
+              "descricao": "Limite superior: dois fatores de 9 dígitos",
+              "op": "multiplicar",
+              "args": [
+                "999999999",
+                "999999999"
+              ],
+              "esperado": "999999998000000001"
+            },
+            {
+              "id": "limite_superior",
+              "descricao": "Limite superior: três fatores de 9 dígitos",
+              "op": "multiplicar",
+              "args": [
+                "$limite_parcial",
+                "999999999"
+              ],
+              "esperado": "999999997000000002999999999"
+            },
+            {
+              "id": "digitos_limite",
+              "descricao": "Dígitos do limite superior",
+              "op": "digitos",
+              "args": [
+                "$limite_superior"
+              ],
+              "esperado": "27"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "digitos_produto",
+              "passo": "digitos_produto",
+              "valor": "25"
+            },
+            {
+              "campo": "digitos_limite_superior",
+              "passo": "digitos_limite",
+              "valor": "27"
+            }
+          ],
+          "resultado_esperado": "digitos_produto=25; digitos_limite_superior=27"
+        },
+        {
+          "id": "DM-04.3",
+          "descricao": "Dígitos do produto da base derivada pela alíquota efetiva",
+          "entrada": {
+            "digitos_base": "22",
+            "digitos_aliquota_efetiva": "9"
+          },
+          "passos": [
+            {
+              "id": "maior_base",
+              "descricao": "Maior inteiro de 22 dígitos",
+              "op": "ler",
+              "args": [
+                "9999999999999999999999"
+              ],
+              "esperado": "9999999999999999999999"
+            },
+            {
+              "id": "maior_aliquota",
+              "descricao": "Maior inteiro de 9 dígitos",
+              "op": "ler",
+              "args": [
+                "999999999"
+              ],
+              "esperado": "999999999"
+            },
+            {
+              "id": "produto",
+              "descricao": "Produto exato",
+              "op": "multiplicar",
+              "args": [
+                "$maior_base",
+                "$maior_aliquota"
+              ],
+              "esperado": "9999999989999999999999000000001"
+            },
+            {
+              "id": "digitos",
+              "descricao": "Dígitos do produto",
+              "op": "digitos",
+              "args": [
+                "$produto"
+              ],
+              "esperado": "31"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "digitos",
+              "passo": "digitos",
+              "valor": "31"
+            }
+          ],
+          "resultado_esperado": "31"
+        }
+      ]
+    },
+    {
+      "id": "DM-05",
+      "classe": "D",
+      "titulo": "Literais decimais convertidos via Double no original",
+      "origem": {
+        "documento": "docs/verificacao.md",
+        "secao": "Deduções manuais"
+      },
+      "revisao_segunda_pessoa": false,
+      "resultado_esperado": "DM-05.1: verdadeiro | DM-05.2: verdadeiro | DM-05.3: coincide=verdadeiro; expansao_exata_difere=falso",
+      "conferencia": {
+        "situacao": "CONFERE",
+        "metodo": "Recálculo independente dos passos com o módulo src/numerico (test/corpus/conferencia-deducoes.js)",
+        "passos_conferidos": 11,
+        "divergencias": []
+      },
+      "observacao": "Confere: 0.5 e 1.00 coincidem; 0.1 também coincide pela representação decimal mais curta. A escala do literal 1.00 não se preserva, mas o resultado da expressão volta à escala 8. A dependência da semântica de literais do JEXL é inferida, não observada.",
+      "casos": [
+        {
+          "id": "DM-05.1",
+          "descricao": "Literal 0.5 convertido via Double",
+          "entrada": {
+            "literal": "0.5"
+          },
+          "passos": [
+            {
+              "id": "literal",
+              "descricao": "Literal decimal do dado",
+              "op": "ler",
+              "args": [
+                "0.5"
+              ],
+              "esperado": "0.5"
+            },
+            {
+              "id": "via_double",
+              "descricao": "Conversão pela representação decimal mais curta do double",
+              "op": "numero_binario",
+              "args": [
+                "$literal"
+              ],
+              "esperado": "0.5"
+            },
+            {
+              "id": "coincide",
+              "descricao": "Valor idêntico ao decimal exato? Exatamente representável em binário.",
+              "op": "igual",
+              "args": [
+                "$literal",
+                "$via_double"
+              ],
+              "esperado": "verdadeiro"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "coincide",
+              "passo": "coincide",
+              "valor": "verdadeiro"
+            }
+          ],
+          "resultado_esperado": "verdadeiro"
+        },
+        {
+          "id": "DM-05.2",
+          "descricao": "Literal 1.00 convertido via Double",
+          "entrada": {
+            "literal": "1.00"
+          },
+          "passos": [
+            {
+              "id": "literal",
+              "descricao": "Literal decimal do dado",
+              "op": "ler",
+              "args": [
+                "1.00"
+              ],
+              "esperado": "1.00"
+            },
+            {
+              "id": "via_double",
+              "descricao": "Conversão pela representação decimal mais curta do double",
+              "op": "numero_binario",
+              "args": [
+                "$literal"
+              ],
+              "esperado": "1"
+            },
+            {
+              "id": "coincide",
+              "descricao": "Valor idêntico ao decimal exato? Vale 1.0; a escala do literal se perde (o original obtém 1.0, escala 1), mas o valor coincide.",
+              "op": "igual",
+              "args": [
+                "$literal",
+                "$via_double"
+              ],
+              "esperado": "verdadeiro"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "coincide",
+              "passo": "coincide",
+              "valor": "verdadeiro"
+            }
+          ],
+          "resultado_esperado": "verdadeiro"
+        },
+        {
+          "id": "DM-05.3",
+          "descricao": "Literal 0.1 convertido via Double",
+          "entrada": {
+            "literal": "0.1"
+          },
+          "passos": [
+            {
+              "id": "literal",
+              "descricao": "Literal decimal do dado",
+              "op": "ler",
+              "args": [
+                "0.1"
+              ],
+              "esperado": "0.1"
+            },
+            {
+              "id": "via_double",
+              "descricao": "Conversão pela representação decimal mais curta do double",
+              "op": "numero_binario",
+              "args": [
+                "$literal"
+              ],
+              "esperado": "0.1"
+            },
+            {
+              "id": "coincide",
+              "descricao": "Valor idêntico ao decimal exato? Pela representação decimal mais curta do double o valor coincide.",
+              "op": "igual",
+              "args": [
+                "$literal",
+                "$via_double"
+              ],
+              "esperado": "verdadeiro"
+            },
+            {
+              "id": "expansao",
+              "descricao": "Expansão decimal exata do double (só relevante se o leitor usasse o valor binário exato)",
+              "op": "expansao_binaria_exata",
+              "args": [
+                "$literal"
+              ],
+              "esperado": "0.1000000000000000055511151231257827021181583404541015625"
+            },
+            {
+              "id": "exato_difere",
+              "descricao": "A expansão exata difere do literal",
+              "op": "igual",
+              "args": [
+                "$literal",
+                "$expansao"
+              ],
+              "esperado": "falso"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "coincide",
+              "passo": "coincide",
+              "valor": "verdadeiro"
+            },
+            {
+              "campo": "expansao_exata_difere",
+              "passo": "exato_difere",
+              "valor": "falso"
+            }
+          ],
+          "resultado_esperado": "coincide=verdadeiro; expansao_exata_difere=falso"
+        }
+      ]
+    },
+    {
+      "id": "DM-06",
+      "classe": "D",
+      "titulo": "Total com muitos itens de escala 8 contra soma de itens arredondados",
+      "origem": {
+        "documento": "docs/verificacao.md",
+        "secao": "Deduções manuais"
+      },
+      "revisao_segunda_pessoa": false,
+      "resultado_esperado": "DM-06.1: total_exato_arredondado=0.37; soma_dos_arredondados=0.36 | DM-06.2: soma_exibida=779.14; diferenca=0.03",
+      "conferencia": {
+        "situacao": "CONFERE",
+        "metodo": "Recálculo independente dos passos com o módulo src/numerico (test/corpus/conferencia-deducoes.js)",
+        "passos_conferidos": 10,
+        "divergencias": []
+      },
+      "observacao": "A soma dos vCBS apresentados do gabarito é 779.14. O valor interno do total não pode ser reconstruído sem os valores de escala 8 dos itens.",
+      "casos": [
+        {
+          "id": "DM-06.1",
+          "descricao": "Três itens com tributo interno 0.12365000: total exato contra soma dos itens arredondados",
+          "entrada": {
+            "itens_escala_8": [
+              "0.12365000",
+              "0.12365000",
+              "0.12365000"
+            ]
+          },
+          "passos": [
+            {
+              "id": "item",
+              "descricao": "Tributo interno de cada item (escala 8)",
+              "op": "ler",
+              "args": [
+                "0.12365000"
+              ],
+              "esperado": "0.12365000"
+            },
+            {
+              "id": "soma_parcial",
+              "descricao": "Dois itens",
+              "op": "somar",
+              "args": [
+                "$item",
+                "$item"
+              ],
+              "esperado": "0.24730000"
+            },
+            {
+              "id": "soma_exata",
+              "descricao": "Soma exata dos três",
+              "op": "somar",
+              "args": [
+                "$soma_parcial",
+                "$item"
+              ],
+              "esperado": "0.37095000"
+            },
+            {
+              "id": "total",
+              "descricao": "Total apresentado: um único arredondamento",
+              "op": "moeda",
+              "args": [
+                "$soma_exata"
+              ],
+              "esperado": "0.37"
+            },
+            {
+              "id": "item_apresentado",
+              "descricao": "Cada item apresentado",
+              "op": "moeda",
+              "args": [
+                "$item"
+              ],
+              "esperado": "0.12"
+            },
+            {
+              "id": "dois_apresentados",
+              "descricao": "Soma de dois itens apresentados",
+              "op": "somar",
+              "args": [
+                "$item_apresentado",
+                "$item_apresentado"
+              ],
+              "esperado": "0.24"
+            },
+            {
+              "id": "soma_apresentada",
+              "descricao": "Soma dos três itens já arredondados",
+              "op": "somar",
+              "args": [
+                "$dois_apresentados",
+                "$item_apresentado"
+              ],
+              "esperado": "0.36"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "total_exato_arredondado",
+              "passo": "total",
+              "valor": "0.37"
+            },
+            {
+              "campo": "soma_dos_arredondados",
+              "passo": "soma_apresentada",
+              "valor": "0.36"
+            }
+          ],
+          "resultado_esperado": "total_exato_arredondado=0.37; soma_dos_arredondados=0.36"
+        },
+        {
+          "id": "DM-06.2",
+          "descricao": "Gabarito de 262 itens: soma dos vCBS apresentados contra o total declarado",
+          "entrada": {
+            "recurso": "src/test/resources/saidas/Teste_Varios_Itens.json",
+            "total_declarado_vCBS": "779.17"
+          },
+          "passos": [
+            {
+              "id": "soma_exibida",
+              "descricao": "Soma dos vCBS dos itens, como aparecem no gabarito",
+              "op": "soma_exibida_gabarito",
+              "args": [],
+              "esperado": "779.14"
+            },
+            {
+              "id": "total_declarado",
+              "descricao": "Total declarado em total.tribCalc.IBSCBSTot.gCBS.vCBS",
+              "op": "ler",
+              "args": [
+                "779.17"
+              ],
+              "esperado": "779.17"
+            },
+            {
+              "id": "diferenca",
+              "descricao": "O total não é a soma dos itens apresentados",
+              "op": "subtrair",
+              "args": [
+                "$total_declarado",
+                "$soma_exibida"
+              ],
+              "esperado": "0.03"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "soma_exibida",
+              "passo": "soma_exibida",
+              "valor": "779.14"
+            },
+            {
+              "campo": "diferenca",
+              "passo": "diferenca",
+              "valor": "0.03"
+            }
+          ],
+          "observacao_modelo": "O valor interno do total não pode ser reconstruído sem os valores de escala 8 dos itens; só a soma dos valores apresentados é conferida.",
+          "resultado_esperado": "soma_exibida=779.14; diferenca=0.03"
+        }
+      ]
+    },
+    {
+      "id": "DM-07",
+      "classe": "D",
+      "titulo": "Compra governamental com transferência de CBS de 10, 20, 30, 40 e 100 por cento",
+      "origem": {
+        "documento": "docs/verificacao.md",
+        "secao": "Deduções manuais"
+      },
+      "revisao_segunda_pessoa": false,
+      "resultado_esperado": "DM-07.0: pAliqCBS=8.500000; vTribCBS=17.00000000; pAliqIBSUF=0; vTribIBSUF=0; pAliqIBSMun=0; vTribIBSMun=0 | DM-07.2.10: pAliqCBS=7.56000000000000; vTribCBS=15.1200000000000000; pAliqIBSUF=0.94000000000000; vTribIBSUF=1.8800000000000000; pAliqIBSMun=0; vTribIBSMun=0 | DM-07.2.20: pAliqCBS=6.72000000000000; vTribCBS=13.4400000000000000; pAliqIBSUF=1.78000000000000; vTribIBSUF=3.5600000000000000; pAliqIBSMun=0; vTribIBSMun=0 | DM-07.2.30: pAliqCBS=5.88000000000000; vTribCBS=11.7600000000000000; pAliqIBSUF=2.62000000000000; vTribIBSUF=5.2400000000000000; pAliqIBSMun=0; vTribIBSMun=0 | DM-07.2.40: pAliqCBS=5.04000000000000; vTribCBS=10.0800000000000000; pAliqIBSUF=3.46000000000000; vTribIBSUF=6.9200000000000000; pAliqIBSMun=0; vTribIBSMun=0 | DM-07.2.100: pAliqCBS=0.00000000000000; vTribCBS=0.0000000000000000; pAliqIBSUF=8.50000000000000; vTribIBSUF=17.0000000000000000; pAliqIBSMun=0; vTribIBSMun=0 | DM-07.4.10: pAliqCBS=7.56000000000000; vTribCBS=15.1200000000000000; pAliqIBSUF=0; vTribIBSUF=0; pAliqIBSMun=0.94000000000000; vTribIBSMun=1.8800000000000000 | DM-07.4.20: pAliqCBS=6.72000000000000; vTribCBS=13.4400000000000000; pAliqIBSUF=0; vTribIBSUF=0; pAliqIBSMun=1.78000000000000; vTribIBSMun=3.5600000000000000 | DM-07.4.30: pAliqCBS=5.88000000000000; vTribCBS=11.7600000000000000; pAliqIBSUF=0; vTribIBSUF=0; pAliqIBSMun=2.62000000000000; vTribIBSMun=5.2400000000000000 | DM-07.4.40: pAliqCBS=5.04000000000000; vTribCBS=10.0800000000000000; pAliqIBSUF=0; vTribIBSUF=0; pAliqIBSMun=3.46000000000000; vTribIBSMun=6.9200000000000000 | DM-07.4.100: pAliqCBS=0.00000000000000; vTribCBS=0.0000000000000000; pAliqIBSUF=0; vTribIBSUF=0; pAliqIBSMun=8.50000000000000; vTribIBSMun=17.0000000000000000",
+      "conferencia": {
+        "situacao": "CONFERE",
+        "metodo": "Recálculo independente dos passos com o módulo src/numerico (test/corpus/conferencia-deducoes.js)",
+        "passos_conferidos": 202,
+        "divergencias": []
+      },
+      "observacao": "Resultados exatos sem arredondamento, com as escalas 14 e 16 que decorrem do produto por uma fração de escala 8. Dependem do estado final dos dados: transferência de CBS 10, 20, 30, 40 e 100 por cento e redutor 0.0.",
+      "casos": [
+        {
+          "id": "DM-07.0",
+          "descricao": "União (tpEnteGov 1), a partir de 2027: tudo concentrado na CBS",
+          "entrada": {
+            "data": "2027-01-01",
+            "tpEnteGov": 1,
+            "pTransferenciaCBS": null,
+            "valores_brutos": {
+              "pAliqCBS": "8.400000",
+              "vTribCBS": "16.80000000",
+              "pAliqIBSUF": "0.050000",
+              "vTribIBSUF": "0.10000000",
+              "pAliqIBSMun": "0.050000",
+              "vTribIBSMun": "0.10000000"
+            },
+            "origem_dos_brutos": "Item de 200.00 com alíquotas nominais 8.4, 0.05 e 0.05 (como nos cenários 01 a 06 de compras governamentais); escalas 6 e 8 após movePointRight(2) e arredondamento interno"
+          },
+          "passos": [
+            {
+              "id": "pCBS",
+              "descricao": "pAliqCBS bruto (escala 6)",
+              "op": "ler",
+              "args": [
+                "8.400000"
+              ],
+              "esperado": "8.400000"
+            },
+            {
+              "id": "vCBS",
+              "descricao": "vTribCBS bruto (escala 8)",
+              "op": "ler",
+              "args": [
+                "16.80000000"
+              ],
+              "esperado": "16.80000000"
+            },
+            {
+              "id": "pUF",
+              "descricao": "pAliqIBSUF bruto",
+              "op": "ler",
+              "args": [
+                "0.050000"
+              ],
+              "esperado": "0.050000"
+            },
+            {
+              "id": "vUF",
+              "descricao": "vTribIBSUF bruto",
+              "op": "ler",
+              "args": [
+                "0.10000000"
+              ],
+              "esperado": "0.10000000"
+            },
+            {
+              "id": "pMun",
+              "descricao": "pAliqIBSMun bruto",
+              "op": "ler",
+              "args": [
+                "0.050000"
+              ],
+              "esperado": "0.050000"
+            },
+            {
+              "id": "vMun",
+              "descricao": "vTribIBSMun bruto",
+              "op": "ler",
+              "args": [
+                "0.10000000"
+              ],
+              "esperado": "0.10000000"
+            },
+            {
+              "id": "soma_p",
+              "descricao": "pAliqCBS + pAliqIBSUF + pAliqIBSMun",
+              "op": "somar",
+              "args": [
+                "$pCBS",
+                "$pUF"
+              ],
+              "esperado": "8.450000"
+            },
+            {
+              "id": "pCBS_efetivo",
+              "descricao": "Alíquota de CBS efetiva da União",
+              "op": "somar",
+              "args": [
+                "$soma_p",
+                "$pMun"
+              ],
+              "esperado": "8.500000"
+            },
+            {
+              "id": "vCBS_parcial",
+              "descricao": "vTribCBS + vTribIBSUF",
+              "op": "somar",
+              "args": [
+                "$vCBS",
+                "$vUF"
+              ],
+              "esperado": "16.90000000"
+            },
+            {
+              "id": "vCBS_efetivo",
+              "descricao": "Valor de CBS efetivo da União",
+              "op": "somar",
+              "args": [
+                "$vCBS_parcial",
+                "$vMun"
+              ],
+              "esperado": "17.00000000"
+            },
+            {
+              "id": "uf_zero",
+              "descricao": "IBS UF fica no valor padrão (zero)",
+              "op": "ler",
+              "args": [
+                "0"
+              ],
+              "esperado": "0"
+            },
+            {
+              "id": "mun_zero",
+              "descricao": "IBS município fica no valor padrão (zero)",
+              "op": "ler",
+              "args": [
+                "0"
+              ],
+              "esperado": "0"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "pAliqCBS",
+              "passo": "pCBS_efetivo",
+              "valor": "8.500000"
+            },
+            {
+              "campo": "vTribCBS",
+              "passo": "vCBS_efetivo",
+              "valor": "17.00000000"
+            },
+            {
+              "campo": "pAliqIBSUF",
+              "passo": "uf_zero",
+              "valor": "0"
+            },
+            {
+              "campo": "vTribIBSUF",
+              "passo": "uf_zero",
+              "valor": "0"
+            },
+            {
+              "campo": "pAliqIBSMun",
+              "passo": "mun_zero",
+              "valor": "0"
+            },
+            {
+              "campo": "vTribIBSMun",
+              "passo": "mun_zero",
+              "valor": "0"
+            }
+          ],
+          "resultado_esperado": "pAliqCBS=8.500000; vTribCBS=17.00000000; pAliqIBSUF=0; vTribIBSUF=0; pAliqIBSMun=0; vTribIBSMun=0"
+        },
+        {
+          "id": "DM-07.2.10",
+          "descricao": "Estado (tpEnteGov 2) com pTransferenciaCBS 10",
+          "entrada": {
+            "data": "2029-06-03",
+            "tpEnteGov": 2,
+            "pTransferenciaCBS": "10",
+            "valores_brutos": {
+              "pAliqCBS": "8.400000",
+              "vTribCBS": "16.80000000",
+              "pAliqIBSUF": "0.050000",
+              "vTribIBSUF": "0.10000000",
+              "pAliqIBSMun": "0.050000",
+              "vTribIBSMun": "0.10000000"
+            },
+            "origem_dos_brutos": "Item de 200.00 com alíquotas nominais 8.4, 0.05 e 0.05 (como nos cenários 01 a 06 de compras governamentais); escalas 6 e 8 após movePointRight(2) e arredondamento interno"
+          },
+          "passos": [
+            {
+              "id": "pCBS",
+              "descricao": "pAliqCBS bruto (escala 6)",
+              "op": "ler",
+              "args": [
+                "8.400000"
+              ],
+              "esperado": "8.400000"
+            },
+            {
+              "id": "vCBS",
+              "descricao": "vTribCBS bruto (escala 8)",
+              "op": "ler",
+              "args": [
+                "16.80000000"
+              ],
+              "esperado": "16.80000000"
+            },
+            {
+              "id": "pUF",
+              "descricao": "pAliqIBSUF bruto",
+              "op": "ler",
+              "args": [
+                "0.050000"
+              ],
+              "esperado": "0.050000"
+            },
+            {
+              "id": "vUF",
+              "descricao": "vTribIBSUF bruto",
+              "op": "ler",
+              "args": [
+                "0.10000000"
+              ],
+              "esperado": "0.10000000"
+            },
+            {
+              "id": "pMun",
+              "descricao": "pAliqIBSMun bruto",
+              "op": "ler",
+              "args": [
+                "0.050000"
+              ],
+              "esperado": "0.050000"
+            },
+            {
+              "id": "vMun",
+              "descricao": "vTribIBSMun bruto",
+              "op": "ler",
+              "args": [
+                "0.10000000"
+              ],
+              "esperado": "0.10000000"
+            },
+            {
+              "id": "percentual",
+              "descricao": "pTransferenciaCBS, em pontos percentuais",
+              "op": "ler",
+              "args": [
+                "10"
+              ],
+              "esperado": "10"
+            },
+            {
+              "id": "f",
+              "descricao": "f = pTransferenciaCBS / 100, escala 8",
+              "op": "dividir_por_cem",
+              "args": [
+                "$percentual"
+              ],
+              "esperado": "0.10000000"
+            },
+            {
+              "id": "pTrans",
+              "descricao": "pTrans = pAliqCBS * f, sem arredondamento (escala 6 + 8)",
+              "op": "multiplicar",
+              "args": [
+                "$pCBS",
+                "$f"
+              ],
+              "esperado": "0.84000000000000"
+            },
+            {
+              "id": "vTrans",
+              "descricao": "vTrans = vTribCBS * f, sem arredondamento (escala 8 + 8)",
+              "op": "multiplicar",
+              "args": [
+                "$vCBS",
+                "$f"
+              ],
+              "esperado": "1.6800000000000000"
+            },
+            {
+              "id": "pCBS_final",
+              "descricao": "pAliqCBS' = pAliqCBS - pTrans",
+              "op": "subtrair",
+              "args": [
+                "$pCBS",
+                "$pTrans"
+              ],
+              "esperado": "7.56000000000000"
+            },
+            {
+              "id": "vCBS_final",
+              "descricao": "vTribCBS' = vTribCBS - vTrans",
+              "op": "subtrair",
+              "args": [
+                "$vCBS",
+                "$vTrans"
+              ],
+              "esperado": "15.1200000000000000"
+            },
+            {
+              "id": "soma_p_parcial",
+              "descricao": "pTrans + pAliqIBSUF",
+              "op": "somar",
+              "args": [
+                "$pTrans",
+                "$pUF"
+              ],
+              "esperado": "0.89000000000000"
+            },
+            {
+              "id": "soma_p",
+              "descricao": "soma_p = pTrans + pAliqIBSUF + pAliqIBSMun",
+              "op": "somar",
+              "args": [
+                "$soma_p_parcial",
+                "$pMun"
+              ],
+              "esperado": "0.94000000000000"
+            },
+            {
+              "id": "soma_v_parcial",
+              "descricao": "vTrans + vTribIBSUF",
+              "op": "somar",
+              "args": [
+                "$vTrans",
+                "$vUF"
+              ],
+              "esperado": "1.7800000000000000"
+            },
+            {
+              "id": "soma_v",
+              "descricao": "soma_v = vTrans + vTribIBSUF + vTribIBSMun",
+              "op": "somar",
+              "args": [
+                "$soma_v_parcial",
+                "$vMun"
+              ],
+              "esperado": "1.8800000000000000"
+            },
+            {
+              "id": "receptor_zero",
+              "descricao": "IBS município fica zero",
+              "op": "ler",
+              "args": [
+                "0"
+              ],
+              "esperado": "0"
+            },
+            {
+              "id": "aliquota_receptor_apresentada",
+              "descricao": "Alíquota do ente receptor, apresentada",
+              "op": "aliquota",
+              "args": [
+                "$soma_p"
+              ],
+              "esperado": "0.94"
+            },
+            {
+              "id": "valor_receptor_apresentado",
+              "descricao": "Valor do ente receptor, apresentado",
+              "op": "moeda",
+              "args": [
+                "$soma_v"
+              ],
+              "esperado": "1.88"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "pAliqCBS",
+              "passo": "pCBS_final",
+              "valor": "7.56000000000000"
+            },
+            {
+              "campo": "vTribCBS",
+              "passo": "vCBS_final",
+              "valor": "15.1200000000000000"
+            },
+            {
+              "campo": "pAliqIBSUF",
+              "passo": "soma_p",
+              "valor": "0.94000000000000"
+            },
+            {
+              "campo": "vTribIBSUF",
+              "passo": "soma_v",
+              "valor": "1.8800000000000000"
+            },
+            {
+              "campo": "pAliqIBSMun",
+              "passo": "receptor_zero",
+              "valor": "0"
+            },
+            {
+              "campo": "vTribIBSMun",
+              "passo": "receptor_zero",
+              "valor": "0"
+            }
+          ],
+          "resultado_esperado": "pAliqCBS=7.56000000000000; vTribCBS=15.1200000000000000; pAliqIBSUF=0.94000000000000; vTribIBSUF=1.8800000000000000; pAliqIBSMun=0; vTribIBSMun=0"
+        },
+        {
+          "id": "DM-07.2.20",
+          "descricao": "Estado (tpEnteGov 2) com pTransferenciaCBS 20",
+          "entrada": {
+            "data": "2030-06-03",
+            "tpEnteGov": 2,
+            "pTransferenciaCBS": "20",
+            "valores_brutos": {
+              "pAliqCBS": "8.400000",
+              "vTribCBS": "16.80000000",
+              "pAliqIBSUF": "0.050000",
+              "vTribIBSUF": "0.10000000",
+              "pAliqIBSMun": "0.050000",
+              "vTribIBSMun": "0.10000000"
+            },
+            "origem_dos_brutos": "Item de 200.00 com alíquotas nominais 8.4, 0.05 e 0.05 (como nos cenários 01 a 06 de compras governamentais); escalas 6 e 8 após movePointRight(2) e arredondamento interno"
+          },
+          "passos": [
+            {
+              "id": "pCBS",
+              "descricao": "pAliqCBS bruto (escala 6)",
+              "op": "ler",
+              "args": [
+                "8.400000"
+              ],
+              "esperado": "8.400000"
+            },
+            {
+              "id": "vCBS",
+              "descricao": "vTribCBS bruto (escala 8)",
+              "op": "ler",
+              "args": [
+                "16.80000000"
+              ],
+              "esperado": "16.80000000"
+            },
+            {
+              "id": "pUF",
+              "descricao": "pAliqIBSUF bruto",
+              "op": "ler",
+              "args": [
+                "0.050000"
+              ],
+              "esperado": "0.050000"
+            },
+            {
+              "id": "vUF",
+              "descricao": "vTribIBSUF bruto",
+              "op": "ler",
+              "args": [
+                "0.10000000"
+              ],
+              "esperado": "0.10000000"
+            },
+            {
+              "id": "pMun",
+              "descricao": "pAliqIBSMun bruto",
+              "op": "ler",
+              "args": [
+                "0.050000"
+              ],
+              "esperado": "0.050000"
+            },
+            {
+              "id": "vMun",
+              "descricao": "vTribIBSMun bruto",
+              "op": "ler",
+              "args": [
+                "0.10000000"
+              ],
+              "esperado": "0.10000000"
+            },
+            {
+              "id": "percentual",
+              "descricao": "pTransferenciaCBS, em pontos percentuais",
+              "op": "ler",
+              "args": [
+                "20"
+              ],
+              "esperado": "20"
+            },
+            {
+              "id": "f",
+              "descricao": "f = pTransferenciaCBS / 100, escala 8",
+              "op": "dividir_por_cem",
+              "args": [
+                "$percentual"
+              ],
+              "esperado": "0.20000000"
+            },
+            {
+              "id": "pTrans",
+              "descricao": "pTrans = pAliqCBS * f, sem arredondamento (escala 6 + 8)",
+              "op": "multiplicar",
+              "args": [
+                "$pCBS",
+                "$f"
+              ],
+              "esperado": "1.68000000000000"
+            },
+            {
+              "id": "vTrans",
+              "descricao": "vTrans = vTribCBS * f, sem arredondamento (escala 8 + 8)",
+              "op": "multiplicar",
+              "args": [
+                "$vCBS",
+                "$f"
+              ],
+              "esperado": "3.3600000000000000"
+            },
+            {
+              "id": "pCBS_final",
+              "descricao": "pAliqCBS' = pAliqCBS - pTrans",
+              "op": "subtrair",
+              "args": [
+                "$pCBS",
+                "$pTrans"
+              ],
+              "esperado": "6.72000000000000"
+            },
+            {
+              "id": "vCBS_final",
+              "descricao": "vTribCBS' = vTribCBS - vTrans",
+              "op": "subtrair",
+              "args": [
+                "$vCBS",
+                "$vTrans"
+              ],
+              "esperado": "13.4400000000000000"
+            },
+            {
+              "id": "soma_p_parcial",
+              "descricao": "pTrans + pAliqIBSUF",
+              "op": "somar",
+              "args": [
+                "$pTrans",
+                "$pUF"
+              ],
+              "esperado": "1.73000000000000"
+            },
+            {
+              "id": "soma_p",
+              "descricao": "soma_p = pTrans + pAliqIBSUF + pAliqIBSMun",
+              "op": "somar",
+              "args": [
+                "$soma_p_parcial",
+                "$pMun"
+              ],
+              "esperado": "1.78000000000000"
+            },
+            {
+              "id": "soma_v_parcial",
+              "descricao": "vTrans + vTribIBSUF",
+              "op": "somar",
+              "args": [
+                "$vTrans",
+                "$vUF"
+              ],
+              "esperado": "3.4600000000000000"
+            },
+            {
+              "id": "soma_v",
+              "descricao": "soma_v = vTrans + vTribIBSUF + vTribIBSMun",
+              "op": "somar",
+              "args": [
+                "$soma_v_parcial",
+                "$vMun"
+              ],
+              "esperado": "3.5600000000000000"
+            },
+            {
+              "id": "receptor_zero",
+              "descricao": "IBS município fica zero",
+              "op": "ler",
+              "args": [
+                "0"
+              ],
+              "esperado": "0"
+            },
+            {
+              "id": "aliquota_receptor_apresentada",
+              "descricao": "Alíquota do ente receptor, apresentada",
+              "op": "aliquota",
+              "args": [
+                "$soma_p"
+              ],
+              "esperado": "1.78"
+            },
+            {
+              "id": "valor_receptor_apresentado",
+              "descricao": "Valor do ente receptor, apresentado",
+              "op": "moeda",
+              "args": [
+                "$soma_v"
+              ],
+              "esperado": "3.56"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "pAliqCBS",
+              "passo": "pCBS_final",
+              "valor": "6.72000000000000"
+            },
+            {
+              "campo": "vTribCBS",
+              "passo": "vCBS_final",
+              "valor": "13.4400000000000000"
+            },
+            {
+              "campo": "pAliqIBSUF",
+              "passo": "soma_p",
+              "valor": "1.78000000000000"
+            },
+            {
+              "campo": "vTribIBSUF",
+              "passo": "soma_v",
+              "valor": "3.5600000000000000"
+            },
+            {
+              "campo": "pAliqIBSMun",
+              "passo": "receptor_zero",
+              "valor": "0"
+            },
+            {
+              "campo": "vTribIBSMun",
+              "passo": "receptor_zero",
+              "valor": "0"
+            }
+          ],
+          "resultado_esperado": "pAliqCBS=6.72000000000000; vTribCBS=13.4400000000000000; pAliqIBSUF=1.78000000000000; vTribIBSUF=3.5600000000000000; pAliqIBSMun=0; vTribIBSMun=0"
+        },
+        {
+          "id": "DM-07.2.30",
+          "descricao": "Estado (tpEnteGov 2) com pTransferenciaCBS 30",
+          "entrada": {
+            "data": "2031-06-03",
+            "tpEnteGov": 2,
+            "pTransferenciaCBS": "30",
+            "valores_brutos": {
+              "pAliqCBS": "8.400000",
+              "vTribCBS": "16.80000000",
+              "pAliqIBSUF": "0.050000",
+              "vTribIBSUF": "0.10000000",
+              "pAliqIBSMun": "0.050000",
+              "vTribIBSMun": "0.10000000"
+            },
+            "origem_dos_brutos": "Item de 200.00 com alíquotas nominais 8.4, 0.05 e 0.05 (como nos cenários 01 a 06 de compras governamentais); escalas 6 e 8 após movePointRight(2) e arredondamento interno"
+          },
+          "passos": [
+            {
+              "id": "pCBS",
+              "descricao": "pAliqCBS bruto (escala 6)",
+              "op": "ler",
+              "args": [
+                "8.400000"
+              ],
+              "esperado": "8.400000"
+            },
+            {
+              "id": "vCBS",
+              "descricao": "vTribCBS bruto (escala 8)",
+              "op": "ler",
+              "args": [
+                "16.80000000"
+              ],
+              "esperado": "16.80000000"
+            },
+            {
+              "id": "pUF",
+              "descricao": "pAliqIBSUF bruto",
+              "op": "ler",
+              "args": [
+                "0.050000"
+              ],
+              "esperado": "0.050000"
+            },
+            {
+              "id": "vUF",
+              "descricao": "vTribIBSUF bruto",
+              "op": "ler",
+              "args": [
+                "0.10000000"
+              ],
+              "esperado": "0.10000000"
+            },
+            {
+              "id": "pMun",
+              "descricao": "pAliqIBSMun bruto",
+              "op": "ler",
+              "args": [
+                "0.050000"
+              ],
+              "esperado": "0.050000"
+            },
+            {
+              "id": "vMun",
+              "descricao": "vTribIBSMun bruto",
+              "op": "ler",
+              "args": [
+                "0.10000000"
+              ],
+              "esperado": "0.10000000"
+            },
+            {
+              "id": "percentual",
+              "descricao": "pTransferenciaCBS, em pontos percentuais",
+              "op": "ler",
+              "args": [
+                "30"
+              ],
+              "esperado": "30"
+            },
+            {
+              "id": "f",
+              "descricao": "f = pTransferenciaCBS / 100, escala 8",
+              "op": "dividir_por_cem",
+              "args": [
+                "$percentual"
+              ],
+              "esperado": "0.30000000"
+            },
+            {
+              "id": "pTrans",
+              "descricao": "pTrans = pAliqCBS * f, sem arredondamento (escala 6 + 8)",
+              "op": "multiplicar",
+              "args": [
+                "$pCBS",
+                "$f"
+              ],
+              "esperado": "2.52000000000000"
+            },
+            {
+              "id": "vTrans",
+              "descricao": "vTrans = vTribCBS * f, sem arredondamento (escala 8 + 8)",
+              "op": "multiplicar",
+              "args": [
+                "$vCBS",
+                "$f"
+              ],
+              "esperado": "5.0400000000000000"
+            },
+            {
+              "id": "pCBS_final",
+              "descricao": "pAliqCBS' = pAliqCBS - pTrans",
+              "op": "subtrair",
+              "args": [
+                "$pCBS",
+                "$pTrans"
+              ],
+              "esperado": "5.88000000000000"
+            },
+            {
+              "id": "vCBS_final",
+              "descricao": "vTribCBS' = vTribCBS - vTrans",
+              "op": "subtrair",
+              "args": [
+                "$vCBS",
+                "$vTrans"
+              ],
+              "esperado": "11.7600000000000000"
+            },
+            {
+              "id": "soma_p_parcial",
+              "descricao": "pTrans + pAliqIBSUF",
+              "op": "somar",
+              "args": [
+                "$pTrans",
+                "$pUF"
+              ],
+              "esperado": "2.57000000000000"
+            },
+            {
+              "id": "soma_p",
+              "descricao": "soma_p = pTrans + pAliqIBSUF + pAliqIBSMun",
+              "op": "somar",
+              "args": [
+                "$soma_p_parcial",
+                "$pMun"
+              ],
+              "esperado": "2.62000000000000"
+            },
+            {
+              "id": "soma_v_parcial",
+              "descricao": "vTrans + vTribIBSUF",
+              "op": "somar",
+              "args": [
+                "$vTrans",
+                "$vUF"
+              ],
+              "esperado": "5.1400000000000000"
+            },
+            {
+              "id": "soma_v",
+              "descricao": "soma_v = vTrans + vTribIBSUF + vTribIBSMun",
+              "op": "somar",
+              "args": [
+                "$soma_v_parcial",
+                "$vMun"
+              ],
+              "esperado": "5.2400000000000000"
+            },
+            {
+              "id": "receptor_zero",
+              "descricao": "IBS município fica zero",
+              "op": "ler",
+              "args": [
+                "0"
+              ],
+              "esperado": "0"
+            },
+            {
+              "id": "aliquota_receptor_apresentada",
+              "descricao": "Alíquota do ente receptor, apresentada",
+              "op": "aliquota",
+              "args": [
+                "$soma_p"
+              ],
+              "esperado": "2.62"
+            },
+            {
+              "id": "valor_receptor_apresentado",
+              "descricao": "Valor do ente receptor, apresentado",
+              "op": "moeda",
+              "args": [
+                "$soma_v"
+              ],
+              "esperado": "5.24"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "pAliqCBS",
+              "passo": "pCBS_final",
+              "valor": "5.88000000000000"
+            },
+            {
+              "campo": "vTribCBS",
+              "passo": "vCBS_final",
+              "valor": "11.7600000000000000"
+            },
+            {
+              "campo": "pAliqIBSUF",
+              "passo": "soma_p",
+              "valor": "2.62000000000000"
+            },
+            {
+              "campo": "vTribIBSUF",
+              "passo": "soma_v",
+              "valor": "5.2400000000000000"
+            },
+            {
+              "campo": "pAliqIBSMun",
+              "passo": "receptor_zero",
+              "valor": "0"
+            },
+            {
+              "campo": "vTribIBSMun",
+              "passo": "receptor_zero",
+              "valor": "0"
+            }
+          ],
+          "resultado_esperado": "pAliqCBS=5.88000000000000; vTribCBS=11.7600000000000000; pAliqIBSUF=2.62000000000000; vTribIBSUF=5.2400000000000000; pAliqIBSMun=0; vTribIBSMun=0"
+        },
+        {
+          "id": "DM-07.2.40",
+          "descricao": "Estado (tpEnteGov 2) com pTransferenciaCBS 40",
+          "entrada": {
+            "data": "2032-06-03",
+            "tpEnteGov": 2,
+            "pTransferenciaCBS": "40",
+            "valores_brutos": {
+              "pAliqCBS": "8.400000",
+              "vTribCBS": "16.80000000",
+              "pAliqIBSUF": "0.050000",
+              "vTribIBSUF": "0.10000000",
+              "pAliqIBSMun": "0.050000",
+              "vTribIBSMun": "0.10000000"
+            },
+            "origem_dos_brutos": "Item de 200.00 com alíquotas nominais 8.4, 0.05 e 0.05 (como nos cenários 01 a 06 de compras governamentais); escalas 6 e 8 após movePointRight(2) e arredondamento interno"
+          },
+          "passos": [
+            {
+              "id": "pCBS",
+              "descricao": "pAliqCBS bruto (escala 6)",
+              "op": "ler",
+              "args": [
+                "8.400000"
+              ],
+              "esperado": "8.400000"
+            },
+            {
+              "id": "vCBS",
+              "descricao": "vTribCBS bruto (escala 8)",
+              "op": "ler",
+              "args": [
+                "16.80000000"
+              ],
+              "esperado": "16.80000000"
+            },
+            {
+              "id": "pUF",
+              "descricao": "pAliqIBSUF bruto",
+              "op": "ler",
+              "args": [
+                "0.050000"
+              ],
+              "esperado": "0.050000"
+            },
+            {
+              "id": "vUF",
+              "descricao": "vTribIBSUF bruto",
+              "op": "ler",
+              "args": [
+                "0.10000000"
+              ],
+              "esperado": "0.10000000"
+            },
+            {
+              "id": "pMun",
+              "descricao": "pAliqIBSMun bruto",
+              "op": "ler",
+              "args": [
+                "0.050000"
+              ],
+              "esperado": "0.050000"
+            },
+            {
+              "id": "vMun",
+              "descricao": "vTribIBSMun bruto",
+              "op": "ler",
+              "args": [
+                "0.10000000"
+              ],
+              "esperado": "0.10000000"
+            },
+            {
+              "id": "percentual",
+              "descricao": "pTransferenciaCBS, em pontos percentuais",
+              "op": "ler",
+              "args": [
+                "40"
+              ],
+              "esperado": "40"
+            },
+            {
+              "id": "f",
+              "descricao": "f = pTransferenciaCBS / 100, escala 8",
+              "op": "dividir_por_cem",
+              "args": [
+                "$percentual"
+              ],
+              "esperado": "0.40000000"
+            },
+            {
+              "id": "pTrans",
+              "descricao": "pTrans = pAliqCBS * f, sem arredondamento (escala 6 + 8)",
+              "op": "multiplicar",
+              "args": [
+                "$pCBS",
+                "$f"
+              ],
+              "esperado": "3.36000000000000"
+            },
+            {
+              "id": "vTrans",
+              "descricao": "vTrans = vTribCBS * f, sem arredondamento (escala 8 + 8)",
+              "op": "multiplicar",
+              "args": [
+                "$vCBS",
+                "$f"
+              ],
+              "esperado": "6.7200000000000000"
+            },
+            {
+              "id": "pCBS_final",
+              "descricao": "pAliqCBS' = pAliqCBS - pTrans",
+              "op": "subtrair",
+              "args": [
+                "$pCBS",
+                "$pTrans"
+              ],
+              "esperado": "5.04000000000000"
+            },
+            {
+              "id": "vCBS_final",
+              "descricao": "vTribCBS' = vTribCBS - vTrans",
+              "op": "subtrair",
+              "args": [
+                "$vCBS",
+                "$vTrans"
+              ],
+              "esperado": "10.0800000000000000"
+            },
+            {
+              "id": "soma_p_parcial",
+              "descricao": "pTrans + pAliqIBSUF",
+              "op": "somar",
+              "args": [
+                "$pTrans",
+                "$pUF"
+              ],
+              "esperado": "3.41000000000000"
+            },
+            {
+              "id": "soma_p",
+              "descricao": "soma_p = pTrans + pAliqIBSUF + pAliqIBSMun",
+              "op": "somar",
+              "args": [
+                "$soma_p_parcial",
+                "$pMun"
+              ],
+              "esperado": "3.46000000000000"
+            },
+            {
+              "id": "soma_v_parcial",
+              "descricao": "vTrans + vTribIBSUF",
+              "op": "somar",
+              "args": [
+                "$vTrans",
+                "$vUF"
+              ],
+              "esperado": "6.8200000000000000"
+            },
+            {
+              "id": "soma_v",
+              "descricao": "soma_v = vTrans + vTribIBSUF + vTribIBSMun",
+              "op": "somar",
+              "args": [
+                "$soma_v_parcial",
+                "$vMun"
+              ],
+              "esperado": "6.9200000000000000"
+            },
+            {
+              "id": "receptor_zero",
+              "descricao": "IBS município fica zero",
+              "op": "ler",
+              "args": [
+                "0"
+              ],
+              "esperado": "0"
+            },
+            {
+              "id": "aliquota_receptor_apresentada",
+              "descricao": "Alíquota do ente receptor, apresentada",
+              "op": "aliquota",
+              "args": [
+                "$soma_p"
+              ],
+              "esperado": "3.46"
+            },
+            {
+              "id": "valor_receptor_apresentado",
+              "descricao": "Valor do ente receptor, apresentado",
+              "op": "moeda",
+              "args": [
+                "$soma_v"
+              ],
+              "esperado": "6.92"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "pAliqCBS",
+              "passo": "pCBS_final",
+              "valor": "5.04000000000000"
+            },
+            {
+              "campo": "vTribCBS",
+              "passo": "vCBS_final",
+              "valor": "10.0800000000000000"
+            },
+            {
+              "campo": "pAliqIBSUF",
+              "passo": "soma_p",
+              "valor": "3.46000000000000"
+            },
+            {
+              "campo": "vTribIBSUF",
+              "passo": "soma_v",
+              "valor": "6.9200000000000000"
+            },
+            {
+              "campo": "pAliqIBSMun",
+              "passo": "receptor_zero",
+              "valor": "0"
+            },
+            {
+              "campo": "vTribIBSMun",
+              "passo": "receptor_zero",
+              "valor": "0"
+            }
+          ],
+          "resultado_esperado": "pAliqCBS=5.04000000000000; vTribCBS=10.0800000000000000; pAliqIBSUF=3.46000000000000; vTribIBSUF=6.9200000000000000; pAliqIBSMun=0; vTribIBSMun=0"
+        },
+        {
+          "id": "DM-07.2.100",
+          "descricao": "Estado (tpEnteGov 2) com pTransferenciaCBS 100",
+          "entrada": {
+            "data": "2033-06-03",
+            "tpEnteGov": 2,
+            "pTransferenciaCBS": "100",
+            "valores_brutos": {
+              "pAliqCBS": "8.400000",
+              "vTribCBS": "16.80000000",
+              "pAliqIBSUF": "0.050000",
+              "vTribIBSUF": "0.10000000",
+              "pAliqIBSMun": "0.050000",
+              "vTribIBSMun": "0.10000000"
+            },
+            "origem_dos_brutos": "Item de 200.00 com alíquotas nominais 8.4, 0.05 e 0.05 (como nos cenários 01 a 06 de compras governamentais); escalas 6 e 8 após movePointRight(2) e arredondamento interno"
+          },
+          "passos": [
+            {
+              "id": "pCBS",
+              "descricao": "pAliqCBS bruto (escala 6)",
+              "op": "ler",
+              "args": [
+                "8.400000"
+              ],
+              "esperado": "8.400000"
+            },
+            {
+              "id": "vCBS",
+              "descricao": "vTribCBS bruto (escala 8)",
+              "op": "ler",
+              "args": [
+                "16.80000000"
+              ],
+              "esperado": "16.80000000"
+            },
+            {
+              "id": "pUF",
+              "descricao": "pAliqIBSUF bruto",
+              "op": "ler",
+              "args": [
+                "0.050000"
+              ],
+              "esperado": "0.050000"
+            },
+            {
+              "id": "vUF",
+              "descricao": "vTribIBSUF bruto",
+              "op": "ler",
+              "args": [
+                "0.10000000"
+              ],
+              "esperado": "0.10000000"
+            },
+            {
+              "id": "pMun",
+              "descricao": "pAliqIBSMun bruto",
+              "op": "ler",
+              "args": [
+                "0.050000"
+              ],
+              "esperado": "0.050000"
+            },
+            {
+              "id": "vMun",
+              "descricao": "vTribIBSMun bruto",
+              "op": "ler",
+              "args": [
+                "0.10000000"
+              ],
+              "esperado": "0.10000000"
+            },
+            {
+              "id": "percentual",
+              "descricao": "pTransferenciaCBS, em pontos percentuais",
+              "op": "ler",
+              "args": [
+                "100"
+              ],
+              "esperado": "100"
+            },
+            {
+              "id": "f",
+              "descricao": "f = pTransferenciaCBS / 100, escala 8",
+              "op": "dividir_por_cem",
+              "args": [
+                "$percentual"
+              ],
+              "esperado": "1.00000000"
+            },
+            {
+              "id": "pTrans",
+              "descricao": "pTrans = pAliqCBS * f, sem arredondamento (escala 6 + 8)",
+              "op": "multiplicar",
+              "args": [
+                "$pCBS",
+                "$f"
+              ],
+              "esperado": "8.40000000000000"
+            },
+            {
+              "id": "vTrans",
+              "descricao": "vTrans = vTribCBS * f, sem arredondamento (escala 8 + 8)",
+              "op": "multiplicar",
+              "args": [
+                "$vCBS",
+                "$f"
+              ],
+              "esperado": "16.8000000000000000"
+            },
+            {
+              "id": "pCBS_final",
+              "descricao": "pAliqCBS' = pAliqCBS - pTrans",
+              "op": "subtrair",
+              "args": [
+                "$pCBS",
+                "$pTrans"
+              ],
+              "esperado": "0.00000000000000"
+            },
+            {
+              "id": "vCBS_final",
+              "descricao": "vTribCBS' = vTribCBS - vTrans",
+              "op": "subtrair",
+              "args": [
+                "$vCBS",
+                "$vTrans"
+              ],
+              "esperado": "0.0000000000000000"
+            },
+            {
+              "id": "soma_p_parcial",
+              "descricao": "pTrans + pAliqIBSUF",
+              "op": "somar",
+              "args": [
+                "$pTrans",
+                "$pUF"
+              ],
+              "esperado": "8.45000000000000"
+            },
+            {
+              "id": "soma_p",
+              "descricao": "soma_p = pTrans + pAliqIBSUF + pAliqIBSMun",
+              "op": "somar",
+              "args": [
+                "$soma_p_parcial",
+                "$pMun"
+              ],
+              "esperado": "8.50000000000000"
+            },
+            {
+              "id": "soma_v_parcial",
+              "descricao": "vTrans + vTribIBSUF",
+              "op": "somar",
+              "args": [
+                "$vTrans",
+                "$vUF"
+              ],
+              "esperado": "16.9000000000000000"
+            },
+            {
+              "id": "soma_v",
+              "descricao": "soma_v = vTrans + vTribIBSUF + vTribIBSMun",
+              "op": "somar",
+              "args": [
+                "$soma_v_parcial",
+                "$vMun"
+              ],
+              "esperado": "17.0000000000000000"
+            },
+            {
+              "id": "receptor_zero",
+              "descricao": "IBS município fica zero",
+              "op": "ler",
+              "args": [
+                "0"
+              ],
+              "esperado": "0"
+            },
+            {
+              "id": "aliquota_receptor_apresentada",
+              "descricao": "Alíquota do ente receptor, apresentada",
+              "op": "aliquota",
+              "args": [
+                "$soma_p"
+              ],
+              "esperado": "8.50"
+            },
+            {
+              "id": "valor_receptor_apresentado",
+              "descricao": "Valor do ente receptor, apresentado",
+              "op": "moeda",
+              "args": [
+                "$soma_v"
+              ],
+              "esperado": "17.00"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "pAliqCBS",
+              "passo": "pCBS_final",
+              "valor": "0.00000000000000"
+            },
+            {
+              "campo": "vTribCBS",
+              "passo": "vCBS_final",
+              "valor": "0.0000000000000000"
+            },
+            {
+              "campo": "pAliqIBSUF",
+              "passo": "soma_p",
+              "valor": "8.50000000000000"
+            },
+            {
+              "campo": "vTribIBSUF",
+              "passo": "soma_v",
+              "valor": "17.0000000000000000"
+            },
+            {
+              "campo": "pAliqIBSMun",
+              "passo": "receptor_zero",
+              "valor": "0"
+            },
+            {
+              "campo": "vTribIBSMun",
+              "passo": "receptor_zero",
+              "valor": "0"
+            }
+          ],
+          "resultado_esperado": "pAliqCBS=0.00000000000000; vTribCBS=0.0000000000000000; pAliqIBSUF=8.50000000000000; vTribIBSUF=17.0000000000000000; pAliqIBSMun=0; vTribIBSMun=0"
+        },
+        {
+          "id": "DM-07.4.10",
+          "descricao": "Município (tpEnteGov 4) com pTransferenciaCBS 10",
+          "entrada": {
+            "data": "2029-06-03",
+            "tpEnteGov": 4,
+            "pTransferenciaCBS": "10",
+            "valores_brutos": {
+              "pAliqCBS": "8.400000",
+              "vTribCBS": "16.80000000",
+              "pAliqIBSUF": "0.050000",
+              "vTribIBSUF": "0.10000000",
+              "pAliqIBSMun": "0.050000",
+              "vTribIBSMun": "0.10000000"
+            },
+            "origem_dos_brutos": "Item de 200.00 com alíquotas nominais 8.4, 0.05 e 0.05 (como nos cenários 01 a 06 de compras governamentais); escalas 6 e 8 após movePointRight(2) e arredondamento interno"
+          },
+          "passos": [
+            {
+              "id": "pCBS",
+              "descricao": "pAliqCBS bruto (escala 6)",
+              "op": "ler",
+              "args": [
+                "8.400000"
+              ],
+              "esperado": "8.400000"
+            },
+            {
+              "id": "vCBS",
+              "descricao": "vTribCBS bruto (escala 8)",
+              "op": "ler",
+              "args": [
+                "16.80000000"
+              ],
+              "esperado": "16.80000000"
+            },
+            {
+              "id": "pUF",
+              "descricao": "pAliqIBSUF bruto",
+              "op": "ler",
+              "args": [
+                "0.050000"
+              ],
+              "esperado": "0.050000"
+            },
+            {
+              "id": "vUF",
+              "descricao": "vTribIBSUF bruto",
+              "op": "ler",
+              "args": [
+                "0.10000000"
+              ],
+              "esperado": "0.10000000"
+            },
+            {
+              "id": "pMun",
+              "descricao": "pAliqIBSMun bruto",
+              "op": "ler",
+              "args": [
+                "0.050000"
+              ],
+              "esperado": "0.050000"
+            },
+            {
+              "id": "vMun",
+              "descricao": "vTribIBSMun bruto",
+              "op": "ler",
+              "args": [
+                "0.10000000"
+              ],
+              "esperado": "0.10000000"
+            },
+            {
+              "id": "percentual",
+              "descricao": "pTransferenciaCBS, em pontos percentuais",
+              "op": "ler",
+              "args": [
+                "10"
+              ],
+              "esperado": "10"
+            },
+            {
+              "id": "f",
+              "descricao": "f = pTransferenciaCBS / 100, escala 8",
+              "op": "dividir_por_cem",
+              "args": [
+                "$percentual"
+              ],
+              "esperado": "0.10000000"
+            },
+            {
+              "id": "pTrans",
+              "descricao": "pTrans = pAliqCBS * f, sem arredondamento (escala 6 + 8)",
+              "op": "multiplicar",
+              "args": [
+                "$pCBS",
+                "$f"
+              ],
+              "esperado": "0.84000000000000"
+            },
+            {
+              "id": "vTrans",
+              "descricao": "vTrans = vTribCBS * f, sem arredondamento (escala 8 + 8)",
+              "op": "multiplicar",
+              "args": [
+                "$vCBS",
+                "$f"
+              ],
+              "esperado": "1.6800000000000000"
+            },
+            {
+              "id": "pCBS_final",
+              "descricao": "pAliqCBS' = pAliqCBS - pTrans",
+              "op": "subtrair",
+              "args": [
+                "$pCBS",
+                "$pTrans"
+              ],
+              "esperado": "7.56000000000000"
+            },
+            {
+              "id": "vCBS_final",
+              "descricao": "vTribCBS' = vTribCBS - vTrans",
+              "op": "subtrair",
+              "args": [
+                "$vCBS",
+                "$vTrans"
+              ],
+              "esperado": "15.1200000000000000"
+            },
+            {
+              "id": "soma_p_parcial",
+              "descricao": "pTrans + pAliqIBSUF",
+              "op": "somar",
+              "args": [
+                "$pTrans",
+                "$pUF"
+              ],
+              "esperado": "0.89000000000000"
+            },
+            {
+              "id": "soma_p",
+              "descricao": "soma_p = pTrans + pAliqIBSUF + pAliqIBSMun",
+              "op": "somar",
+              "args": [
+                "$soma_p_parcial",
+                "$pMun"
+              ],
+              "esperado": "0.94000000000000"
+            },
+            {
+              "id": "soma_v_parcial",
+              "descricao": "vTrans + vTribIBSUF",
+              "op": "somar",
+              "args": [
+                "$vTrans",
+                "$vUF"
+              ],
+              "esperado": "1.7800000000000000"
+            },
+            {
+              "id": "soma_v",
+              "descricao": "soma_v = vTrans + vTribIBSUF + vTribIBSMun",
+              "op": "somar",
+              "args": [
+                "$soma_v_parcial",
+                "$vMun"
+              ],
+              "esperado": "1.8800000000000000"
+            },
+            {
+              "id": "receptor_zero",
+              "descricao": "IBS UF fica zero",
+              "op": "ler",
+              "args": [
+                "0"
+              ],
+              "esperado": "0"
+            },
+            {
+              "id": "aliquota_receptor_apresentada",
+              "descricao": "Alíquota do ente receptor, apresentada",
+              "op": "aliquota",
+              "args": [
+                "$soma_p"
+              ],
+              "esperado": "0.94"
+            },
+            {
+              "id": "valor_receptor_apresentado",
+              "descricao": "Valor do ente receptor, apresentado",
+              "op": "moeda",
+              "args": [
+                "$soma_v"
+              ],
+              "esperado": "1.88"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "pAliqCBS",
+              "passo": "pCBS_final",
+              "valor": "7.56000000000000"
+            },
+            {
+              "campo": "vTribCBS",
+              "passo": "vCBS_final",
+              "valor": "15.1200000000000000"
+            },
+            {
+              "campo": "pAliqIBSUF",
+              "passo": "receptor_zero",
+              "valor": "0"
+            },
+            {
+              "campo": "vTribIBSUF",
+              "passo": "receptor_zero",
+              "valor": "0"
+            },
+            {
+              "campo": "pAliqIBSMun",
+              "passo": "soma_p",
+              "valor": "0.94000000000000"
+            },
+            {
+              "campo": "vTribIBSMun",
+              "passo": "soma_v",
+              "valor": "1.8800000000000000"
+            }
+          ],
+          "resultado_esperado": "pAliqCBS=7.56000000000000; vTribCBS=15.1200000000000000; pAliqIBSUF=0; vTribIBSUF=0; pAliqIBSMun=0.94000000000000; vTribIBSMun=1.8800000000000000"
+        },
+        {
+          "id": "DM-07.4.20",
+          "descricao": "Município (tpEnteGov 4) com pTransferenciaCBS 20",
+          "entrada": {
+            "data": "2030-06-03",
+            "tpEnteGov": 4,
+            "pTransferenciaCBS": "20",
+            "valores_brutos": {
+              "pAliqCBS": "8.400000",
+              "vTribCBS": "16.80000000",
+              "pAliqIBSUF": "0.050000",
+              "vTribIBSUF": "0.10000000",
+              "pAliqIBSMun": "0.050000",
+              "vTribIBSMun": "0.10000000"
+            },
+            "origem_dos_brutos": "Item de 200.00 com alíquotas nominais 8.4, 0.05 e 0.05 (como nos cenários 01 a 06 de compras governamentais); escalas 6 e 8 após movePointRight(2) e arredondamento interno"
+          },
+          "passos": [
+            {
+              "id": "pCBS",
+              "descricao": "pAliqCBS bruto (escala 6)",
+              "op": "ler",
+              "args": [
+                "8.400000"
+              ],
+              "esperado": "8.400000"
+            },
+            {
+              "id": "vCBS",
+              "descricao": "vTribCBS bruto (escala 8)",
+              "op": "ler",
+              "args": [
+                "16.80000000"
+              ],
+              "esperado": "16.80000000"
+            },
+            {
+              "id": "pUF",
+              "descricao": "pAliqIBSUF bruto",
+              "op": "ler",
+              "args": [
+                "0.050000"
+              ],
+              "esperado": "0.050000"
+            },
+            {
+              "id": "vUF",
+              "descricao": "vTribIBSUF bruto",
+              "op": "ler",
+              "args": [
+                "0.10000000"
+              ],
+              "esperado": "0.10000000"
+            },
+            {
+              "id": "pMun",
+              "descricao": "pAliqIBSMun bruto",
+              "op": "ler",
+              "args": [
+                "0.050000"
+              ],
+              "esperado": "0.050000"
+            },
+            {
+              "id": "vMun",
+              "descricao": "vTribIBSMun bruto",
+              "op": "ler",
+              "args": [
+                "0.10000000"
+              ],
+              "esperado": "0.10000000"
+            },
+            {
+              "id": "percentual",
+              "descricao": "pTransferenciaCBS, em pontos percentuais",
+              "op": "ler",
+              "args": [
+                "20"
+              ],
+              "esperado": "20"
+            },
+            {
+              "id": "f",
+              "descricao": "f = pTransferenciaCBS / 100, escala 8",
+              "op": "dividir_por_cem",
+              "args": [
+                "$percentual"
+              ],
+              "esperado": "0.20000000"
+            },
+            {
+              "id": "pTrans",
+              "descricao": "pTrans = pAliqCBS * f, sem arredondamento (escala 6 + 8)",
+              "op": "multiplicar",
+              "args": [
+                "$pCBS",
+                "$f"
+              ],
+              "esperado": "1.68000000000000"
+            },
+            {
+              "id": "vTrans",
+              "descricao": "vTrans = vTribCBS * f, sem arredondamento (escala 8 + 8)",
+              "op": "multiplicar",
+              "args": [
+                "$vCBS",
+                "$f"
+              ],
+              "esperado": "3.3600000000000000"
+            },
+            {
+              "id": "pCBS_final",
+              "descricao": "pAliqCBS' = pAliqCBS - pTrans",
+              "op": "subtrair",
+              "args": [
+                "$pCBS",
+                "$pTrans"
+              ],
+              "esperado": "6.72000000000000"
+            },
+            {
+              "id": "vCBS_final",
+              "descricao": "vTribCBS' = vTribCBS - vTrans",
+              "op": "subtrair",
+              "args": [
+                "$vCBS",
+                "$vTrans"
+              ],
+              "esperado": "13.4400000000000000"
+            },
+            {
+              "id": "soma_p_parcial",
+              "descricao": "pTrans + pAliqIBSUF",
+              "op": "somar",
+              "args": [
+                "$pTrans",
+                "$pUF"
+              ],
+              "esperado": "1.73000000000000"
+            },
+            {
+              "id": "soma_p",
+              "descricao": "soma_p = pTrans + pAliqIBSUF + pAliqIBSMun",
+              "op": "somar",
+              "args": [
+                "$soma_p_parcial",
+                "$pMun"
+              ],
+              "esperado": "1.78000000000000"
+            },
+            {
+              "id": "soma_v_parcial",
+              "descricao": "vTrans + vTribIBSUF",
+              "op": "somar",
+              "args": [
+                "$vTrans",
+                "$vUF"
+              ],
+              "esperado": "3.4600000000000000"
+            },
+            {
+              "id": "soma_v",
+              "descricao": "soma_v = vTrans + vTribIBSUF + vTribIBSMun",
+              "op": "somar",
+              "args": [
+                "$soma_v_parcial",
+                "$vMun"
+              ],
+              "esperado": "3.5600000000000000"
+            },
+            {
+              "id": "receptor_zero",
+              "descricao": "IBS UF fica zero",
+              "op": "ler",
+              "args": [
+                "0"
+              ],
+              "esperado": "0"
+            },
+            {
+              "id": "aliquota_receptor_apresentada",
+              "descricao": "Alíquota do ente receptor, apresentada",
+              "op": "aliquota",
+              "args": [
+                "$soma_p"
+              ],
+              "esperado": "1.78"
+            },
+            {
+              "id": "valor_receptor_apresentado",
+              "descricao": "Valor do ente receptor, apresentado",
+              "op": "moeda",
+              "args": [
+                "$soma_v"
+              ],
+              "esperado": "3.56"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "pAliqCBS",
+              "passo": "pCBS_final",
+              "valor": "6.72000000000000"
+            },
+            {
+              "campo": "vTribCBS",
+              "passo": "vCBS_final",
+              "valor": "13.4400000000000000"
+            },
+            {
+              "campo": "pAliqIBSUF",
+              "passo": "receptor_zero",
+              "valor": "0"
+            },
+            {
+              "campo": "vTribIBSUF",
+              "passo": "receptor_zero",
+              "valor": "0"
+            },
+            {
+              "campo": "pAliqIBSMun",
+              "passo": "soma_p",
+              "valor": "1.78000000000000"
+            },
+            {
+              "campo": "vTribIBSMun",
+              "passo": "soma_v",
+              "valor": "3.5600000000000000"
+            }
+          ],
+          "resultado_esperado": "pAliqCBS=6.72000000000000; vTribCBS=13.4400000000000000; pAliqIBSUF=0; vTribIBSUF=0; pAliqIBSMun=1.78000000000000; vTribIBSMun=3.5600000000000000"
+        },
+        {
+          "id": "DM-07.4.30",
+          "descricao": "Município (tpEnteGov 4) com pTransferenciaCBS 30",
+          "entrada": {
+            "data": "2031-06-03",
+            "tpEnteGov": 4,
+            "pTransferenciaCBS": "30",
+            "valores_brutos": {
+              "pAliqCBS": "8.400000",
+              "vTribCBS": "16.80000000",
+              "pAliqIBSUF": "0.050000",
+              "vTribIBSUF": "0.10000000",
+              "pAliqIBSMun": "0.050000",
+              "vTribIBSMun": "0.10000000"
+            },
+            "origem_dos_brutos": "Item de 200.00 com alíquotas nominais 8.4, 0.05 e 0.05 (como nos cenários 01 a 06 de compras governamentais); escalas 6 e 8 após movePointRight(2) e arredondamento interno"
+          },
+          "passos": [
+            {
+              "id": "pCBS",
+              "descricao": "pAliqCBS bruto (escala 6)",
+              "op": "ler",
+              "args": [
+                "8.400000"
+              ],
+              "esperado": "8.400000"
+            },
+            {
+              "id": "vCBS",
+              "descricao": "vTribCBS bruto (escala 8)",
+              "op": "ler",
+              "args": [
+                "16.80000000"
+              ],
+              "esperado": "16.80000000"
+            },
+            {
+              "id": "pUF",
+              "descricao": "pAliqIBSUF bruto",
+              "op": "ler",
+              "args": [
+                "0.050000"
+              ],
+              "esperado": "0.050000"
+            },
+            {
+              "id": "vUF",
+              "descricao": "vTribIBSUF bruto",
+              "op": "ler",
+              "args": [
+                "0.10000000"
+              ],
+              "esperado": "0.10000000"
+            },
+            {
+              "id": "pMun",
+              "descricao": "pAliqIBSMun bruto",
+              "op": "ler",
+              "args": [
+                "0.050000"
+              ],
+              "esperado": "0.050000"
+            },
+            {
+              "id": "vMun",
+              "descricao": "vTribIBSMun bruto",
+              "op": "ler",
+              "args": [
+                "0.10000000"
+              ],
+              "esperado": "0.10000000"
+            },
+            {
+              "id": "percentual",
+              "descricao": "pTransferenciaCBS, em pontos percentuais",
+              "op": "ler",
+              "args": [
+                "30"
+              ],
+              "esperado": "30"
+            },
+            {
+              "id": "f",
+              "descricao": "f = pTransferenciaCBS / 100, escala 8",
+              "op": "dividir_por_cem",
+              "args": [
+                "$percentual"
+              ],
+              "esperado": "0.30000000"
+            },
+            {
+              "id": "pTrans",
+              "descricao": "pTrans = pAliqCBS * f, sem arredondamento (escala 6 + 8)",
+              "op": "multiplicar",
+              "args": [
+                "$pCBS",
+                "$f"
+              ],
+              "esperado": "2.52000000000000"
+            },
+            {
+              "id": "vTrans",
+              "descricao": "vTrans = vTribCBS * f, sem arredondamento (escala 8 + 8)",
+              "op": "multiplicar",
+              "args": [
+                "$vCBS",
+                "$f"
+              ],
+              "esperado": "5.0400000000000000"
+            },
+            {
+              "id": "pCBS_final",
+              "descricao": "pAliqCBS' = pAliqCBS - pTrans",
+              "op": "subtrair",
+              "args": [
+                "$pCBS",
+                "$pTrans"
+              ],
+              "esperado": "5.88000000000000"
+            },
+            {
+              "id": "vCBS_final",
+              "descricao": "vTribCBS' = vTribCBS - vTrans",
+              "op": "subtrair",
+              "args": [
+                "$vCBS",
+                "$vTrans"
+              ],
+              "esperado": "11.7600000000000000"
+            },
+            {
+              "id": "soma_p_parcial",
+              "descricao": "pTrans + pAliqIBSUF",
+              "op": "somar",
+              "args": [
+                "$pTrans",
+                "$pUF"
+              ],
+              "esperado": "2.57000000000000"
+            },
+            {
+              "id": "soma_p",
+              "descricao": "soma_p = pTrans + pAliqIBSUF + pAliqIBSMun",
+              "op": "somar",
+              "args": [
+                "$soma_p_parcial",
+                "$pMun"
+              ],
+              "esperado": "2.62000000000000"
+            },
+            {
+              "id": "soma_v_parcial",
+              "descricao": "vTrans + vTribIBSUF",
+              "op": "somar",
+              "args": [
+                "$vTrans",
+                "$vUF"
+              ],
+              "esperado": "5.1400000000000000"
+            },
+            {
+              "id": "soma_v",
+              "descricao": "soma_v = vTrans + vTribIBSUF + vTribIBSMun",
+              "op": "somar",
+              "args": [
+                "$soma_v_parcial",
+                "$vMun"
+              ],
+              "esperado": "5.2400000000000000"
+            },
+            {
+              "id": "receptor_zero",
+              "descricao": "IBS UF fica zero",
+              "op": "ler",
+              "args": [
+                "0"
+              ],
+              "esperado": "0"
+            },
+            {
+              "id": "aliquota_receptor_apresentada",
+              "descricao": "Alíquota do ente receptor, apresentada",
+              "op": "aliquota",
+              "args": [
+                "$soma_p"
+              ],
+              "esperado": "2.62"
+            },
+            {
+              "id": "valor_receptor_apresentado",
+              "descricao": "Valor do ente receptor, apresentado",
+              "op": "moeda",
+              "args": [
+                "$soma_v"
+              ],
+              "esperado": "5.24"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "pAliqCBS",
+              "passo": "pCBS_final",
+              "valor": "5.88000000000000"
+            },
+            {
+              "campo": "vTribCBS",
+              "passo": "vCBS_final",
+              "valor": "11.7600000000000000"
+            },
+            {
+              "campo": "pAliqIBSUF",
+              "passo": "receptor_zero",
+              "valor": "0"
+            },
+            {
+              "campo": "vTribIBSUF",
+              "passo": "receptor_zero",
+              "valor": "0"
+            },
+            {
+              "campo": "pAliqIBSMun",
+              "passo": "soma_p",
+              "valor": "2.62000000000000"
+            },
+            {
+              "campo": "vTribIBSMun",
+              "passo": "soma_v",
+              "valor": "5.2400000000000000"
+            }
+          ],
+          "resultado_esperado": "pAliqCBS=5.88000000000000; vTribCBS=11.7600000000000000; pAliqIBSUF=0; vTribIBSUF=0; pAliqIBSMun=2.62000000000000; vTribIBSMun=5.2400000000000000"
+        },
+        {
+          "id": "DM-07.4.40",
+          "descricao": "Município (tpEnteGov 4) com pTransferenciaCBS 40",
+          "entrada": {
+            "data": "2032-06-03",
+            "tpEnteGov": 4,
+            "pTransferenciaCBS": "40",
+            "valores_brutos": {
+              "pAliqCBS": "8.400000",
+              "vTribCBS": "16.80000000",
+              "pAliqIBSUF": "0.050000",
+              "vTribIBSUF": "0.10000000",
+              "pAliqIBSMun": "0.050000",
+              "vTribIBSMun": "0.10000000"
+            },
+            "origem_dos_brutos": "Item de 200.00 com alíquotas nominais 8.4, 0.05 e 0.05 (como nos cenários 01 a 06 de compras governamentais); escalas 6 e 8 após movePointRight(2) e arredondamento interno"
+          },
+          "passos": [
+            {
+              "id": "pCBS",
+              "descricao": "pAliqCBS bruto (escala 6)",
+              "op": "ler",
+              "args": [
+                "8.400000"
+              ],
+              "esperado": "8.400000"
+            },
+            {
+              "id": "vCBS",
+              "descricao": "vTribCBS bruto (escala 8)",
+              "op": "ler",
+              "args": [
+                "16.80000000"
+              ],
+              "esperado": "16.80000000"
+            },
+            {
+              "id": "pUF",
+              "descricao": "pAliqIBSUF bruto",
+              "op": "ler",
+              "args": [
+                "0.050000"
+              ],
+              "esperado": "0.050000"
+            },
+            {
+              "id": "vUF",
+              "descricao": "vTribIBSUF bruto",
+              "op": "ler",
+              "args": [
+                "0.10000000"
+              ],
+              "esperado": "0.10000000"
+            },
+            {
+              "id": "pMun",
+              "descricao": "pAliqIBSMun bruto",
+              "op": "ler",
+              "args": [
+                "0.050000"
+              ],
+              "esperado": "0.050000"
+            },
+            {
+              "id": "vMun",
+              "descricao": "vTribIBSMun bruto",
+              "op": "ler",
+              "args": [
+                "0.10000000"
+              ],
+              "esperado": "0.10000000"
+            },
+            {
+              "id": "percentual",
+              "descricao": "pTransferenciaCBS, em pontos percentuais",
+              "op": "ler",
+              "args": [
+                "40"
+              ],
+              "esperado": "40"
+            },
+            {
+              "id": "f",
+              "descricao": "f = pTransferenciaCBS / 100, escala 8",
+              "op": "dividir_por_cem",
+              "args": [
+                "$percentual"
+              ],
+              "esperado": "0.40000000"
+            },
+            {
+              "id": "pTrans",
+              "descricao": "pTrans = pAliqCBS * f, sem arredondamento (escala 6 + 8)",
+              "op": "multiplicar",
+              "args": [
+                "$pCBS",
+                "$f"
+              ],
+              "esperado": "3.36000000000000"
+            },
+            {
+              "id": "vTrans",
+              "descricao": "vTrans = vTribCBS * f, sem arredondamento (escala 8 + 8)",
+              "op": "multiplicar",
+              "args": [
+                "$vCBS",
+                "$f"
+              ],
+              "esperado": "6.7200000000000000"
+            },
+            {
+              "id": "pCBS_final",
+              "descricao": "pAliqCBS' = pAliqCBS - pTrans",
+              "op": "subtrair",
+              "args": [
+                "$pCBS",
+                "$pTrans"
+              ],
+              "esperado": "5.04000000000000"
+            },
+            {
+              "id": "vCBS_final",
+              "descricao": "vTribCBS' = vTribCBS - vTrans",
+              "op": "subtrair",
+              "args": [
+                "$vCBS",
+                "$vTrans"
+              ],
+              "esperado": "10.0800000000000000"
+            },
+            {
+              "id": "soma_p_parcial",
+              "descricao": "pTrans + pAliqIBSUF",
+              "op": "somar",
+              "args": [
+                "$pTrans",
+                "$pUF"
+              ],
+              "esperado": "3.41000000000000"
+            },
+            {
+              "id": "soma_p",
+              "descricao": "soma_p = pTrans + pAliqIBSUF + pAliqIBSMun",
+              "op": "somar",
+              "args": [
+                "$soma_p_parcial",
+                "$pMun"
+              ],
+              "esperado": "3.46000000000000"
+            },
+            {
+              "id": "soma_v_parcial",
+              "descricao": "vTrans + vTribIBSUF",
+              "op": "somar",
+              "args": [
+                "$vTrans",
+                "$vUF"
+              ],
+              "esperado": "6.8200000000000000"
+            },
+            {
+              "id": "soma_v",
+              "descricao": "soma_v = vTrans + vTribIBSUF + vTribIBSMun",
+              "op": "somar",
+              "args": [
+                "$soma_v_parcial",
+                "$vMun"
+              ],
+              "esperado": "6.9200000000000000"
+            },
+            {
+              "id": "receptor_zero",
+              "descricao": "IBS UF fica zero",
+              "op": "ler",
+              "args": [
+                "0"
+              ],
+              "esperado": "0"
+            },
+            {
+              "id": "aliquota_receptor_apresentada",
+              "descricao": "Alíquota do ente receptor, apresentada",
+              "op": "aliquota",
+              "args": [
+                "$soma_p"
+              ],
+              "esperado": "3.46"
+            },
+            {
+              "id": "valor_receptor_apresentado",
+              "descricao": "Valor do ente receptor, apresentado",
+              "op": "moeda",
+              "args": [
+                "$soma_v"
+              ],
+              "esperado": "6.92"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "pAliqCBS",
+              "passo": "pCBS_final",
+              "valor": "5.04000000000000"
+            },
+            {
+              "campo": "vTribCBS",
+              "passo": "vCBS_final",
+              "valor": "10.0800000000000000"
+            },
+            {
+              "campo": "pAliqIBSUF",
+              "passo": "receptor_zero",
+              "valor": "0"
+            },
+            {
+              "campo": "vTribIBSUF",
+              "passo": "receptor_zero",
+              "valor": "0"
+            },
+            {
+              "campo": "pAliqIBSMun",
+              "passo": "soma_p",
+              "valor": "3.46000000000000"
+            },
+            {
+              "campo": "vTribIBSMun",
+              "passo": "soma_v",
+              "valor": "6.9200000000000000"
+            }
+          ],
+          "resultado_esperado": "pAliqCBS=5.04000000000000; vTribCBS=10.0800000000000000; pAliqIBSUF=0; vTribIBSUF=0; pAliqIBSMun=3.46000000000000; vTribIBSMun=6.9200000000000000"
+        },
+        {
+          "id": "DM-07.4.100",
+          "descricao": "Município (tpEnteGov 4) com pTransferenciaCBS 100",
+          "entrada": {
+            "data": "2033-06-03",
+            "tpEnteGov": 4,
+            "pTransferenciaCBS": "100",
+            "valores_brutos": {
+              "pAliqCBS": "8.400000",
+              "vTribCBS": "16.80000000",
+              "pAliqIBSUF": "0.050000",
+              "vTribIBSUF": "0.10000000",
+              "pAliqIBSMun": "0.050000",
+              "vTribIBSMun": "0.10000000"
+            },
+            "origem_dos_brutos": "Item de 200.00 com alíquotas nominais 8.4, 0.05 e 0.05 (como nos cenários 01 a 06 de compras governamentais); escalas 6 e 8 após movePointRight(2) e arredondamento interno"
+          },
+          "passos": [
+            {
+              "id": "pCBS",
+              "descricao": "pAliqCBS bruto (escala 6)",
+              "op": "ler",
+              "args": [
+                "8.400000"
+              ],
+              "esperado": "8.400000"
+            },
+            {
+              "id": "vCBS",
+              "descricao": "vTribCBS bruto (escala 8)",
+              "op": "ler",
+              "args": [
+                "16.80000000"
+              ],
+              "esperado": "16.80000000"
+            },
+            {
+              "id": "pUF",
+              "descricao": "pAliqIBSUF bruto",
+              "op": "ler",
+              "args": [
+                "0.050000"
+              ],
+              "esperado": "0.050000"
+            },
+            {
+              "id": "vUF",
+              "descricao": "vTribIBSUF bruto",
+              "op": "ler",
+              "args": [
+                "0.10000000"
+              ],
+              "esperado": "0.10000000"
+            },
+            {
+              "id": "pMun",
+              "descricao": "pAliqIBSMun bruto",
+              "op": "ler",
+              "args": [
+                "0.050000"
+              ],
+              "esperado": "0.050000"
+            },
+            {
+              "id": "vMun",
+              "descricao": "vTribIBSMun bruto",
+              "op": "ler",
+              "args": [
+                "0.10000000"
+              ],
+              "esperado": "0.10000000"
+            },
+            {
+              "id": "percentual",
+              "descricao": "pTransferenciaCBS, em pontos percentuais",
+              "op": "ler",
+              "args": [
+                "100"
+              ],
+              "esperado": "100"
+            },
+            {
+              "id": "f",
+              "descricao": "f = pTransferenciaCBS / 100, escala 8",
+              "op": "dividir_por_cem",
+              "args": [
+                "$percentual"
+              ],
+              "esperado": "1.00000000"
+            },
+            {
+              "id": "pTrans",
+              "descricao": "pTrans = pAliqCBS * f, sem arredondamento (escala 6 + 8)",
+              "op": "multiplicar",
+              "args": [
+                "$pCBS",
+                "$f"
+              ],
+              "esperado": "8.40000000000000"
+            },
+            {
+              "id": "vTrans",
+              "descricao": "vTrans = vTribCBS * f, sem arredondamento (escala 8 + 8)",
+              "op": "multiplicar",
+              "args": [
+                "$vCBS",
+                "$f"
+              ],
+              "esperado": "16.8000000000000000"
+            },
+            {
+              "id": "pCBS_final",
+              "descricao": "pAliqCBS' = pAliqCBS - pTrans",
+              "op": "subtrair",
+              "args": [
+                "$pCBS",
+                "$pTrans"
+              ],
+              "esperado": "0.00000000000000"
+            },
+            {
+              "id": "vCBS_final",
+              "descricao": "vTribCBS' = vTribCBS - vTrans",
+              "op": "subtrair",
+              "args": [
+                "$vCBS",
+                "$vTrans"
+              ],
+              "esperado": "0.0000000000000000"
+            },
+            {
+              "id": "soma_p_parcial",
+              "descricao": "pTrans + pAliqIBSUF",
+              "op": "somar",
+              "args": [
+                "$pTrans",
+                "$pUF"
+              ],
+              "esperado": "8.45000000000000"
+            },
+            {
+              "id": "soma_p",
+              "descricao": "soma_p = pTrans + pAliqIBSUF + pAliqIBSMun",
+              "op": "somar",
+              "args": [
+                "$soma_p_parcial",
+                "$pMun"
+              ],
+              "esperado": "8.50000000000000"
+            },
+            {
+              "id": "soma_v_parcial",
+              "descricao": "vTrans + vTribIBSUF",
+              "op": "somar",
+              "args": [
+                "$vTrans",
+                "$vUF"
+              ],
+              "esperado": "16.9000000000000000"
+            },
+            {
+              "id": "soma_v",
+              "descricao": "soma_v = vTrans + vTribIBSUF + vTribIBSMun",
+              "op": "somar",
+              "args": [
+                "$soma_v_parcial",
+                "$vMun"
+              ],
+              "esperado": "17.0000000000000000"
+            },
+            {
+              "id": "receptor_zero",
+              "descricao": "IBS UF fica zero",
+              "op": "ler",
+              "args": [
+                "0"
+              ],
+              "esperado": "0"
+            },
+            {
+              "id": "aliquota_receptor_apresentada",
+              "descricao": "Alíquota do ente receptor, apresentada",
+              "op": "aliquota",
+              "args": [
+                "$soma_p"
+              ],
+              "esperado": "8.50"
+            },
+            {
+              "id": "valor_receptor_apresentado",
+              "descricao": "Valor do ente receptor, apresentado",
+              "op": "moeda",
+              "args": [
+                "$soma_v"
+              ],
+              "esperado": "17.00"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "pAliqCBS",
+              "passo": "pCBS_final",
+              "valor": "0.00000000000000"
+            },
+            {
+              "campo": "vTribCBS",
+              "passo": "vCBS_final",
+              "valor": "0.0000000000000000"
+            },
+            {
+              "campo": "pAliqIBSUF",
+              "passo": "receptor_zero",
+              "valor": "0"
+            },
+            {
+              "campo": "vTribIBSUF",
+              "passo": "receptor_zero",
+              "valor": "0"
+            },
+            {
+              "campo": "pAliqIBSMun",
+              "passo": "soma_p",
+              "valor": "8.50000000000000"
+            },
+            {
+              "campo": "vTribIBSMun",
+              "passo": "soma_v",
+              "valor": "17.0000000000000000"
+            }
+          ],
+          "resultado_esperado": "pAliqCBS=0.00000000000000; vTribCBS=0.0000000000000000; pAliqIBSUF=0; vTribIBSUF=0; pAliqIBSMun=8.50000000000000; vTribIBSMun=17.0000000000000000"
+        }
+      ]
+    },
+    {
+      "id": "DM-08",
+      "classe": "D",
+      "titulo": "Memória de cálculo: forma textual dos valores",
+      "origem": {
+        "documento": "docs/verificacao.md",
+        "secao": "Deduções manuais"
+      },
+      "revisao_segunda_pessoa": false,
+      "resultado_esperado": "DM-08.1: 0E-8 | DM-08.2: 1E-8 | DM-08.3: 200.00000000 | DM-08.4: 8.400000 | DM-08.5: 0.050000 | DM-08.6: 13.000000 | DM-08.7: 60.000000 | DM-08.8: 7720 | DM-08.9: 7720.0000 | DM-08.10: 7720.00",
+      "conferencia": {
+        "situacao": "CONFERE",
+        "metodo": "Recálculo independente dos passos com o módulo src/numerico (test/corpus/conferencia-deducoes.js)",
+        "passos_conferidos": 30,
+        "divergencias": []
+      },
+      "observacao": "Deduzido das regras do BigDecimal.toString; os textos \"R$ 200.00000000\", \"0.050000%\" e \"13.000000%\" dos arquivos de compras governamentais coincidem com DM-08.3, DM-08.5 e DM-08.6.",
+      "casos": [
+        {
+          "id": "DM-08.1",
+          "descricao": "Zero com escala 8",
+          "entrada": {
+            "valor": "0"
+          },
+          "passos": [
+            {
+              "id": "zero",
+              "descricao": "Zero",
+              "op": "ler",
+              "args": [
+                "0"
+              ],
+              "esperado": "0"
+            },
+            {
+              "id": "escala_8",
+              "descricao": "Escala interna 8",
+              "op": "arredondar_interno",
+              "args": [
+                "$zero"
+              ],
+              "esperado": "0.00000000"
+            },
+            {
+              "id": "texto",
+              "descricao": "Forma textual do BigDecimal",
+              "op": "texto_bigdecimal",
+              "args": [
+                "$escala_8"
+              ],
+              "esperado": "0E-8"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "texto",
+              "passo": "texto",
+              "valor": "0E-8"
+            }
+          ],
+          "resultado_esperado": "0E-8"
+        },
+        {
+          "id": "DM-08.2",
+          "descricao": "Menor valor positivo de escala 8",
+          "entrada": {
+            "valor": "0.00000001"
+          },
+          "passos": [
+            {
+              "id": "menor",
+              "descricao": "Valor",
+              "op": "ler",
+              "args": [
+                "0.00000001"
+              ],
+              "esperado": "0.00000001"
+            },
+            {
+              "id": "texto",
+              "descricao": "Forma textual do BigDecimal",
+              "op": "texto_bigdecimal",
+              "args": [
+                "$menor"
+              ],
+              "esperado": "1E-8"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "texto",
+              "passo": "texto",
+              "valor": "1E-8"
+            }
+          ],
+          "resultado_esperado": "1E-8"
+        },
+        {
+          "id": "DM-08.3",
+          "descricao": "Base de cálculo com escala 8",
+          "entrada": {
+            "valor": "200"
+          },
+          "passos": [
+            {
+              "id": "base",
+              "descricao": "Base informada",
+              "op": "ler",
+              "args": [
+                "200"
+              ],
+              "esperado": "200"
+            },
+            {
+              "id": "escala_8",
+              "descricao": "Escala interna 8",
+              "op": "arredondar_interno",
+              "args": [
+                "$base"
+              ],
+              "esperado": "200.00000000"
+            },
+            {
+              "id": "texto",
+              "descricao": "Forma textual",
+              "op": "texto_bigdecimal",
+              "args": [
+                "$escala_8"
+              ],
+              "esperado": "200.00000000"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "texto",
+              "passo": "texto",
+              "valor": "200.00000000"
+            }
+          ],
+          "resultado_esperado": "200.00000000"
+        },
+        {
+          "id": "DM-08.4",
+          "descricao": "Alíquota de CBS 8.4",
+          "entrada": {
+            "aliquota_percentual": "8.4"
+          },
+          "passos": [
+            {
+              "id": "nominal",
+              "descricao": "Percentual informado",
+              "op": "ler",
+              "args": [
+                "8.4"
+              ],
+              "esperado": "8.4"
+            },
+            {
+              "id": "fracao",
+              "descricao": "Fração com escala 8",
+              "op": "dividir_por_cem",
+              "args": [
+                "$nominal"
+              ],
+              "esperado": "0.08400000"
+            },
+            {
+              "id": "pontos",
+              "descricao": "movePointRight(2): escala 6, sem arredondar",
+              "op": "deslocar_virgula",
+              "args": [
+                "$fracao"
+              ],
+              "parametros": {
+                "casas": 2
+              },
+              "esperado": "8.400000"
+            },
+            {
+              "id": "texto",
+              "descricao": "Forma textual na memória de cálculo",
+              "op": "texto_bigdecimal",
+              "args": [
+                "$pontos"
+              ],
+              "esperado": "8.400000"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "texto",
+              "passo": "texto",
+              "valor": "8.400000"
+            }
+          ],
+          "resultado_esperado": "8.400000"
+        },
+        {
+          "id": "DM-08.5",
+          "descricao": "Alíquota de IBS 0.05",
+          "entrada": {
+            "aliquota_percentual": "0.05"
+          },
+          "passos": [
+            {
+              "id": "nominal",
+              "descricao": "Percentual informado",
+              "op": "ler",
+              "args": [
+                "0.05"
+              ],
+              "esperado": "0.05"
+            },
+            {
+              "id": "fracao",
+              "descricao": "Fração com escala 8",
+              "op": "dividir_por_cem",
+              "args": [
+                "$nominal"
+              ],
+              "esperado": "0.00050000"
+            },
+            {
+              "id": "pontos",
+              "descricao": "movePointRight(2): escala 6, sem arredondar",
+              "op": "deslocar_virgula",
+              "args": [
+                "$fracao"
+              ],
+              "parametros": {
+                "casas": 2
+              },
+              "esperado": "0.050000"
+            },
+            {
+              "id": "texto",
+              "descricao": "Forma textual na memória de cálculo",
+              "op": "texto_bigdecimal",
+              "args": [
+                "$pontos"
+              ],
+              "esperado": "0.050000"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "texto",
+              "passo": "texto",
+              "valor": "0.050000"
+            }
+          ],
+          "resultado_esperado": "0.050000"
+        },
+        {
+          "id": "DM-08.6",
+          "descricao": "Alíquota ad valorem do imposto seletivo 13",
+          "entrada": {
+            "aliquota_percentual": "13"
+          },
+          "passos": [
+            {
+              "id": "nominal",
+              "descricao": "Percentual informado",
+              "op": "ler",
+              "args": [
+                "13"
+              ],
+              "esperado": "13"
+            },
+            {
+              "id": "fracao",
+              "descricao": "Fração com escala 8",
+              "op": "dividir_por_cem",
+              "args": [
+                "$nominal"
+              ],
+              "esperado": "0.13000000"
+            },
+            {
+              "id": "pontos",
+              "descricao": "movePointRight(2): escala 6, sem arredondar",
+              "op": "deslocar_virgula",
+              "args": [
+                "$fracao"
+              ],
+              "parametros": {
+                "casas": 2
+              },
+              "esperado": "13.000000"
+            },
+            {
+              "id": "texto",
+              "descricao": "Forma textual na memória de cálculo",
+              "op": "texto_bigdecimal",
+              "args": [
+                "$pontos"
+              ],
+              "esperado": "13.000000"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "texto",
+              "passo": "texto",
+              "valor": "13.000000"
+            }
+          ],
+          "resultado_esperado": "13.000000"
+        },
+        {
+          "id": "DM-08.7",
+          "descricao": "Percentual de redução 60",
+          "entrada": {
+            "aliquota_percentual": "60"
+          },
+          "passos": [
+            {
+              "id": "nominal",
+              "descricao": "Percentual informado",
+              "op": "ler",
+              "args": [
+                "60"
+              ],
+              "esperado": "60"
+            },
+            {
+              "id": "fracao",
+              "descricao": "Fração com escala 8",
+              "op": "dividir_por_cem",
+              "args": [
+                "$nominal"
+              ],
+              "esperado": "0.60000000"
+            },
+            {
+              "id": "pontos",
+              "descricao": "movePointRight(2): escala 6, sem arredondar",
+              "op": "deslocar_virgula",
+              "args": [
+                "$fracao"
+              ],
+              "parametros": {
+                "casas": 2
+              },
+              "esperado": "60.000000"
+            },
+            {
+              "id": "texto",
+              "descricao": "Forma textual na memória de cálculo",
+              "op": "texto_bigdecimal",
+              "args": [
+                "$pontos"
+              ],
+              "esperado": "60.000000"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "texto",
+              "passo": "texto",
+              "valor": "60.000000"
+            }
+          ],
+          "resultado_esperado": "60.000000"
+        },
+        {
+          "id": "DM-08.8",
+          "descricao": "Quantidade com a escala da entrada: 7720",
+          "entrada": {
+            "quantidade": "7720"
+          },
+          "passos": [
+            {
+              "id": "quantidade",
+              "descricao": "Quantidade lida do texto",
+              "op": "ler",
+              "args": [
+                "7720"
+              ],
+              "esperado": "7720"
+            },
+            {
+              "id": "texto",
+              "descricao": "Forma textual preserva a escala da entrada",
+              "op": "texto_bigdecimal",
+              "args": [
+                "$quantidade"
+              ],
+              "esperado": "7720"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "texto",
+              "passo": "texto",
+              "valor": "7720"
+            }
+          ],
+          "resultado_esperado": "7720"
+        },
+        {
+          "id": "DM-08.9",
+          "descricao": "Quantidade com a escala da entrada: 7720.0000",
+          "entrada": {
+            "quantidade": "7720.0000"
+          },
+          "passos": [
+            {
+              "id": "quantidade",
+              "descricao": "Quantidade lida do texto",
+              "op": "ler",
+              "args": [
+                "7720.0000"
+              ],
+              "esperado": "7720.0000"
+            },
+            {
+              "id": "texto",
+              "descricao": "Forma textual preserva a escala da entrada",
+              "op": "texto_bigdecimal",
+              "args": [
+                "$quantidade"
+              ],
+              "esperado": "7720.0000"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "texto",
+              "passo": "texto",
+              "valor": "7720.0000"
+            }
+          ],
+          "resultado_esperado": "7720.0000"
+        },
+        {
+          "id": "DM-08.10",
+          "descricao": "Quantidade com a escala da entrada: 7720.00",
+          "entrada": {
+            "quantidade": "7720.00"
+          },
+          "passos": [
+            {
+              "id": "quantidade",
+              "descricao": "Quantidade lida do texto",
+              "op": "ler",
+              "args": [
+                "7720.00"
+              ],
+              "esperado": "7720.00"
+            },
+            {
+              "id": "texto",
+              "descricao": "Forma textual preserva a escala da entrada",
+              "op": "texto_bigdecimal",
+              "args": [
+                "$quantidade"
+              ],
+              "esperado": "7720.00"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "texto",
+              "passo": "texto",
+              "valor": "7720.00"
+            }
+          ],
+          "resultado_esperado": "7720.00"
+        }
+      ]
+    },
+    {
+      "id": "DM-09",
+      "classe": "D",
+      "titulo": "Valor negativo que arredonda para zero na serialização",
+      "origem": {
+        "documento": "docs/verificacao.md",
+        "secao": "Deduções manuais"
+      },
+      "revisao_segunda_pessoa": false,
+      "resultado_esperado": "DM-09.1: ERRO:ErroSerializacao | DM-09.2: ERRO:ErroSerializacao | DM-09.3: 0.00 | DM-09.4: 0.00",
+      "conferencia": {
+        "situacao": "CONFERE",
+        "metodo": "Recálculo independente dos passos com o módulo src/numerico (test/corpus/conferencia-deducoes.js)",
+        "passos_conferidos": 12,
+        "divergencias": []
+      },
+      "observacao": "O serializador testa o sinal antes de arredondar; um negativo que arredondaria para zero é recusado.",
+      "casos": [
+        {
+          "id": "DM-09.1",
+          "descricao": "Valor negativo que arredonda para zero: -0.001",
+          "entrada": {
+            "valor": "-0.001"
+          },
+          "passos": [
+            {
+              "id": "valor",
+              "descricao": "Valor a serializar",
+              "op": "ler",
+              "args": [
+                "-0.001"
+              ],
+              "esperado": "-0.001"
+            },
+            {
+              "id": "arredondado",
+              "descricao": "Se arredondasse antes de testar o sinal, o resultado seria este",
+              "op": "arredondar",
+              "args": [
+                "$valor"
+              ],
+              "parametros": {
+                "escala": 2
+              },
+              "esperado": "0.00"
+            },
+            {
+              "id": "serializado",
+              "descricao": "Serializador de moeda: testa o sinal antes de arredondar",
+              "op": "serializar_moeda",
+              "args": [
+                "$valor"
+              ],
+              "esperado": "ERRO:ErroSerializacao"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "serializado",
+              "passo": "serializado",
+              "valor": "ERRO:ErroSerializacao"
+            }
+          ],
+          "resultado_esperado": "ERRO:ErroSerializacao"
+        },
+        {
+          "id": "DM-09.2",
+          "descricao": "Valor negativo que arredonda para zero: -0.005",
+          "entrada": {
+            "valor": "-0.005"
+          },
+          "passos": [
+            {
+              "id": "valor",
+              "descricao": "Valor a serializar",
+              "op": "ler",
+              "args": [
+                "-0.005"
+              ],
+              "esperado": "-0.005"
+            },
+            {
+              "id": "arredondado",
+              "descricao": "Se arredondasse antes de testar o sinal, o resultado seria este",
+              "op": "arredondar",
+              "args": [
+                "$valor"
+              ],
+              "parametros": {
+                "escala": 2
+              },
+              "esperado": "0.00"
+            },
+            {
+              "id": "serializado",
+              "descricao": "Serializador de moeda: testa o sinal antes de arredondar",
+              "op": "serializar_moeda",
+              "args": [
+                "$valor"
+              ],
+              "esperado": "ERRO:ErroSerializacao"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "serializado",
+              "passo": "serializado",
+              "valor": "ERRO:ErroSerializacao"
+            }
+          ],
+          "resultado_esperado": "ERRO:ErroSerializacao"
+        },
+        {
+          "id": "DM-09.3",
+          "descricao": "Valor não negativo: 0.004",
+          "entrada": {
+            "valor": "0.004"
+          },
+          "passos": [
+            {
+              "id": "valor",
+              "descricao": "Valor a serializar",
+              "op": "ler",
+              "args": [
+                "0.004"
+              ],
+              "esperado": "0.004"
+            },
+            {
+              "id": "arredondado",
+              "descricao": "Se arredondasse antes de testar o sinal, o resultado seria este",
+              "op": "arredondar",
+              "args": [
+                "$valor"
+              ],
+              "parametros": {
+                "escala": 2
+              },
+              "esperado": "0.00"
+            },
+            {
+              "id": "serializado",
+              "descricao": "Serializador de moeda: testa o sinal antes de arredondar",
+              "op": "serializar_moeda",
+              "args": [
+                "$valor"
+              ],
+              "esperado": "0.00"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "serializado",
+              "passo": "serializado",
+              "valor": "0.00"
+            }
+          ],
+          "resultado_esperado": "0.00"
+        },
+        {
+          "id": "DM-09.4",
+          "descricao": "Valor não negativo: 0",
+          "entrada": {
+            "valor": "0"
+          },
+          "passos": [
+            {
+              "id": "valor",
+              "descricao": "Valor a serializar",
+              "op": "ler",
+              "args": [
+                "0"
+              ],
+              "esperado": "0"
+            },
+            {
+              "id": "arredondado",
+              "descricao": "Se arredondasse antes de testar o sinal, o resultado seria este",
+              "op": "arredondar",
+              "args": [
+                "$valor"
+              ],
+              "parametros": {
+                "escala": 2
+              },
+              "esperado": "0.00"
+            },
+            {
+              "id": "serializado",
+              "descricao": "Serializador de moeda: testa o sinal antes de arredondar",
+              "op": "serializar_moeda",
+              "args": [
+                "$valor"
+              ],
+              "esperado": "0.00"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "serializado",
+              "passo": "serializado",
+              "valor": "0.00"
+            }
+          ],
+          "resultado_esperado": "0.00"
+        }
+      ]
+    },
+    {
+      "id": "DM-10",
+      "classe": "D",
+      "titulo": "Diferimento: subtração em duplicidade e piso zero",
+      "origem": {
+        "documento": "docs/verificacao.md",
+        "secao": "Deduções manuais"
+      },
+      "revisao_segunda_pessoa": false,
+      "resultado_esperado": "DM-10.1: tributoCalculado=0.00000000; tributoDevido=0 | DM-10.2: tributoCalculado=0.06250000; tributoDevido=0.00000000 | DM-10.3: tributoCalculado=0.09375000; tributoDevido=0.06250000 | DM-10.4: tributoCalculado=0.03125000; tributoDevido=0",
+      "conferencia": {
+        "situacao": "CONFERE",
+        "metodo": "Recálculo independente dos passos com o módulo src/numerico (test/corpus/conferencia-deducoes.js)",
+        "passos_conferidos": 36,
+        "divergencias": []
+      },
+      "observacao": "A subtração em duplicidade só zera o devido quando o percentual é pelo menos 0.50. Para percentual menor que 0.50 o devido fica positivo (por exemplo 0.06250000 com 0.25). Não é qualquer percentual abaixo de 100% que zera o devido. O piso zero devolve BigDecimal.ZERO (escala 0), por isso o devido truncado aparece como 0.",
+      "casos": [
+        {
+          "id": "DM-10.1",
+          "descricao": "Diferimento com percentual 1.00 e tributoCalculado 0.12500000",
+          "entrada": {
+            "percentualDiferimento": "1.00",
+            "tributoCalculado": "0.12500000",
+            "expressaoValorDiferimento": "tributoCalculado*percentualDiferimento"
+          },
+          "passos": [
+            {
+              "id": "tributo_calculado",
+              "descricao": "tributoCalculado antes do diferimento",
+              "op": "ler",
+              "args": [
+                "0.12500000"
+              ],
+              "esperado": "0.12500000"
+            },
+            {
+              "id": "percentual",
+              "descricao": "percentualDiferimento",
+              "op": "ler",
+              "args": [
+                "1.00"
+              ],
+              "esperado": "1.00"
+            },
+            {
+              "id": "produto",
+              "descricao": "tributoCalculado * percentualDiferimento, produto exato",
+              "op": "multiplicar",
+              "args": [
+                "$tributo_calculado",
+                "$percentual"
+              ],
+              "esperado": "0.1250000000"
+            },
+            {
+              "id": "valor_diferimento",
+              "descricao": "valorDiferimento com escala 8",
+              "op": "arredondar_interno",
+              "args": [
+                "$produto"
+              ],
+              "esperado": "0.12500000"
+            },
+            {
+              "id": "calculado_bruto",
+              "descricao": "tributoCalculado' = tributoCalculado - valorDiferimento",
+              "op": "subtrair",
+              "args": [
+                "$tributo_calculado",
+                "$valor_diferimento"
+              ],
+              "esperado": "0.00000000"
+            },
+            {
+              "id": "calculado",
+              "descricao": "tributoCalculado' com escala 8",
+              "op": "arredondar_interno",
+              "args": [
+                "$calculado_bruto"
+              ],
+              "esperado": "0.00000000"
+            },
+            {
+              "id": "devido_bruto",
+              "descricao": "tributoDevido' = tributoCalculado' - valorDiferimento (subtração em duplicidade)",
+              "op": "subtrair",
+              "args": [
+                "$calculado",
+                "$valor_diferimento"
+              ],
+              "esperado": "-0.12500000"
+            },
+            {
+              "id": "devido_arredondado",
+              "descricao": "tributoDevido' com escala 8",
+              "op": "arredondar_interno",
+              "args": [
+                "$devido_bruto"
+              ],
+              "esperado": "-0.12500000"
+            },
+            {
+              "id": "devido",
+              "descricao": "Negativo vira zero (BigDecimal.ZERO, escala 0)",
+              "op": "piso_zero",
+              "args": [
+                "$devido_arredondado"
+              ],
+              "esperado": "0"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "tributoCalculado",
+              "passo": "calculado",
+              "valor": "0.00000000"
+            },
+            {
+              "campo": "tributoDevido",
+              "passo": "devido",
+              "valor": "0"
+            }
+          ],
+          "resultado_esperado": "tributoCalculado=0.00000000; tributoDevido=0"
+        },
+        {
+          "id": "DM-10.2",
+          "descricao": "Diferimento com percentual 0.50 e tributoCalculado 0.12500000",
+          "entrada": {
+            "percentualDiferimento": "0.50",
+            "tributoCalculado": "0.12500000",
+            "expressaoValorDiferimento": "tributoCalculado*percentualDiferimento"
+          },
+          "passos": [
+            {
+              "id": "tributo_calculado",
+              "descricao": "tributoCalculado antes do diferimento",
+              "op": "ler",
+              "args": [
+                "0.12500000"
+              ],
+              "esperado": "0.12500000"
+            },
+            {
+              "id": "percentual",
+              "descricao": "percentualDiferimento",
+              "op": "ler",
+              "args": [
+                "0.50"
+              ],
+              "esperado": "0.50"
+            },
+            {
+              "id": "produto",
+              "descricao": "tributoCalculado * percentualDiferimento, produto exato",
+              "op": "multiplicar",
+              "args": [
+                "$tributo_calculado",
+                "$percentual"
+              ],
+              "esperado": "0.0625000000"
+            },
+            {
+              "id": "valor_diferimento",
+              "descricao": "valorDiferimento com escala 8",
+              "op": "arredondar_interno",
+              "args": [
+                "$produto"
+              ],
+              "esperado": "0.06250000"
+            },
+            {
+              "id": "calculado_bruto",
+              "descricao": "tributoCalculado' = tributoCalculado - valorDiferimento",
+              "op": "subtrair",
+              "args": [
+                "$tributo_calculado",
+                "$valor_diferimento"
+              ],
+              "esperado": "0.06250000"
+            },
+            {
+              "id": "calculado",
+              "descricao": "tributoCalculado' com escala 8",
+              "op": "arredondar_interno",
+              "args": [
+                "$calculado_bruto"
+              ],
+              "esperado": "0.06250000"
+            },
+            {
+              "id": "devido_bruto",
+              "descricao": "tributoDevido' = tributoCalculado' - valorDiferimento (subtração em duplicidade)",
+              "op": "subtrair",
+              "args": [
+                "$calculado",
+                "$valor_diferimento"
+              ],
+              "esperado": "0.00000000"
+            },
+            {
+              "id": "devido_arredondado",
+              "descricao": "tributoDevido' com escala 8",
+              "op": "arredondar_interno",
+              "args": [
+                "$devido_bruto"
+              ],
+              "esperado": "0.00000000"
+            },
+            {
+              "id": "devido",
+              "descricao": "Negativo vira zero (BigDecimal.ZERO, escala 0)",
+              "op": "piso_zero",
+              "args": [
+                "$devido_arredondado"
+              ],
+              "esperado": "0.00000000"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "tributoCalculado",
+              "passo": "calculado",
+              "valor": "0.06250000"
+            },
+            {
+              "campo": "tributoDevido",
+              "passo": "devido",
+              "valor": "0.00000000"
+            }
+          ],
+          "resultado_esperado": "tributoCalculado=0.06250000; tributoDevido=0.00000000"
+        },
+        {
+          "id": "DM-10.3",
+          "descricao": "Diferimento com percentual 0.25 e tributoCalculado 0.12500000",
+          "entrada": {
+            "percentualDiferimento": "0.25",
+            "tributoCalculado": "0.12500000",
+            "expressaoValorDiferimento": "tributoCalculado*percentualDiferimento"
+          },
+          "passos": [
+            {
+              "id": "tributo_calculado",
+              "descricao": "tributoCalculado antes do diferimento",
+              "op": "ler",
+              "args": [
+                "0.12500000"
+              ],
+              "esperado": "0.12500000"
+            },
+            {
+              "id": "percentual",
+              "descricao": "percentualDiferimento",
+              "op": "ler",
+              "args": [
+                "0.25"
+              ],
+              "esperado": "0.25"
+            },
+            {
+              "id": "produto",
+              "descricao": "tributoCalculado * percentualDiferimento, produto exato",
+              "op": "multiplicar",
+              "args": [
+                "$tributo_calculado",
+                "$percentual"
+              ],
+              "esperado": "0.0312500000"
+            },
+            {
+              "id": "valor_diferimento",
+              "descricao": "valorDiferimento com escala 8",
+              "op": "arredondar_interno",
+              "args": [
+                "$produto"
+              ],
+              "esperado": "0.03125000"
+            },
+            {
+              "id": "calculado_bruto",
+              "descricao": "tributoCalculado' = tributoCalculado - valorDiferimento",
+              "op": "subtrair",
+              "args": [
+                "$tributo_calculado",
+                "$valor_diferimento"
+              ],
+              "esperado": "0.09375000"
+            },
+            {
+              "id": "calculado",
+              "descricao": "tributoCalculado' com escala 8",
+              "op": "arredondar_interno",
+              "args": [
+                "$calculado_bruto"
+              ],
+              "esperado": "0.09375000"
+            },
+            {
+              "id": "devido_bruto",
+              "descricao": "tributoDevido' = tributoCalculado' - valorDiferimento (subtração em duplicidade)",
+              "op": "subtrair",
+              "args": [
+                "$calculado",
+                "$valor_diferimento"
+              ],
+              "esperado": "0.06250000"
+            },
+            {
+              "id": "devido_arredondado",
+              "descricao": "tributoDevido' com escala 8",
+              "op": "arredondar_interno",
+              "args": [
+                "$devido_bruto"
+              ],
+              "esperado": "0.06250000"
+            },
+            {
+              "id": "devido",
+              "descricao": "Negativo vira zero (BigDecimal.ZERO, escala 0)",
+              "op": "piso_zero",
+              "args": [
+                "$devido_arredondado"
+              ],
+              "esperado": "0.06250000"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "tributoCalculado",
+              "passo": "calculado",
+              "valor": "0.09375000"
+            },
+            {
+              "campo": "tributoDevido",
+              "passo": "devido",
+              "valor": "0.06250000"
+            }
+          ],
+          "resultado_esperado": "tributoCalculado=0.09375000; tributoDevido=0.06250000"
+        },
+        {
+          "id": "DM-10.4",
+          "descricao": "Diferimento com percentual 0.75 e tributoCalculado 0.12500000",
+          "entrada": {
+            "percentualDiferimento": "0.75",
+            "tributoCalculado": "0.12500000",
+            "expressaoValorDiferimento": "tributoCalculado*percentualDiferimento"
+          },
+          "passos": [
+            {
+              "id": "tributo_calculado",
+              "descricao": "tributoCalculado antes do diferimento",
+              "op": "ler",
+              "args": [
+                "0.12500000"
+              ],
+              "esperado": "0.12500000"
+            },
+            {
+              "id": "percentual",
+              "descricao": "percentualDiferimento",
+              "op": "ler",
+              "args": [
+                "0.75"
+              ],
+              "esperado": "0.75"
+            },
+            {
+              "id": "produto",
+              "descricao": "tributoCalculado * percentualDiferimento, produto exato",
+              "op": "multiplicar",
+              "args": [
+                "$tributo_calculado",
+                "$percentual"
+              ],
+              "esperado": "0.0937500000"
+            },
+            {
+              "id": "valor_diferimento",
+              "descricao": "valorDiferimento com escala 8",
+              "op": "arredondar_interno",
+              "args": [
+                "$produto"
+              ],
+              "esperado": "0.09375000"
+            },
+            {
+              "id": "calculado_bruto",
+              "descricao": "tributoCalculado' = tributoCalculado - valorDiferimento",
+              "op": "subtrair",
+              "args": [
+                "$tributo_calculado",
+                "$valor_diferimento"
+              ],
+              "esperado": "0.03125000"
+            },
+            {
+              "id": "calculado",
+              "descricao": "tributoCalculado' com escala 8",
+              "op": "arredondar_interno",
+              "args": [
+                "$calculado_bruto"
+              ],
+              "esperado": "0.03125000"
+            },
+            {
+              "id": "devido_bruto",
+              "descricao": "tributoDevido' = tributoCalculado' - valorDiferimento (subtração em duplicidade)",
+              "op": "subtrair",
+              "args": [
+                "$calculado",
+                "$valor_diferimento"
+              ],
+              "esperado": "-0.06250000"
+            },
+            {
+              "id": "devido_arredondado",
+              "descricao": "tributoDevido' com escala 8",
+              "op": "arredondar_interno",
+              "args": [
+                "$devido_bruto"
+              ],
+              "esperado": "-0.06250000"
+            },
+            {
+              "id": "devido",
+              "descricao": "Negativo vira zero (BigDecimal.ZERO, escala 0)",
+              "op": "piso_zero",
+              "args": [
+                "$devido_arredondado"
+              ],
+              "esperado": "0"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "tributoCalculado",
+              "passo": "calculado",
+              "valor": "0.03125000"
+            },
+            {
+              "campo": "tributoDevido",
+              "passo": "devido",
+              "valor": "0"
+            }
+          ],
+          "resultado_esperado": "tributoCalculado=0.03125000; tributoDevido=0"
+        }
+      ]
+    },
+    {
+      "id": "DM-11",
+      "classe": "D",
+      "titulo": "Aviso de dados simulados: ramos inalcançáveis",
+      "origem": {
+        "documento": "docs/verificacao.md",
+        "secao": "Deduções manuais"
+      },
+      "revisao_segunda_pessoa": false,
+      "resultado_esperado": "DM-11.1: 5 | DM-11.2: 5 | DM-11.3: nenhum | DM-11.4: nenhum | DM-11.5: 6 | DM-11.6: 6 | DM-11.7: 5,6,nenhum",
+      "conferencia": {
+        "situacao": "CONFERE",
+        "metodo": "Recálculo independente dos passos com o módulo src/numerico (test/corpus/conferencia-deducoes.js)",
+        "passos_conferidos": 7,
+        "divergencias": []
+      },
+      "observacao": "Só os avisos 5 e 6 e a ausência de aviso são alcançáveis.",
+      "casos": [
+        {
+          "id": "DM-11.1",
+          "descricao": "Aviso de dados simulados: data 2026-01-01, CST 010",
+          "entrada": {
+            "data": "2026-01-01",
+            "csts": [
+              "010"
+            ]
+          },
+          "passos": [
+            {
+              "id": "aviso",
+              "descricao": "Avaliação na ordem: data posterior a 2026-12-31; CST fictício e data posterior a 2025-12-31; senão sem aviso",
+              "op": "aviso_dados_simulados",
+              "args": [],
+              "parametros": {
+                "data": "2026-01-01",
+                "csts": [
+                  "010"
+                ]
+              },
+              "esperado": "5"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "aviso",
+              "passo": "aviso",
+              "valor": "5"
+            }
+          ],
+          "resultado_esperado": "5"
+        },
+        {
+          "id": "DM-11.2",
+          "descricao": "Aviso de dados simulados: data 2026-06-01, CST 221",
+          "entrada": {
+            "data": "2026-06-01",
+            "csts": [
+              "221"
+            ]
+          },
+          "passos": [
+            {
+              "id": "aviso",
+              "descricao": "Avaliação na ordem: data posterior a 2026-12-31; CST fictício e data posterior a 2025-12-31; senão sem aviso",
+              "op": "aviso_dados_simulados",
+              "args": [],
+              "parametros": {
+                "data": "2026-06-01",
+                "csts": [
+                  "221"
+                ]
+              },
+              "esperado": "5"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "aviso",
+              "passo": "aviso",
+              "valor": "5"
+            }
+          ],
+          "resultado_esperado": "5"
+        },
+        {
+          "id": "DM-11.3",
+          "descricao": "Aviso de dados simulados: data 2026-12-31, CST 000",
+          "entrada": {
+            "data": "2026-12-31",
+            "csts": [
+              "000"
+            ]
+          },
+          "passos": [
+            {
+              "id": "aviso",
+              "descricao": "Avaliação na ordem: data posterior a 2026-12-31; CST fictício e data posterior a 2025-12-31; senão sem aviso",
+              "op": "aviso_dados_simulados",
+              "args": [],
+              "parametros": {
+                "data": "2026-12-31",
+                "csts": [
+                  "000"
+                ]
+              },
+              "esperado": "nenhum"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "aviso",
+              "passo": "aviso",
+              "valor": "nenhum"
+            }
+          ],
+          "resultado_esperado": "nenhum"
+        },
+        {
+          "id": "DM-11.4",
+          "descricao": "Aviso de dados simulados: data 2025-12-31, CST 010",
+          "entrada": {
+            "data": "2025-12-31",
+            "csts": [
+              "010"
+            ]
+          },
+          "passos": [
+            {
+              "id": "aviso",
+              "descricao": "Avaliação na ordem: data posterior a 2026-12-31; CST fictício e data posterior a 2025-12-31; senão sem aviso",
+              "op": "aviso_dados_simulados",
+              "args": [],
+              "parametros": {
+                "data": "2025-12-31",
+                "csts": [
+                  "010"
+                ]
+              },
+              "esperado": "nenhum"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "aviso",
+              "passo": "aviso",
+              "valor": "nenhum"
+            }
+          ],
+          "resultado_esperado": "nenhum"
+        },
+        {
+          "id": "DM-11.5",
+          "descricao": "Aviso de dados simulados: data 2027-01-01, CST 000",
+          "entrada": {
+            "data": "2027-01-01",
+            "csts": [
+              "000"
+            ]
+          },
+          "passos": [
+            {
+              "id": "aviso",
+              "descricao": "Avaliação na ordem: data posterior a 2026-12-31; CST fictício e data posterior a 2025-12-31; senão sem aviso",
+              "op": "aviso_dados_simulados",
+              "args": [],
+              "parametros": {
+                "data": "2027-01-01",
+                "csts": [
+                  "000"
+                ]
+              },
+              "esperado": "6"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "aviso",
+              "passo": "aviso",
+              "valor": "6"
+            }
+          ],
+          "resultado_esperado": "6"
+        },
+        {
+          "id": "DM-11.6",
+          "descricao": "Aviso de dados simulados: data 2027-01-01, CST 010",
+          "entrada": {
+            "data": "2027-01-01",
+            "csts": [
+              "010"
+            ]
+          },
+          "passos": [
+            {
+              "id": "aviso",
+              "descricao": "Avaliação na ordem: data posterior a 2026-12-31; CST fictício e data posterior a 2025-12-31; senão sem aviso",
+              "op": "aviso_dados_simulados",
+              "args": [],
+              "parametros": {
+                "data": "2027-01-01",
+                "csts": [
+                  "010"
+                ]
+              },
+              "esperado": "6"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "aviso",
+              "passo": "aviso",
+              "valor": "6"
+            }
+          ],
+          "resultado_esperado": "6"
+        },
+        {
+          "id": "DM-11.7",
+          "descricao": "Conjunto de avisos alcançáveis entre 2025-01-01 e 2034-12-31 para os conjuntos de CST usuais",
+          "entrada": {
+            "intervalo": "2025-01-01 a 2034-12-31"
+          },
+          "passos": [
+            {
+              "id": "alcancaveis",
+              "descricao": "Só os avisos 5 e 6 e a ausência de aviso ocorrem; os ramos 1 a 4 são inalcançáveis",
+              "op": "avisos_alcancaveis",
+              "args": [],
+              "esperado": "5,6,nenhum"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "alcancaveis",
+              "passo": "alcancaveis",
+              "valor": "5,6,nenhum"
+            }
+          ],
+          "resultado_esperado": "5,6,nenhum"
+        }
+      ]
+    },
+    {
+      "id": "DM-12",
+      "classe": "D",
+      "titulo": "Classificações sem literal próprio",
+      "origem": {
+        "documento": "docs/verificacao.md",
+        "secao": "Deduções manuais"
+      },
+      "revisao_segunda_pessoa": false,
+      "resultado_esperado": "DM-12.1: cobertas=130; sem_cobertura=63",
+      "conferencia": {
+        "situacao": "CONFERE",
+        "metodo": "Recálculo independente dos passos com o módulo src/numerico (test/corpus/conferencia-deducoes.js)",
+        "passos_conferidos": 5,
+        "divergencias": []
+      },
+      "observacao": "A regressão cobre 128 classificações de CBS/IBS e 2 de IS; restam 63 das 193 sem literal próprio e sem regressão (classe X).",
+      "casos": [
+        {
+          "id": "DM-12.1",
+          "descricao": "Cobertura da regressão de 262 itens sobre as 193 classificações",
+          "entrada": {
+            "recurso": "src/test/resources/entradas/calculoscorretos/varios_itens/Teste_Varios_Itens.json",
+            "total_classificacoes": "193",
+            "classificacoes_de_imposto_seletivo_na_regressao": "2"
+          },
+          "passos": [
+            {
+              "id": "cbs_ibs",
+              "descricao": "cClassTrib distintos nos itens e nas tributações regulares",
+              "op": "cobertura_regressao",
+              "args": [],
+              "esperado": "128"
+            },
+            {
+              "id": "is",
+              "descricao": "cClassTrib distintos do imposto seletivo (000001 e 100001)",
+              "op": "ler",
+              "args": [
+                "2"
+              ],
+              "esperado": "2"
+            },
+            {
+              "id": "cobertas",
+              "descricao": "Classificações presentes na regressão",
+              "op": "somar",
+              "args": [
+                "$cbs_ibs",
+                "$is"
+              ],
+              "esperado": "130"
+            },
+            {
+              "id": "total",
+              "descricao": "Classificações no estado final dos dados",
+              "op": "ler",
+              "args": [
+                "193"
+              ],
+              "esperado": "193"
+            },
+            {
+              "id": "sem_cobertura",
+              "descricao": "Classificações sem literal próprio e fora da regressão (classe X)",
+              "op": "subtrair",
+              "args": [
+                "$total",
+                "$cobertas"
+              ],
+              "esperado": "63"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "cobertas",
+              "passo": "cobertas",
+              "valor": "130"
+            },
+            {
+              "campo": "sem_cobertura",
+              "passo": "sem_cobertura",
+              "valor": "63"
+            }
+          ],
+          "observacao_modelo": "A contagem de 193 vem do catálogo de tratamentos e classificações; não foi recontada nos dados. O código 000001 existe nos dois conjuntos (CBS/IBS e IS) e foi contado em ambos.",
+          "resultado_esperado": "cobertas=130; sem_cobertura=63"
+        }
+      ]
+    },
+    {
+      "id": "DM-13",
+      "classe": "D",
+      "titulo": "Ordem de erro no modo normal com vários itens inválidos",
+      "origem": {
+        "documento": "docs/verificacao.md",
+        "secao": "Deduções manuais"
+      },
+      "revisao_segunda_pessoa": false,
+      "resultado_esperado": "DM-13.1: O original é indeterminado; o motor relata o erro do primeiro item na ordem de entrada",
+      "conferencia": {
+        "situacao": "NAO_APLICAVEL",
+        "metodo": "Sem operação decimal a recalcular",
+        "passos_conferidos": 0,
+        "divergencias": [],
+        "motivo": "O resultado decorre de uma escolha de projeto, não de aritmética"
+      },
+      "observacao": "Sem dedução aritmética: o original processa os itens em paralelo e o erro relatado varia; o motor fixa o do primeiro item na ordem de entrada, que é um dos resultados possíveis do original.",
+      "casos": [
+        {
+          "id": "DM-13.1",
+          "descricao": "Operação com vários itens inválidos no modo normal",
+          "entrada": {
+            "itens_invalidos": [
+              "item 1 com NCM inexistente",
+              "item 2 com classificação inexistente",
+              "item 3 com base de cálculo ausente"
+            ]
+          },
+          "passos": [
+            {
+              "id": "analise",
+              "descricao": "O original lança o primeiro erro encontrado, mas a ordem de avaliação entre itens depende do escalonamento (processamento paralelo), logo o item que falha primeiro é indeterminado."
+            },
+            {
+              "id": "decisao",
+              "descricao": "O motor relata o erro do primeiro item na ordem de entrada, um dos resultados possíveis do original."
+            }
+          ],
+          "resultados": [],
+          "resultado_esperado": "Erro do item 1 (NCM inexistente)"
+        }
+      ]
+    },
+    {
+      "id": "DM-14",
+      "classe": "D",
+      "titulo": "Prefixo mais longo e exceções duplas para Imposto Seletivo e aplicabilidade",
+      "origem": {
+        "documento": "docs/verificacao.md",
+        "secao": "Deduções manuais"
+      },
+      "revisao_segunda_pessoa": false,
+      "resultado_esperado": "DM-14.1: 2.00 | DM-14.2: 3.00 | DM-14.3: 2.00 | DM-14.4: 1.00 | DM-14.5: nenhum | DM-14.6: nenhum | DM-14.7: nenhum | DM-14.8: verdadeiro",
+      "conferencia": {
+        "situacao": "CONFERE",
+        "metodo": "Recálculo independente dos passos com o módulo src/numerico (test/corpus/conferencia-deducoes.js)",
+        "passos_conferidos": 8,
+        "divergencias": []
+      },
+      "observacao": "A segunda exclusão por exceção (código da exceção prefixo do código da alíquota) é redundante com a primeira para toda linha candidata; a dedução vale para a consulta de produto lida em AliquotaAdRemProdutoRepository.",
+      "casos": [
+        {
+          "id": "DM-14.1",
+          "descricao": "Prefixo mais longo com exceções: NCM 87032100",
+          "entrada": {
+            "ncm": "87032100",
+            "tabela": {
+              "ncms": [
+                "87032100",
+                "87032190",
+                "87032200",
+                "87033000",
+                "87041000"
+              ],
+              "aliquotas": [
+                {
+                  "id": 1,
+                  "codigo": "87",
+                  "valor": "1.00"
+                },
+                {
+                  "id": 2,
+                  "codigo": "8703",
+                  "valor": "2.00"
+                },
+                {
+                  "id": 3,
+                  "codigo": "870321",
+                  "valor": "3.00"
+                }
+              ],
+              "excecoes": [
+                {
+                  "aliquota": 3,
+                  "codigo": "87032100"
+                },
+                {
+                  "aliquota": 2,
+                  "codigo": "87033"
+                },
+                {
+                  "aliquota": 1,
+                  "codigo": "8704"
+                }
+              ]
+            }
+          },
+          "passos": [
+            {
+              "id": "analise",
+              "descricao": "candidatas 87, 8703 e 870321; a exceção 87032100 elimina 870321; vence o prefixo mais longo restante (8703)"
+            },
+            {
+              "id": "aliquota",
+              "descricao": "Alíquota ad valorem escolhida",
+              "op": "aliquota_por_prefixo",
+              "args": [],
+              "parametros": {
+                "ncm": "87032100"
+              },
+              "esperado": "2.00"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "aliquota",
+              "passo": "aliquota",
+              "valor": "2.00"
+            }
+          ],
+          "resultado_esperado": "2.00"
+        },
+        {
+          "id": "DM-14.2",
+          "descricao": "Prefixo mais longo com exceções: NCM 87032190",
+          "entrada": {
+            "ncm": "87032190",
+            "tabela": {
+              "ncms": [
+                "87032100",
+                "87032190",
+                "87032200",
+                "87033000",
+                "87041000"
+              ],
+              "aliquotas": [
+                {
+                  "id": 1,
+                  "codigo": "87",
+                  "valor": "1.00"
+                },
+                {
+                  "id": 2,
+                  "codigo": "8703",
+                  "valor": "2.00"
+                },
+                {
+                  "id": 3,
+                  "codigo": "870321",
+                  "valor": "3.00"
+                }
+              ],
+              "excecoes": [
+                {
+                  "aliquota": 3,
+                  "codigo": "87032100"
+                },
+                {
+                  "aliquota": 2,
+                  "codigo": "87033"
+                },
+                {
+                  "aliquota": 1,
+                  "codigo": "8704"
+                }
+              ]
+            }
+          },
+          "passos": [
+            {
+              "id": "analise",
+              "descricao": "a exceção 87032100 não é prefixo de 87032190; vence 870321, o prefixo mais longo"
+            },
+            {
+              "id": "aliquota",
+              "descricao": "Alíquota ad valorem escolhida",
+              "op": "aliquota_por_prefixo",
+              "args": [],
+              "parametros": {
+                "ncm": "87032190"
+              },
+              "esperado": "3.00"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "aliquota",
+              "passo": "aliquota",
+              "valor": "3.00"
+            }
+          ],
+          "resultado_esperado": "3.00"
+        },
+        {
+          "id": "DM-14.3",
+          "descricao": "Prefixo mais longo com exceções: NCM 87032200",
+          "entrada": {
+            "ncm": "87032200",
+            "tabela": {
+              "ncms": [
+                "87032100",
+                "87032190",
+                "87032200",
+                "87033000",
+                "87041000"
+              ],
+              "aliquotas": [
+                {
+                  "id": 1,
+                  "codigo": "87",
+                  "valor": "1.00"
+                },
+                {
+                  "id": 2,
+                  "codigo": "8703",
+                  "valor": "2.00"
+                },
+                {
+                  "id": 3,
+                  "codigo": "870321",
+                  "valor": "3.00"
+                }
+              ],
+              "excecoes": [
+                {
+                  "aliquota": 3,
+                  "codigo": "87032100"
+                },
+                {
+                  "aliquota": 2,
+                  "codigo": "87033"
+                },
+                {
+                  "aliquota": 1,
+                  "codigo": "8704"
+                }
+              ]
+            }
+          },
+          "passos": [
+            {
+              "id": "analise",
+              "descricao": "870321 não é prefixo; vence 8703"
+            },
+            {
+              "id": "aliquota",
+              "descricao": "Alíquota ad valorem escolhida",
+              "op": "aliquota_por_prefixo",
+              "args": [],
+              "parametros": {
+                "ncm": "87032200"
+              },
+              "esperado": "2.00"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "aliquota",
+              "passo": "aliquota",
+              "valor": "2.00"
+            }
+          ],
+          "resultado_esperado": "2.00"
+        },
+        {
+          "id": "DM-14.4",
+          "descricao": "Prefixo mais longo com exceções: NCM 87033000",
+          "entrada": {
+            "ncm": "87033000",
+            "tabela": {
+              "ncms": [
+                "87032100",
+                "87032190",
+                "87032200",
+                "87033000",
+                "87041000"
+              ],
+              "aliquotas": [
+                {
+                  "id": 1,
+                  "codigo": "87",
+                  "valor": "1.00"
+                },
+                {
+                  "id": 2,
+                  "codigo": "8703",
+                  "valor": "2.00"
+                },
+                {
+                  "id": 3,
+                  "codigo": "870321",
+                  "valor": "3.00"
+                }
+              ],
+              "excecoes": [
+                {
+                  "aliquota": 3,
+                  "codigo": "87032100"
+                },
+                {
+                  "aliquota": 2,
+                  "codigo": "87033"
+                },
+                {
+                  "aliquota": 1,
+                  "codigo": "8704"
+                }
+              ]
+            }
+          },
+          "passos": [
+            {
+              "id": "analise",
+              "descricao": "a exceção 87033 elimina 8703; resta 87"
+            },
+            {
+              "id": "aliquota",
+              "descricao": "Alíquota ad valorem escolhida",
+              "op": "aliquota_por_prefixo",
+              "args": [],
+              "parametros": {
+                "ncm": "87033000"
+              },
+              "esperado": "1.00"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "aliquota",
+              "passo": "aliquota",
+              "valor": "1.00"
+            }
+          ],
+          "resultado_esperado": "1.00"
+        },
+        {
+          "id": "DM-14.5",
+          "descricao": "Prefixo mais longo com exceções: NCM 87041000",
+          "entrada": {
+            "ncm": "87041000",
+            "tabela": {
+              "ncms": [
+                "87032100",
+                "87032190",
+                "87032200",
+                "87033000",
+                "87041000"
+              ],
+              "aliquotas": [
+                {
+                  "id": 1,
+                  "codigo": "87",
+                  "valor": "1.00"
+                },
+                {
+                  "id": 2,
+                  "codigo": "8703",
+                  "valor": "2.00"
+                },
+                {
+                  "id": 3,
+                  "codigo": "870321",
+                  "valor": "3.00"
+                }
+              ],
+              "excecoes": [
+                {
+                  "aliquota": 3,
+                  "codigo": "87032100"
+                },
+                {
+                  "aliquota": 2,
+                  "codigo": "87033"
+                },
+                {
+                  "aliquota": 1,
+                  "codigo": "8704"
+                }
+              ]
+            }
+          },
+          "passos": [
+            {
+              "id": "analise",
+              "descricao": "a exceção 8704 elimina 87, a única candidata"
+            },
+            {
+              "id": "aliquota",
+              "descricao": "Alíquota ad valorem escolhida",
+              "op": "aliquota_por_prefixo",
+              "args": [],
+              "parametros": {
+                "ncm": "87041000"
+              },
+              "esperado": "nenhum"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "aliquota",
+              "passo": "aliquota",
+              "valor": "nenhum"
+            }
+          ],
+          "resultado_esperado": "nenhum"
+        },
+        {
+          "id": "DM-14.6",
+          "descricao": "Prefixo mais longo com exceções: NCM 99999999",
+          "entrada": {
+            "ncm": "99999999",
+            "tabela": {
+              "ncms": [
+                "87032100",
+                "87032190",
+                "87032200",
+                "87033000",
+                "87041000"
+              ],
+              "aliquotas": [
+                {
+                  "id": 1,
+                  "codigo": "87",
+                  "valor": "1.00"
+                },
+                {
+                  "id": 2,
+                  "codigo": "8703",
+                  "valor": "2.00"
+                },
+                {
+                  "id": 3,
+                  "codigo": "870321",
+                  "valor": "3.00"
+                }
+              ],
+              "excecoes": [
+                {
+                  "aliquota": 3,
+                  "codigo": "87032100"
+                },
+                {
+                  "aliquota": 2,
+                  "codigo": "87033"
+                },
+                {
+                  "aliquota": 1,
+                  "codigo": "8704"
+                }
+              ]
+            }
+          },
+          "passos": [
+            {
+              "id": "analise",
+              "descricao": "NCM inexistente na tabela de NCM"
+            },
+            {
+              "id": "aliquota",
+              "descricao": "Alíquota ad valorem escolhida",
+              "op": "aliquota_por_prefixo",
+              "args": [],
+              "parametros": {
+                "ncm": "99999999"
+              },
+              "esperado": "nenhum"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "aliquota",
+              "passo": "aliquota",
+              "valor": "nenhum"
+            }
+          ],
+          "resultado_esperado": "nenhum"
+        },
+        {
+          "id": "DM-14.7",
+          "descricao": "Prefixo mais longo com exceções: NCM 8703",
+          "entrada": {
+            "ncm": "8703",
+            "tabela": {
+              "ncms": [
+                "87032100",
+                "87032190",
+                "87032200",
+                "87033000",
+                "87041000"
+              ],
+              "aliquotas": [
+                {
+                  "id": 1,
+                  "codigo": "87",
+                  "valor": "1.00"
+                },
+                {
+                  "id": 2,
+                  "codigo": "8703",
+                  "valor": "2.00"
+                },
+                {
+                  "id": 3,
+                  "codigo": "870321",
+                  "valor": "3.00"
+                }
+              ],
+              "excecoes": [
+                {
+                  "aliquota": 3,
+                  "codigo": "87032100"
+                },
+                {
+                  "aliquota": 2,
+                  "codigo": "87033"
+                },
+                {
+                  "aliquota": 1,
+                  "codigo": "8704"
+                }
+              ]
+            }
+          },
+          "passos": [
+            {
+              "id": "analise",
+              "descricao": "o código informado precisa existir exatamente na tabela de NCM (prefixo não basta)"
+            },
+            {
+              "id": "aliquota",
+              "descricao": "Alíquota ad valorem escolhida",
+              "op": "aliquota_por_prefixo",
+              "args": [],
+              "parametros": {
+                "ncm": "8703"
+              },
+              "esperado": "nenhum"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "aliquota",
+              "passo": "aliquota",
+              "valor": "nenhum"
+            }
+          ],
+          "resultado_esperado": "nenhum"
+        },
+        {
+          "id": "DM-14.8",
+          "descricao": "A segunda exclusão (código da exceção prefixo do código da alíquota) nunca muda o resultado",
+          "entrada": {
+            "tabela": {
+              "ncms": [
+                "87032100",
+                "87032190",
+                "87032200",
+                "87033000",
+                "87041000"
+              ],
+              "aliquotas": [
+                {
+                  "id": 1,
+                  "codigo": "87",
+                  "valor": "1.00"
+                },
+                {
+                  "id": 2,
+                  "codigo": "8703",
+                  "valor": "2.00"
+                },
+                {
+                  "id": 3,
+                  "codigo": "870321",
+                  "valor": "3.00"
+                }
+              ],
+              "excecoes": [
+                {
+                  "aliquota": 3,
+                  "codigo": "87032100"
+                },
+                {
+                  "aliquota": 2,
+                  "codigo": "87033"
+                },
+                {
+                  "aliquota": 1,
+                  "codigo": "8704"
+                }
+              ]
+            }
+          },
+          "passos": [
+            {
+              "id": "analise",
+              "descricao": "Toda alíquota candidata tem código que é prefixo do NCM informado. Se o código da exceção é prefixo do código da alíquota, também é prefixo do NCM informado, e a primeira exclusão já elimina a linha."
+            },
+            {
+              "id": "redundante",
+              "descricao": "Resultados idênticos com e sem a segunda exclusão para todos os NCM da tabela",
+              "op": "excecao_b_redundante",
+              "args": [],
+              "esperado": "verdadeiro"
+            }
+          ],
+          "resultados": [
+            {
+              "campo": "segunda_exclusao_redundante",
+              "passo": "redundante",
+              "valor": "verdadeiro"
+            }
+          ],
+          "resultado_esperado": "verdadeiro"
+        }
+      ]
+    }
+  ]
+}

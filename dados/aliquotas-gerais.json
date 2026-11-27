@@ -1,0 +1,88 @@
+{
+  "descricao": "Alíquotas gerais de CBS, IBS estadual e IBS municipal por ano, em pontos percentuais. Valores com situação OFICIAL estão fixados em lei; valores com situação PROJECAO seguem a metodologia descrita em premissas e não são alíquotas vigentes.",
+  "data_de_corte": "2026-11-26",
+  "premissas": {
+    "cbs_referencia": {
+      "valor": "11.3",
+      "fundamentacao": "Alíquota de referência da CBS para 2027 calculada pelo TCU (Acórdão 2933/2026), encaminhada ao Senado e ainda não fixada; mantida nos anos seguintes por falta de cálculo oficial posterior (LC 214/2025, arts. 353 a 359 e 366)."
+    },
+    "cbs_reducao_2027_2028": {
+      "valor": "0.1",
+      "fundamentacao": "LC 214/2025, art. 347: em 2027 e 2028 a alíquota da CBS é a fixada pelo ente reduzida em 0,1 ponto percentual."
+    },
+    "ibs_integral": {
+      "valor": "18.7",
+      "fundamentacao": "Parcela do IBS na alíquota-padrão estimada (Resolução CGIBS 14/2026, Anexo, Quadro 2: 17,7% da estimativa inicial da SERT atualizado pelo fator 27,91/26,5)."
+    },
+    "ibs_divisao": {
+      "icms_bilhoes": "863",
+      "iss_bilhoes": "155",
+      "estadual": "15.8528",
+      "municipal": "2.8472",
+      "fundamentacao": "Divisão do IBS integral pela participação do ICMS e do ISS na arrecadação de 2025 (Resolução CGIBS 14/2026, Anexo, Quadro 4, com dados do Siconfi), coerente com a calibração das alíquotas estaduais pela receita de referência dos Estados e das municipais pela dos Municípios (LC 214/2025, arts. 361 a 365). Arredondamento a 4 casas, empate para o par."
+    },
+    "ibs_transicao": {
+      "2029": "0.1",
+      "2030": "0.2",
+      "2031": "0.3",
+      "2032": "0.4",
+      "2033": "1",
+      "fundamentacao": "Fração da receita de referência de Estados e Municípios que o IBS passa a cobrir: 10% em 2029, 20% em 2030, 30% em 2031, 40% em 2032 e integral a partir de 2033 (LC 214/2025, arts. 361 a 365); de 2034 em diante valem as alíquotas de 2033 (art. 366)."
+    }
+  },
+  "fontes": {
+    "LC214": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "TCU2933": "https://legis.senado.gov.br/sdleg-getter/documento/download/78254ef4-18c0-4f7e-bc36-c86f32224be3",
+    "CGIBS14": "https://www.cgibs.gov.br/upload/arquivos/202607/31144942-resoluc-ao-cgibs-n-14-de-29-de-julho-de-2026-proposta-percentual-ibs-cgibs-2027.pdf"
+  },
+  "anos": [
+    {
+      "ano": 2026,
+      "cbs": { "valor": "0.9", "situacao": "OFICIAL", "fonte": "LC214", "fundamentacao": "LC 214/2025, art. 346" },
+      "ibsEstadual": { "valor": "0.1", "situacao": "OFICIAL", "fonte": "LC214", "fundamentacao": "LC 214/2025, art. 343" },
+      "ibsMunicipal": { "valor": "0", "situacao": "OFICIAL", "fonte": "LC214", "fundamentacao": "LC 214/2025, art. 343" }
+    },
+    {
+      "ano": 2027,
+      "cbs": { "valor": "11.2", "situacao": "PROJECAO", "fonte": "TCU2933", "fundamentacao": "Referência de 11,3% calculada pelo TCU, menos 0,1 p.p. (LC 214/2025, art. 347)" },
+      "ibsEstadual": { "valor": "0.05", "situacao": "OFICIAL", "fonte": "LC214", "fundamentacao": "LC 214/2025, art. 344" },
+      "ibsMunicipal": { "valor": "0.05", "situacao": "OFICIAL", "fonte": "LC214", "fundamentacao": "LC 214/2025, art. 344" }
+    },
+    {
+      "ano": 2028,
+      "cbs": { "valor": "11.2", "situacao": "PROJECAO", "fonte": "TCU2933", "fundamentacao": "Referência de 11,3% calculada pelo TCU para 2027, menos 0,1 p.p. (LC 214/2025, art. 347)" },
+      "ibsEstadual": { "valor": "0.05", "situacao": "OFICIAL", "fonte": "LC214", "fundamentacao": "LC 214/2025, art. 344" },
+      "ibsMunicipal": { "valor": "0.05", "situacao": "OFICIAL", "fonte": "LC214", "fundamentacao": "LC 214/2025, art. 344" }
+    },
+    {
+      "ano": 2029,
+      "cbs": { "valor": "11.3", "situacao": "PROJECAO", "fonte": "TCU2933", "fundamentacao": "Referência de 11,3% calculada pelo TCU para 2027" },
+      "ibsEstadual": { "valor": "1.5853", "situacao": "PROJECAO", "fonte": "CGIBS14", "fundamentacao": "10% de 15,8528% (LC 214/2025, art. 361)" },
+      "ibsMunicipal": { "valor": "0.2847", "situacao": "PROJECAO", "fonte": "CGIBS14", "fundamentacao": "10% de 2,8472% (LC 214/2025, art. 361)" }
+    },
+    {
+      "ano": 2030,
+      "cbs": { "valor": "11.3", "situacao": "PROJECAO", "fonte": "TCU2933", "fundamentacao": "Referência de 11,3% calculada pelo TCU para 2027" },
+      "ibsEstadual": { "valor": "3.1706", "situacao": "PROJECAO", "fonte": "CGIBS14", "fundamentacao": "20% de 15,8528% (LC 214/2025, art. 362)" },
+      "ibsMunicipal": { "valor": "0.5694", "situacao": "PROJECAO", "fonte": "CGIBS14", "fundamentacao": "20% de 2,8472% (LC 214/2025, art. 362)" }
+    },
+    {
+      "ano": 2031,
+      "cbs": { "valor": "11.3", "situacao": "PROJECAO", "fonte": "TCU2933", "fundamentacao": "Referência de 11,3% calculada pelo TCU para 2027" },
+      "ibsEstadual": { "valor": "4.7558", "situacao": "PROJECAO", "fonte": "CGIBS14", "fundamentacao": "30% de 15,8528% (LC 214/2025, art. 363)" },
+      "ibsMunicipal": { "valor": "0.8542", "situacao": "PROJECAO", "fonte": "CGIBS14", "fundamentacao": "30% de 2,8472% (LC 214/2025, art. 363)" }
+    },
+    {
+      "ano": 2032,
+      "cbs": { "valor": "11.3", "situacao": "PROJECAO", "fonte": "TCU2933", "fundamentacao": "Referência de 11,3% calculada pelo TCU para 2027" },
+      "ibsEstadual": { "valor": "6.3411", "situacao": "PROJECAO", "fonte": "CGIBS14", "fundamentacao": "40% de 15,8528% (LC 214/2025, art. 364)" },
+      "ibsMunicipal": { "valor": "1.1389", "situacao": "PROJECAO", "fonte": "CGIBS14", "fundamentacao": "40% de 2,8472% (LC 214/2025, art. 364)" }
+    },
+    {
+      "ano": 2033,
+      "cbs": { "valor": "11.3", "situacao": "PROJECAO", "fonte": "TCU2933", "fundamentacao": "Referência de 11,3% calculada pelo TCU para 2027" },
+      "ibsEstadual": { "valor": "15.8528", "situacao": "PROJECAO", "fonte": "CGIBS14", "fundamentacao": "Alíquota integral estimada (LC 214/2025, art. 365); vale também nos anos seguintes (art. 366)" },
+      "ibsMunicipal": { "valor": "2.8472", "situacao": "PROJECAO", "fonte": "CGIBS14", "fundamentacao": "Alíquota integral estimada (LC 214/2025, art. 365); vale também nos anos seguintes (art. 366)" }
+    }
+  ]
+}

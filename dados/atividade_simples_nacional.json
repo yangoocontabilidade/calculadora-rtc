@@ -1,0 +1,21 @@
+{
+  "procedencia": {"repositorioOficial":"https://github.com/ReceitaFederal/calculadora-rtc-regime-regular","versao":"1.6.1","commit":"150cccbe414d4a5edea703e4f7a424af5aa222c7","licenca":"MIT","tabelaOrigem":"ATIVIDADE_SIMPLES_NACIONAL","migracoesQueAlteram":["V0049"]},
+  "colunas": [{"nome":"ATSN_ID","tipoDeclarado":"INTEGER","decimal":false},{"nome":"ATSN_ORDEM","tipoDeclarado":"INTEGER","decimal":false},{"nome":"ATSN_DESCRICAO","tipoDeclarado":"TEXT","decimal":false},{"nome":"ATSN_ANEXO_SEM_FATOR_R","tipoDeclarado":"TEXT","decimal":false},{"nome":"ATSN_ANEXO_COM_FATOR_R","tipoDeclarado":"TEXT","decimal":false},{"nome":"ATSN_ROTULO","tipoDeclarado":"TEXT","decimal":false},{"nome":"ATSN_ROTULO_CURTO","tipoDeclarado":"TEXT","decimal":false},{"nome":"ATSN_CATIVSN","tipoDeclarado":"TEXT","decimal":false},{"nome":"ATSN_IN_NAO_TRIBUTAVEL","tipoDeclarado":"INTEGER","decimal":false},{"nome":"ATSN_INICIO_VIGENCIA","tipoDeclarado":"TEXT","decimal":false},{"nome":"ATSN_FIM_VIGENCIA","tipoDeclarado":"TEXT","decimal":false}],
+  "linhas": [
+    [1,1,"Revenda de mercadorias, venda de mercadorias industrializadas pelo contribuinte","I",null,"I","I","01",0,"2027-01-01",null],
+    [2,2,"Operações com os demais bens materiais, sem incidência de ICMS","I",null,"I, menos ICMS","I","02",0,"2027-01-01",null],
+    [3,3,"Venda de mercadorias industrializadas pelo contribuinte, com industrialização incentivada na Zona Franca de Manaus","II",null,"II","II","03",0,"2027-01-01",null],
+    [4,4,"Operações com os demais bens materiais, com industrialização incentivada na Zona Franca de Manaus, sem incidência de ICMS","II",null,"II, menos ICMS","II","04",0,"2027-01-01",null],
+    [5,5,"Prestação de serviços de transporte intermunicipal e interestadual de carga ou de passageiros autorizados no inciso VI do art. 17 da LC 123","III",null,"III, menos ISS, mais ICMS do I","III","05",0,"2027-01-01",null],
+    [6,6,"Prestação de serviços de comunicação","III",null,"III, menos ISS, mais ICMS do I","III","06",0,"2027-01-01",null],
+    [7,7,"Prestação de serviços, cessão de direitos, de uso ou de espaço com incidência do ISS, tributados exclusivamente pelo Anexo III","III",null,"III","III","07",0,"2027-01-01",null],
+    [8,8,"Prestação de serviços contábeis autorizados a pagar o ISS em valor fixo em guia do Município","III",null,"III, menos o ISS","III","08",0,"2027-01-01",null],
+    [9,9,"Prestação de serviços — Sujeitos ao Fator \"R\"","III","V","III ou V","III ou V","09",0,"2027-01-01",null],
+    [10,10,"Prestação de serviços de transporte municipal rodoviário, metroviário, ferroviário e aquaviário de passageiros relacionados no subitem 16.01 da lista anexa à LC 116/2003","III",null,"III","III","10",0,"2027-01-01",null],
+    [11,11,"Locação de bens móveis e operações com serviços, bens imateriais e direitos, inclusive com bens imóveis, sem incidência de ISS","III",null,"III, menos o ISS","III","11",0,"2027-01-01",null],
+    [12,12,"Prestação de serviços da área da construção civil relacionados nos subitens 7.02 e 7.05 da lista anexa à LC 116/2003","III",null,"III","III","12",0,"2027-01-01",null],
+    [13,13,"Prestação de serviços da área da construção civil relacionados nos subitens 7.02 e 7.05 da lista anexa à LC 116/2003","IV",null,"IV","IV","13",0,"2027-01-01",null],
+    [14,14,"Prestação de serviços","IV",null,"IV","IV","14",0,"2027-01-01",null],
+    [15,15,"Operações não Tributáveis",null,null,"Não tributável","Não tributável","90",1,"2027-01-01",null]
+  ]
+}

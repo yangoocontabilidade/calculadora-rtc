@@ -1,0 +1,192 @@
+/*
+ * Estrutura JSON do resultado do cálculo (ROC). Cada grupo lista seus campos na ordem em que o
+ * original os escreve, com a forma de serialização de cada um:
+ *
+ *   moeda, aliquota, quantidade  decimais formatados como texto
+ *   cst, classificacao, unidade  textos validados antes da escrita
+ *   texto, inteiro, booleano     escritos como estão
+ *   { grupo }, { lista }         subgrupo ou lista de subgrupos
+ *
+ * Campos nulos são omitidos, exceto os booleanos, que o original sempre escreve.
+ */
+
+const grupo = (nome) => ({ grupo: nome });
+const lista = (nome) => ({ lista: nome });
+
+export const GRUPOS = Object.freeze({
+  ROC: [['oper', grupo('OperacaoConsumo')], ['objetos', lista('Objeto')], ['total', grupo('ValoresTotais')]],
+  ObservabilidadeROC: [
+    ['oper', grupo('OperacaoConsumo')],
+    ['objetos', lista('ObservabilidadeItem')],
+    ['total', grupo('ValoresTotais')],
+  ],
+  OperacaoConsumo: [['gCompraGov', grupo('CompraGovernamental')]],
+  CompraGovernamental: [['tpEnteGov', 'inteiro'], ['pRedutor', 'aliquota'], ['tpOperGov', 'inteiro']],
+  Objeto: [['nObj', 'inteiro'], ['tribCalc', grupo('Tributos')], ['calculoSimulado', 'booleano']],
+  ObservabilidadeItem: [
+    ['nObj', 'inteiro'],
+    ['estadoItem', 'texto'],
+    ['tribCalc', grupo('Tributos')],
+    ['erros', lista('ErroDetalhe')],
+  ],
+  ErroDetalhe: [['type', 'texto'], ['title', 'texto'], ['code', 'texto'], ['pointer', 'texto'], ['detail', 'texto']],
+  Tributos: [['IS', grupo('ImpostoSeletivo')], ['IBSCBS', grupo('IBSCBS')]],
+  ImpostoSeletivo: [
+    ['CSTIS', 'cst'],
+    ['cClassTribIS', 'classificacao'],
+    ['vBCIS', 'moeda'],
+    ['pIS', 'aliquota'],
+    ['pISEspec', 'aliquota'],
+    ['adRemIS', 'aliquota'],
+    ['uTrib', 'unidade'],
+    ['qTrib', 'quantidade'],
+    ['vIS', 'moeda'],
+    ['memoriaCalculo', 'texto'],
+  ],
+  IBSCBS: [
+    ['CST', 'cst'],
+    ['cClassTrib', 'classificacao'],
+    ['indDoacao', 'inteiro'],
+    ['gIBSCBS', grupo('GrupoIBSCBS')],
+    ['gIBSCBSMono', grupo('Monofasia')],
+    ['gTransfCred', grupo('TransferenciaCredito')],
+    ['gAjusteCompet', grupo('AjusteCompetencia')],
+    ['gEstornoCred', grupo('EstornoCredito')],
+    ['gCredPresOper', grupo('CreditoPresumidoOperacao')],
+    ['gCredPresIBSZFM', grupo('CreditoPresumidoIBSZFM')],
+  ],
+  GrupoIBSCBS: [
+    ['vBC', 'moeda'],
+    ['gIBSUF', grupo('IBSUF')],
+    ['gIBSMun', grupo('IBSMun')],
+    ['vIBS', 'moeda'],
+    ['gCBS', grupo('CBS')],
+    ['gTribRegular', grupo('TributacaoRegular')],
+    ['gTribCompraGov', grupo('TributacaoCompraGovernamental')],
+  ],
+  IBSUF: [
+    ['pIBSUF', 'aliquota'],
+    ['gDif', grupo('Diferimento')],
+    ['gDevTrib', grupo('DevolucaoTributos')],
+    ['gRed', grupo('ReducaoAliquota')],
+    ['vIBSUF', 'moeda'],
+    ['memoriaCalculo', 'texto'],
+  ],
+  IBSMun: [
+    ['pIBSMun', 'aliquota'],
+    ['gDif', grupo('Diferimento')],
+    ['gDevTrib', grupo('DevolucaoTributos')],
+    ['gRed', grupo('ReducaoAliquota')],
+    ['vIBSMun', 'moeda'],
+    ['memoriaCalculo', 'texto'],
+  ],
+  CBS: [
+    ['pCBS', 'aliquota'],
+    ['gDif', grupo('Diferimento')],
+    ['gDevTrib', grupo('DevolucaoTributos')],
+    ['gRed', grupo('ReducaoAliquota')],
+    ['vCBS', 'moeda'],
+    ['memoriaCalculo', 'texto'],
+  ],
+  Diferimento: [['pDif', 'aliquota'], ['vDif', 'moeda']],
+  DevolucaoTributos: [['pDevTrib', 'aliquota'], ['vDevTrib', 'moeda']],
+  ReducaoAliquota: [['pRedAliq', 'aliquota'], ['pAliqEfet', 'aliquota']],
+  TributacaoRegular: [
+    ['CSTReg', 'cst'],
+    ['cClassTribReg', 'classificacao'],
+    ['pAliqEfetRegIBSUF', 'aliquota'],
+    ['vTribRegIBSUF', 'moeda'],
+    ['pAliqEfetRegIBSMun', 'aliquota'],
+    ['vTribRegIBSMun', 'moeda'],
+    ['pAliqEfetRegCBS', 'aliquota'],
+    ['vTribRegCBS', 'moeda'],
+  ],
+  TributacaoCompraGovernamental: [
+    ['pAliqIBSUF', 'aliquota'],
+    ['vTribIBSUF', 'moeda'],
+    ['pAliqIBSMun', 'aliquota'],
+    ['vTribIBSMun', 'moeda'],
+    ['pAliqCBS', 'aliquota'],
+    ['vTribCBS', 'moeda'],
+  ],
+  Monofasia: [
+    ['gMonoPadrao', grupo('MonofasiaPadrao')],
+    ['gMonoReten', grupo('MonofasiaRetencao')],
+    ['gMonoRet', grupo('MonofasiaRetidoAnteriormente')],
+    ['gMonoDif', grupo('MonofasiaDiferimento')],
+    ['vTotIBSMonoItem', 'moeda'],
+    ['vTotCBSMonoItem', 'moeda'],
+  ],
+  MonofasiaPadrao: [
+    ['qBCMono', 'quantidade'],
+    ['adRemIBS', 'aliquota'],
+    ['adRemCBS', 'aliquota'],
+    ['vIBSMono', 'moeda'],
+    ['vCBSMono', 'moeda'],
+  ],
+  MonofasiaRetencao: [
+    ['qBCMonoReten', 'quantidade'],
+    ['adRemIBSReten', 'aliquota'],
+    ['vIBSMonoReten', 'moeda'],
+    ['adRemCBSReten', 'aliquota'],
+    ['vCBSMonoReten', 'moeda'],
+  ],
+  MonofasiaRetidoAnteriormente: [
+    ['qBCMonoRet', 'quantidade'],
+    ['adRemIBSRet', 'aliquota'],
+    ['vIBSMonoRet', 'moeda'],
+    ['adRemCBSRet', 'aliquota'],
+    ['vCBSMonoRet', 'moeda'],
+  ],
+  MonofasiaDiferimento: [
+    ['pDifIBS', 'aliquota'],
+    ['vIBSMonoDif', 'moeda'],
+    ['pDifCBS', 'aliquota'],
+    ['vCBSMonoDif', 'moeda'],
+  ],
+  TransferenciaCredito: [['vIBS', 'moeda'], ['vCBS', 'moeda']],
+  AjusteCompetencia: [['competApur', 'texto'], ['vIBS', 'moeda'], ['vCBS', 'moeda']],
+  EstornoCredito: [['vIBSEstCred', 'moeda'], ['vCBSEstCred', 'moeda']],
+  CreditoPresumidoOperacao: [
+    ['vBCCredPres', 'moeda'],
+    ['cCredPres', 'inteiro'],
+    ['gIBSCredPres', grupo('IBSCBSCreditoPresumido')],
+    ['gCBSCredPres', grupo('IBSCBSCreditoPresumido')],
+  ],
+  IBSCBSCreditoPresumido: [['pCredPres', 'aliquota'], ['vCredPres', 'moeda'], ['vCredPresCondSus', 'moeda']],
+  CreditoPresumidoIBSZFM: [['competApur', 'texto'], ['tpCredPresIBSZFM', 'inteiro'], ['vCredPresIBSZFM', 'moeda']],
+  ValoresTotais: [['tribCalc', grupo('TributosTotais')]],
+  TributosTotais: [['ISTot', grupo('ImpostoSeletivoTotal')], ['IBSCBSTot', grupo('IBSCBSTotal')]],
+  ImpostoSeletivoTotal: [['vIS', 'moeda']],
+  IBSCBSTotal: [
+    ['vBCIBSCBS', 'moeda'],
+    ['gIBS', grupo('IBSTotal')],
+    ['gCBS', grupo('CBSTotal')],
+    ['gMono', grupo('MonofasiaTotal')],
+    ['gEstornoCred', grupo('EstornoCredito')],
+  ],
+  IBSTotal: [
+    ['gIBSUF', grupo('IBSUFTotal')],
+    ['gIBSMun', grupo('IBSMunTotal')],
+    ['vIBS', 'moeda'],
+    ['vCredPres', 'moeda'],
+    ['vCredPresCondSus', 'moeda'],
+  ],
+  IBSUFTotal: [['vDif', 'moeda'], ['vDevTrib', 'moeda'], ['vIBSUF', 'moeda']],
+  IBSMunTotal: [['vDif', 'moeda'], ['vDevTrib', 'moeda'], ['vIBSMun', 'moeda']],
+  CBSTotal: [
+    ['vDif', 'moeda'],
+    ['vDevTrib', 'moeda'],
+    ['vCBS', 'moeda'],
+    ['vCredPres', 'moeda'],
+    ['vCredPresCondSus', 'moeda'],
+  ],
+  MonofasiaTotal: [
+    ['vIBSMono', 'moeda'],
+    ['vCBSMono', 'moeda'],
+    ['vIBSMonoReten', 'moeda'],
+    ['vCBSMonoReten', 'moeda'],
+    ['vIBSMonoRet', 'moeda'],
+    ['vCBSMonoRet', 'moeda'],
+  ],
+});

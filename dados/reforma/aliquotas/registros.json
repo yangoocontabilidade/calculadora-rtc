@@ -1,0 +1,770 @@
+[
+  {
+    "id": "CBS-2026",
+    "grupo": "aliquotas",
+    "tributo": "CBS",
+    "tipo": "nominal_transicao",
+    "valor": "0.9",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "art. 346 e art. 348",
+    "publicacao": "2025-01-16",
+    "inicio": "2026-01-01",
+    "fim": "2026-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Regime regular; dispensa de recolhimento condicionada, exclusões e regimes do art. 348.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "IBS_ESTADUAL-2026",
+    "grupo": "aliquotas",
+    "tributo": "IBS_ESTADUAL",
+    "tipo": "nominal_transicao",
+    "valor": "0.1",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "art. 343 e art. 348",
+    "publicacao": "2025-01-16",
+    "inicio": "2026-01-01",
+    "fim": "2026-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Regime regular; dispensa de recolhimento condicionada, exclusões e regimes do art. 348.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "IBS_MUNICIPAL-2026",
+    "grupo": "aliquotas",
+    "tributo": "IBS_MUNICIPAL",
+    "tipo": "nominal_transicao",
+    "valor": "0",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "art. 343 e art. 348",
+    "publicacao": "2025-01-16",
+    "inicio": "2026-01-01",
+    "fim": "2026-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Regime regular; dispensa de recolhimento condicionada, exclusões e regimes do art. 348.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "IBS_ESTADUAL-2027",
+    "grupo": "aliquotas",
+    "tributo": "IBS_ESTADUAL",
+    "tipo": "nominal_transicao",
+    "valor": "0.05",
+    "unidade": "percentual",
+    "status": "OFICIAL_FUTURA",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "art. 344",
+    "publicacao": "2025-01-16",
+    "inicio": "2027-01-01",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Regra geral de transição; observar parágrafo único.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "IBS_MUNICIPAL-2027",
+    "grupo": "aliquotas",
+    "tributo": "IBS_MUNICIPAL",
+    "tipo": "nominal_transicao",
+    "valor": "0.05",
+    "unidade": "percentual",
+    "status": "OFICIAL_FUTURA",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "art. 344",
+    "publicacao": "2025-01-16",
+    "inicio": "2027-01-01",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Regra geral de transição; observar parágrafo único.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "CBS-2027-AJUSTE",
+    "grupo": "aliquotas",
+    "tributo": "CBS",
+    "tipo": "ajuste_transicao",
+    "valor": "-0.1",
+    "unidade": "ponto_percentual",
+    "status": "OFICIAL_FUTURA",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "art. 347",
+    "publicacao": "2025-01-16",
+    "inicio": "2027-01-01",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Exceto combustíveis arts. 172–180; redução proporcional nos regimes diferenciados.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "IBS_ESTADUAL-2028",
+    "grupo": "aliquotas",
+    "tributo": "IBS_ESTADUAL",
+    "tipo": "nominal_transicao",
+    "valor": "0.05",
+    "unidade": "percentual",
+    "status": "OFICIAL_FUTURA",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "art. 344",
+    "publicacao": "2025-01-16",
+    "inicio": "2028-01-01",
+    "fim": "2028-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Regra geral de transição; observar parágrafo único.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "IBS_MUNICIPAL-2028",
+    "grupo": "aliquotas",
+    "tributo": "IBS_MUNICIPAL",
+    "tipo": "nominal_transicao",
+    "valor": "0.05",
+    "unidade": "percentual",
+    "status": "OFICIAL_FUTURA",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "art. 344",
+    "publicacao": "2025-01-16",
+    "inicio": "2028-01-01",
+    "fim": "2028-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Regra geral de transição; observar parágrafo único.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "CBS-2028-AJUSTE",
+    "grupo": "aliquotas",
+    "tributo": "CBS",
+    "tipo": "ajuste_transicao",
+    "valor": "-0.1",
+    "unidade": "ponto_percentual",
+    "status": "OFICIAL_FUTURA",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "art. 347",
+    "publicacao": "2025-01-16",
+    "inicio": "2028-01-01",
+    "fim": "2028-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Exceto combustíveis arts. 172–180; redução proporcional nos regimes diferenciados.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "CBS-2027-PENDENTE",
+    "grupo": "aliquotas",
+    "tributo": "CBS",
+    "tipo": "referencia_ou_padrao",
+    "valor": null,
+    "unidade": "percentual",
+    "status": "PENDENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "arts. 14, 15, 349 e seguintes",
+    "publicacao": "2025-01-16",
+    "inicio": "2027-01-01",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Não determinada nesta edição. Para 2034/35 observar disciplina específica da LC. Não significa alíquota zero.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "CBS-2028-PENDENTE",
+    "grupo": "aliquotas",
+    "tributo": "CBS",
+    "tipo": "referencia_ou_padrao",
+    "valor": null,
+    "unidade": "percentual",
+    "status": "PENDENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "arts. 14, 15, 349 e seguintes",
+    "publicacao": "2025-01-16",
+    "inicio": "2028-01-01",
+    "fim": "2028-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Não determinada nesta edição. Para 2034/35 observar disciplina específica da LC. Não significa alíquota zero.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "CBS-2029-PENDENTE",
+    "grupo": "aliquotas",
+    "tributo": "CBS",
+    "tipo": "referencia_ou_padrao",
+    "valor": null,
+    "unidade": "percentual",
+    "status": "PENDENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "arts. 14, 15, 349 e seguintes",
+    "publicacao": "2025-01-16",
+    "inicio": "2029-01-01",
+    "fim": "2029-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Não determinada nesta edição. Para 2034/35 observar disciplina específica da LC. Não significa alíquota zero.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "IBS_ESTADUAL-2029-PENDENTE",
+    "grupo": "aliquotas",
+    "tributo": "IBS_ESTADUAL",
+    "tipo": "referencia_ou_padrao",
+    "valor": null,
+    "unidade": "percentual",
+    "status": "PENDENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "arts. 14, 15, 349 e seguintes",
+    "publicacao": "2025-01-16",
+    "inicio": "2029-01-01",
+    "fim": "2029-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Não determinada nesta edição. Para 2034/35 observar disciplina específica da LC. Não significa alíquota zero.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "IBS_MUNICIPAL-2029-PENDENTE",
+    "grupo": "aliquotas",
+    "tributo": "IBS_MUNICIPAL",
+    "tipo": "referencia_ou_padrao",
+    "valor": null,
+    "unidade": "percentual",
+    "status": "PENDENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "arts. 14, 15, 349 e seguintes",
+    "publicacao": "2025-01-16",
+    "inicio": "2029-01-01",
+    "fim": "2029-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Não determinada nesta edição. Para 2034/35 observar disciplina específica da LC. Não significa alíquota zero.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "CBS-2030-PENDENTE",
+    "grupo": "aliquotas",
+    "tributo": "CBS",
+    "tipo": "referencia_ou_padrao",
+    "valor": null,
+    "unidade": "percentual",
+    "status": "PENDENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "arts. 14, 15, 349 e seguintes",
+    "publicacao": "2025-01-16",
+    "inicio": "2030-01-01",
+    "fim": "2030-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Não determinada nesta edição. Para 2034/35 observar disciplina específica da LC. Não significa alíquota zero.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "IBS_ESTADUAL-2030-PENDENTE",
+    "grupo": "aliquotas",
+    "tributo": "IBS_ESTADUAL",
+    "tipo": "referencia_ou_padrao",
+    "valor": null,
+    "unidade": "percentual",
+    "status": "PENDENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "arts. 14, 15, 349 e seguintes",
+    "publicacao": "2025-01-16",
+    "inicio": "2030-01-01",
+    "fim": "2030-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Não determinada nesta edição. Para 2034/35 observar disciplina específica da LC. Não significa alíquota zero.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "IBS_MUNICIPAL-2030-PENDENTE",
+    "grupo": "aliquotas",
+    "tributo": "IBS_MUNICIPAL",
+    "tipo": "referencia_ou_padrao",
+    "valor": null,
+    "unidade": "percentual",
+    "status": "PENDENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "arts. 14, 15, 349 e seguintes",
+    "publicacao": "2025-01-16",
+    "inicio": "2030-01-01",
+    "fim": "2030-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Não determinada nesta edição. Para 2034/35 observar disciplina específica da LC. Não significa alíquota zero.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "CBS-2031-PENDENTE",
+    "grupo": "aliquotas",
+    "tributo": "CBS",
+    "tipo": "referencia_ou_padrao",
+    "valor": null,
+    "unidade": "percentual",
+    "status": "PENDENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "arts. 14, 15, 349 e seguintes",
+    "publicacao": "2025-01-16",
+    "inicio": "2031-01-01",
+    "fim": "2031-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Não determinada nesta edição. Para 2034/35 observar disciplina específica da LC. Não significa alíquota zero.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "IBS_ESTADUAL-2031-PENDENTE",
+    "grupo": "aliquotas",
+    "tributo": "IBS_ESTADUAL",
+    "tipo": "referencia_ou_padrao",
+    "valor": null,
+    "unidade": "percentual",
+    "status": "PENDENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "arts. 14, 15, 349 e seguintes",
+    "publicacao": "2025-01-16",
+    "inicio": "2031-01-01",
+    "fim": "2031-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Não determinada nesta edição. Para 2034/35 observar disciplina específica da LC. Não significa alíquota zero.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "IBS_MUNICIPAL-2031-PENDENTE",
+    "grupo": "aliquotas",
+    "tributo": "IBS_MUNICIPAL",
+    "tipo": "referencia_ou_padrao",
+    "valor": null,
+    "unidade": "percentual",
+    "status": "PENDENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "arts. 14, 15, 349 e seguintes",
+    "publicacao": "2025-01-16",
+    "inicio": "2031-01-01",
+    "fim": "2031-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Não determinada nesta edição. Para 2034/35 observar disciplina específica da LC. Não significa alíquota zero.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "CBS-2032-PENDENTE",
+    "grupo": "aliquotas",
+    "tributo": "CBS",
+    "tipo": "referencia_ou_padrao",
+    "valor": null,
+    "unidade": "percentual",
+    "status": "PENDENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "arts. 14, 15, 349 e seguintes",
+    "publicacao": "2025-01-16",
+    "inicio": "2032-01-01",
+    "fim": "2032-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Não determinada nesta edição. Para 2034/35 observar disciplina específica da LC. Não significa alíquota zero.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "IBS_ESTADUAL-2032-PENDENTE",
+    "grupo": "aliquotas",
+    "tributo": "IBS_ESTADUAL",
+    "tipo": "referencia_ou_padrao",
+    "valor": null,
+    "unidade": "percentual",
+    "status": "PENDENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "arts. 14, 15, 349 e seguintes",
+    "publicacao": "2025-01-16",
+    "inicio": "2032-01-01",
+    "fim": "2032-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Não determinada nesta edição. Para 2034/35 observar disciplina específica da LC. Não significa alíquota zero.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "IBS_MUNICIPAL-2032-PENDENTE",
+    "grupo": "aliquotas",
+    "tributo": "IBS_MUNICIPAL",
+    "tipo": "referencia_ou_padrao",
+    "valor": null,
+    "unidade": "percentual",
+    "status": "PENDENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "arts. 14, 15, 349 e seguintes",
+    "publicacao": "2025-01-16",
+    "inicio": "2032-01-01",
+    "fim": "2032-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Não determinada nesta edição. Para 2034/35 observar disciplina específica da LC. Não significa alíquota zero.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "CBS-2033-PENDENTE",
+    "grupo": "aliquotas",
+    "tributo": "CBS",
+    "tipo": "referencia_ou_padrao",
+    "valor": null,
+    "unidade": "percentual",
+    "status": "PENDENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "arts. 14, 15, 349 e seguintes",
+    "publicacao": "2025-01-16",
+    "inicio": "2033-01-01",
+    "fim": "2033-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Não determinada nesta edição. Para 2034/35 observar disciplina específica da LC. Não significa alíquota zero.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "IBS_ESTADUAL-2033-PENDENTE",
+    "grupo": "aliquotas",
+    "tributo": "IBS_ESTADUAL",
+    "tipo": "referencia_ou_padrao",
+    "valor": null,
+    "unidade": "percentual",
+    "status": "PENDENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "arts. 14, 15, 349 e seguintes",
+    "publicacao": "2025-01-16",
+    "inicio": "2033-01-01",
+    "fim": "2033-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Não determinada nesta edição. Para 2034/35 observar disciplina específica da LC. Não significa alíquota zero.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "IBS_MUNICIPAL-2033-PENDENTE",
+    "grupo": "aliquotas",
+    "tributo": "IBS_MUNICIPAL",
+    "tipo": "referencia_ou_padrao",
+    "valor": null,
+    "unidade": "percentual",
+    "status": "PENDENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "arts. 14, 15, 349 e seguintes",
+    "publicacao": "2025-01-16",
+    "inicio": "2033-01-01",
+    "fim": "2033-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Não determinada nesta edição. Para 2034/35 observar disciplina específica da LC. Não significa alíquota zero.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "CBS-2034-PENDENTE",
+    "grupo": "aliquotas",
+    "tributo": "CBS",
+    "tipo": "referencia_ou_padrao",
+    "valor": null,
+    "unidade": "percentual",
+    "status": "PENDENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "arts. 14, 15, 349 e seguintes",
+    "publicacao": "2025-01-16",
+    "inicio": "2034-01-01",
+    "fim": "2034-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Não determinada nesta edição. Para 2034/35 observar disciplina específica da LC. Não significa alíquota zero.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "IBS_ESTADUAL-2034-PENDENTE",
+    "grupo": "aliquotas",
+    "tributo": "IBS_ESTADUAL",
+    "tipo": "referencia_ou_padrao",
+    "valor": null,
+    "unidade": "percentual",
+    "status": "PENDENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "arts. 14, 15, 349 e seguintes",
+    "publicacao": "2025-01-16",
+    "inicio": "2034-01-01",
+    "fim": "2034-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Não determinada nesta edição. Para 2034/35 observar disciplina específica da LC. Não significa alíquota zero.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "IBS_MUNICIPAL-2034-PENDENTE",
+    "grupo": "aliquotas",
+    "tributo": "IBS_MUNICIPAL",
+    "tipo": "referencia_ou_padrao",
+    "valor": null,
+    "unidade": "percentual",
+    "status": "PENDENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "arts. 14, 15, 349 e seguintes",
+    "publicacao": "2025-01-16",
+    "inicio": "2034-01-01",
+    "fim": "2034-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Não determinada nesta edição. Para 2034/35 observar disciplina específica da LC. Não significa alíquota zero.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "CBS-2035-PENDENTE",
+    "grupo": "aliquotas",
+    "tributo": "CBS",
+    "tipo": "referencia_ou_padrao",
+    "valor": null,
+    "unidade": "percentual",
+    "status": "PENDENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "arts. 14, 15, 349 e seguintes",
+    "publicacao": "2025-01-16",
+    "inicio": "2035-01-01",
+    "fim": "2035-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Não determinada nesta edição. Para 2034/35 observar disciplina específica da LC. Não significa alíquota zero.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "IBS_ESTADUAL-2035-PENDENTE",
+    "grupo": "aliquotas",
+    "tributo": "IBS_ESTADUAL",
+    "tipo": "referencia_ou_padrao",
+    "valor": null,
+    "unidade": "percentual",
+    "status": "PENDENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "arts. 14, 15, 349 e seguintes",
+    "publicacao": "2025-01-16",
+    "inicio": "2035-01-01",
+    "fim": "2035-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Não determinada nesta edição. Para 2034/35 observar disciplina específica da LC. Não significa alíquota zero.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "IBS_MUNICIPAL-2035-PENDENTE",
+    "grupo": "aliquotas",
+    "tributo": "IBS_MUNICIPAL",
+    "tipo": "referencia_ou_padrao",
+    "valor": null,
+    "unidade": "percentual",
+    "status": "PENDENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "arts. 14, 15, 349 e seguintes",
+    "publicacao": "2025-01-16",
+    "inicio": "2035-01-01",
+    "fim": "2035-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Não determinada nesta edição. Para 2034/35 observar disciplina específica da LC. Não significa alíquota zero.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  }
+]

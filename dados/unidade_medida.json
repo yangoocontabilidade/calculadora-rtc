@@ -1,0 +1,11 @@
+{
+  "procedencia": {"repositorioOficial":"https://github.com/ReceitaFederal/calculadora-rtc-regime-regular","versao":"1.6.1","commit":"150cccbe414d4a5edea703e4f7a424af5aa222c7","licenca":"MIT","tabelaOrigem":"UNIDADE_MEDIDA","migracoesQueAlteram":["B0001"]},
+  "colunas": [{"nome":"UNMD_ID","tipoDeclarado":"INTEGER","decimal":false},{"nome":"UNMD_SIGLA","tipoDeclarado":"TEXT","decimal":false},{"nome":"UNMD_NOME","tipoDeclarado":"TEXT","decimal":false},{"nome":"UNMD_DESCRICAO","tipoDeclarado":"TEXT","decimal":false},{"nome":"UNMD_INICIO_VIGENCIA","tipoDeclarado":"TEXT","decimal":false},{"nome":"UNMD_FIM_VIGENCIA","tipoDeclarado":"TEXT","decimal":false}],
+  "linhas": [
+    [1,"UN","Unidade","Unidade","2026-01-01",null],
+    [2,"VN","Vintena","Vintena de cigarro","2026-01-01",null],
+    [3,"M3","Metro cúbico","Metro cúbico","2026-01-01",null],
+    [4,"KG","Quilograma","Quilograma","2026-01-01",null],
+    [5,"LT","Litro","Litro","2026-01-01",null]
+  ]
+}

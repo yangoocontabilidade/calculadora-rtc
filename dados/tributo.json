@@ -1,0 +1,10 @@
+{
+  "procedencia": {"repositorioOficial":"https://github.com/ReceitaFederal/calculadora-rtc-regime-regular","versao":"1.6.1","commit":"150cccbe414d4a5edea703e4f7a424af5aa222c7","licenca":"MIT","tabelaOrigem":"TRIBUTO","migracoesQueAlteram":["B0001"]},
+  "colunas": [{"nome":"TBTO_ID","tipoDeclarado":"INTEGER","decimal":false},{"nome":"TBTO_NOME","tipoDeclarado":"TEXT","decimal":false},{"nome":"TBTO_SIGLA","tipoDeclarado":"TEXT","decimal":false},{"nome":"TBTO_ENTE_FEDERATIVO","tipoDeclarado":"TEXT","decimal":false},{"nome":"TBTO_INICIO_VIGENCIA","tipoDeclarado":"TEXT","decimal":false},{"nome":"TBTO_FIM_VIGENCIA","tipoDeclarado":"TEXT","decimal":false}],
+  "linhas": [
+    [1,"Imposto Seletivo","IS","UNIÃO","2027-01-01",null],
+    [2,"Contribuição Social sobre Bens e Serviços","CBS","UNIÃO","2026-01-01",null],
+    [3,"Imposto sobre Bens e Serviços","IBSUF","ESTADO","2026-01-01",null],
+    [4,"Imposto sobre Bens e Serviços","IBSMun","MUNICÍPIO","2026-01-01",null]
+  ]
+}

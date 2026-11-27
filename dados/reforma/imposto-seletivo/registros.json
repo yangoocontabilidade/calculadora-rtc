@@ -1,0 +1,2346 @@
+[
+  {
+    "id": "IS-acucaradas",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ad_valorem",
+    "valor": "2.6",
+    "unidade": "percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo IV",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Bebidas açucaradas; sujeito a conversão da MP e atos supervenientes; não aplicar só pelo prefixo.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "ncm_prefixos": [
+      "22021000"
+    ],
+    "aliquota_inicial": "2.6",
+    "fator_conversao": "1.00",
+    "ad_rem": null,
+    "unidade_ad_rem": null
+  },
+  {
+    "id": "IS-cerveja",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ad_valorem",
+    "valor": "4.2",
+    "unidade": "percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo IV",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Cerveja de malte; sujeito a conversão da MP e atos supervenientes; não aplicar só pelo prefixo.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "ncm_prefixos": [
+      "2203"
+    ],
+    "aliquota_inicial": "3.9",
+    "fator_conversao": "1.07",
+    "ad_rem": null,
+    "unidade_ad_rem": null
+  },
+  {
+    "id": "IS-vinhos-e-fermentadas",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ad_valorem",
+    "valor": "8.0",
+    "unidade": "percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo IV",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Exceto vinhos especiais e 22060090 com teor >14%; sujeito a conversão da MP e atos supervenientes; não aplicar só pelo prefixo.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "ncm_prefixos": [
+      "2204",
+      "2206"
+    ],
+    "aliquota_inicial": "6.5",
+    "fator_conversao": "1.23",
+    "ad_rem": null,
+    "unidade_ad_rem": null
+  },
+  {
+    "id": "IS-vermutes",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ad_valorem",
+    "valor": "12.0",
+    "unidade": "percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo IV",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Vermutes e outras bebidas alcoólicas da posição; sujeito a conversão da MP e atos supervenientes; não aplicar só pelo prefixo.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "ncm_prefixos": [
+      "2205"
+    ],
+    "aliquota_inicial": "9.75",
+    "fator_conversao": "1.23",
+    "ad_rem": null,
+    "unidade_ad_rem": null
+  },
+  {
+    "id": "IS-vinhos-especiais",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ad_valorem",
+    "valor": "16.0",
+    "unidade": "percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo IV",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Somente madeira, porto e xerez; sujeito a conversão da MP e atos supervenientes; não aplicar só pelo prefixo.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "ncm_prefixos": [
+      "22042100",
+      "22042211",
+      "22042219",
+      "22042910"
+    ],
+    "aliquota_inicial": "13",
+    "fator_conversao": "1.23",
+    "ad_rem": null,
+    "unidade_ad_rem": null
+  },
+  {
+    "id": "IS-fermentadas-fortes",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ad_valorem",
+    "valor": "16.0",
+    "unidade": "percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo IV",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Teor alcoólico >14%; sujeito a conversão da MP e atos supervenientes; não aplicar só pelo prefixo.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "ncm_prefixos": [
+      "22060090"
+    ],
+    "aliquota_inicial": "13",
+    "fator_conversao": "1.23",
+    "ad_rem": null,
+    "unidade_ad_rem": null
+  },
+  {
+    "id": "IS-refrescantes",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ad_valorem",
+    "valor": "16.0",
+    "unidade": "percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo IV",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Teor alcoólico <8%; sujeito a conversão da MP e atos supervenientes; não aplicar só pelo prefixo.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "ncm_prefixos": [
+      "22089000"
+    ],
+    "aliquota_inicial": "13",
+    "fator_conversao": "1.23",
+    "ad_rem": null,
+    "unidade_ad_rem": null
+  },
+  {
+    "id": "IS-rum-cana",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ad_valorem",
+    "valor": "20.0",
+    "unidade": "percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo IV",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Destilados de cana, exceto melaço; sujeito a conversão da MP e atos supervenientes; não aplicar só pelo prefixo.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "ncm_prefixos": [
+      "22084000"
+    ],
+    "aliquota_inicial": "16.25",
+    "fator_conversao": "1.23",
+    "ad_rem": null,
+    "unidade_ad_rem": null
+  },
+  {
+    "id": "IS-destilados-demais",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ad_valorem",
+    "valor": "24.0",
+    "unidade": "percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo IV",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Exceto categorias especiais; inclui melaço; sujeito a conversão da MP e atos supervenientes; não aplicar só pelo prefixo.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "ncm_prefixos": [
+      "2208"
+    ],
+    "aliquota_inicial": "19.5",
+    "fator_conversao": "1.23",
+    "ad_rem": null,
+    "unidade_ad_rem": null
+  },
+  {
+    "id": "IS-cigarros",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ad_valorem",
+    "valor": "66.7",
+    "unidade": "percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo IV",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "24022000 exceto Ex01; 24021000 apenas Ex01; R$ por vintena; sujeito a conversão da MP e atos supervenientes; não aplicar só pelo prefixo.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "ncm_prefixos": [
+      "24022000",
+      "24021000"
+    ],
+    "aliquota_inicial": "66.7",
+    "fator_conversao": "1.00",
+    "ad_rem": "3.50",
+    "unidade_ad_rem": "BRL/vintena"
+  },
+  {
+    "id": "IS-fumigenos-demais",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ad_valorem",
+    "valor": "37.5",
+    "unidade": "percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo IV",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Exceto cigarros/cigarrilhas do art. 3 §1 II; sujeito a conversão da MP e atos supervenientes; não aplicar só pelo prefixo.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "ncm_prefixos": [
+      "2401",
+      "2402",
+      "2403",
+      "2404"
+    ],
+    "aliquota_inicial": "30.0",
+    "fator_conversao": "1.25",
+    "ad_rem": null,
+    "unidade_ad_rem": null
+  },
+  {
+    "id": "IS-aeronaves",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ad_valorem",
+    "valor": "6.8",
+    "unidade": "percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo V",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Exceto 88026000; observar art. 4 e 5; sujeito a conversão da MP e atos supervenientes; não aplicar só pelo prefixo.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "ncm_prefixos": [
+      "8802"
+    ],
+    "aliquota_inicial": "6.5",
+    "fator_conversao": "1.04",
+    "ad_rem": null,
+    "unidade_ad_rem": null
+  },
+  {
+    "id": "IS-barcos-motor",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ad_valorem",
+    "valor": "12.0",
+    "unidade": "percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo V",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Subposição 8903.3; sujeito a conversão da MP e atos supervenientes; não aplicar só pelo prefixo.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "ncm_prefixos": [
+      "89033"
+    ],
+    "aliquota_inicial": "10.0",
+    "fator_conversao": "1.20",
+    "ad_rem": null,
+    "unidade_ad_rem": null
+  },
+  {
+    "id": "IS-embarcacoes-demais",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ad_valorem",
+    "valor": "7.8",
+    "unidade": "percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo V",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Recreio/esporte a motor; exceto subposição 8903.3; sujeito a conversão da MP e atos supervenientes; não aplicar só pelo prefixo.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "ncm_prefixos": [
+      "8903"
+    ],
+    "aliquota_inicial": "6.5",
+    "fator_conversao": "1.20",
+    "ad_rem": null,
+    "unidade_ad_rem": null
+  },
+  {
+    "id": "IS-PROGNOSTICOS",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ad_valorem",
+    "valor": "0.5",
+    "unidade": "percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399",
+    "url": "https://legis.senado.leg.br/norma/44331919/publicacao/44333087",
+    "fundamentacao": "art. 7",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Concursos de prognósticos art. 244 LC 214.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "IS-MINERAIS",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ad_valorem",
+    "valor": "0",
+    "unidade": "percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399",
+    "url": "https://legis.senado.leg.br/norma/44331919/publicacao/44333087",
+    "fundamentacao": "art. 6, III, a, 3",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Bens minerais extraídos; observar disposições da MP e alterações.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "IS-VEIC-8703",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "aliquota_base",
+    "valor": "6.3",
+    "unidade": "percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexos I, II, III e V",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Somar ajustes de critérios e multiplicar fator 1.21; observar não incidência, alíquota zero e demais condições.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "ncm_prefixos": [
+      "8703"
+    ],
+    "fator_conversao": "1.21"
+  },
+  {
+    "id": "IS-VEIC-utilitarios",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "aliquota_base",
+    "valor": "3.9",
+    "unidade": "percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexos I, II, III e V",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Somar ajustes de critérios e multiplicar fator 1.21; observar não incidência, alíquota zero e demais condições.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "ncm_prefixos": [
+      "870421",
+      "870431",
+      "87044100",
+      "87045100",
+      "87046000",
+      "87049000"
+    ],
+    "fator_conversao": "1.21"
+  },
+  {
+    "id": "IS-IMPORT-veiculos_embarcacoes_aeronaves",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "fator_ajuste_importacao",
+    "valor": "1.17",
+    "unidade": "fator",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399",
+    "url": "https://legis.senado.leg.br/norma/44331919/publicacao/44333087",
+    "fundamentacao": "art. 8 §1",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Quando aplicável à base aduaneira + II; pode ser reduzido por ato; verificar exceções.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "IS-IMPORT-bebidas",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "fator_ajuste_importacao",
+    "valor": "1.45",
+    "unidade": "fator",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399",
+    "url": "https://legis.senado.leg.br/norma/44331919/publicacao/44333087",
+    "fundamentacao": "art. 8 §1",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Quando aplicável à base aduaneira + II; pode ser reduzido por ato; verificar exceções.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "IS-IMPORT-demais",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "fator_ajuste_importacao",
+    "valor": "1.00",
+    "unidade": "fator",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399",
+    "url": "https://legis.senado.leg.br/norma/44331919/publicacao/44333087",
+    "fundamentacao": "art. 8 §1",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Quando aplicável à base aduaneira + II; pode ser reduzido por ato; verificar exceções.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "IS-PROD-50000",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "reducao_pequeno_produtor",
+    "valor": "40",
+    "unidade": "percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo VI",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Faixas de produção acumulada em litros de álcool no ano anterior; observar art. 6 e definição de pequeno produtor.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "limite_superior_litros": 50000
+  },
+  {
+    "id": "IS-PROD-125000",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "reducao_pequeno_produtor",
+    "valor": "20",
+    "unidade": "percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo VI",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Faixas de produção acumulada em litros de álcool no ano anterior; observar art. 6 e definição de pequeno produtor.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "limite_superior_litros": 125000
+  },
+  {
+    "id": "IS-PROD-250000",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "reducao_pequeno_produtor",
+    "valor": "10",
+    "unidade": "percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo VI",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Faixas de produção acumulada em litros de álcool no ano anterior; observar art. 6 e definição de pequeno produtor.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "limite_superior_litros": 250000
+  },
+  {
+    "id": "IS-8703-energia-eletrico",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "-2",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo II, critério 1",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Categoria 8703",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "energia",
+    "opcao": "eletrico"
+  },
+  {
+    "id": "IS-8703-energia-hibrido_recarregavel_flex_etanol",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "-2",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo II, critério 1",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Categoria 8703",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "energia",
+    "opcao": "hibrido_recarregavel_flex_etanol"
+  },
+  {
+    "id": "IS-8703-energia-hibrido_completo_flex_etanol",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "-1.5",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo II, critério 1",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Categoria 8703",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "energia",
+    "opcao": "hibrido_completo_flex_etanol"
+  },
+  {
+    "id": "IS-8703-energia-hibrido_leve_flex_etanol",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "-1",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo II, critério 1",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Categoria 8703",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "energia",
+    "opcao": "hibrido_leve_flex_etanol"
+  },
+  {
+    "id": "IS-8703-energia-etanol",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "-0.5",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo II, critério 1",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Categoria 8703",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "energia",
+    "opcao": "etanol"
+  },
+  {
+    "id": "IS-8703-energia-flex",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "0",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo II, critério 1",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Categoria 8703",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "energia",
+    "opcao": "flex"
+  },
+  {
+    "id": "IS-8703-energia-hibrido_recarregavel_gasolina",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "2",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo II, critério 1",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Categoria 8703",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "energia",
+    "opcao": "hibrido_recarregavel_gasolina"
+  },
+  {
+    "id": "IS-8703-energia-hibrido_completo_gasolina",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "3",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo II, critério 1",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Categoria 8703",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "energia",
+    "opcao": "hibrido_completo_gasolina"
+  },
+  {
+    "id": "IS-8703-energia-hibrido_leve_gasolina",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "4.5",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo II, critério 1",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Categoria 8703",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "energia",
+    "opcao": "hibrido_leve_gasolina"
+  },
+  {
+    "id": "IS-8703-energia-hibrido_recarregavel_diesel",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "3",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo II, critério 1",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Categoria 8703",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "energia",
+    "opcao": "hibrido_recarregavel_diesel"
+  },
+  {
+    "id": "IS-8703-energia-hibrido_completo_diesel",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "4",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo II, critério 1",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Categoria 8703",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "energia",
+    "opcao": "hibrido_completo_diesel"
+  },
+  {
+    "id": "IS-8703-energia-hibrido_leve_diesel",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "5.5",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo II, critério 1",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Categoria 8703",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "energia",
+    "opcao": "hibrido_leve_diesel"
+  },
+  {
+    "id": "IS-8703-energia-gasolina",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "6.5",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo II, critério 1",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Categoria 8703",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "energia",
+    "opcao": "gasolina"
+  },
+  {
+    "id": "IS-8703-energia-diesel",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "12",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo II, critério 1",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Categoria 8703",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "energia",
+    "opcao": "diesel"
+  },
+  {
+    "id": "IS-8703-potencia-0",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "-2.15",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo II, critério 3",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Selecionar primeira faixa de teto inclusivo; nulo = acima do último teto.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "potencia_kw",
+    "limite_superior_kw": 55,
+    "categoria": "8703"
+  },
+  {
+    "id": "IS-8703-potencia-1",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "-1.75",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo II, critério 3",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Selecionar primeira faixa de teto inclusivo; nulo = acima do último teto.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "potencia_kw",
+    "limite_superior_kw": 66,
+    "categoria": "8703"
+  },
+  {
+    "id": "IS-8703-potencia-2",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "-0.25",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo II, critério 3",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Selecionar primeira faixa de teto inclusivo; nulo = acima do último teto.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "potencia_kw",
+    "limite_superior_kw": 72,
+    "categoria": "8703"
+  },
+  {
+    "id": "IS-8703-potencia-3",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "0",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo II, critério 3",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Selecionar primeira faixa de teto inclusivo; nulo = acima do último teto.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "potencia_kw",
+    "limite_superior_kw": 85,
+    "categoria": "8703"
+  },
+  {
+    "id": "IS-8703-potencia-4",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "0.75",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo II, critério 3",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Selecionar primeira faixa de teto inclusivo; nulo = acima do último teto.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "potencia_kw",
+    "limite_superior_kw": 105,
+    "categoria": "8703"
+  },
+  {
+    "id": "IS-8703-potencia-5",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "1.5",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo II, critério 3",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Selecionar primeira faixa de teto inclusivo; nulo = acima do último teto.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "potencia_kw",
+    "limite_superior_kw": 132,
+    "categoria": "8703"
+  },
+  {
+    "id": "IS-8703-potencia-6",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "3",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo II, critério 3",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Selecionar primeira faixa de teto inclusivo; nulo = acima do último teto.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "potencia_kw",
+    "limite_superior_kw": 165,
+    "categoria": "8703"
+  },
+  {
+    "id": "IS-8703-potencia-7",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "3.5",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo II, critério 3",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Selecionar primeira faixa de teto inclusivo; nulo = acima do último teto.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "potencia_kw",
+    "limite_superior_kw": 200,
+    "categoria": "8703"
+  },
+  {
+    "id": "IS-8703-potencia-8",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "4",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo II, critério 3",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Selecionar primeira faixa de teto inclusivo; nulo = acima do último teto.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "potencia_kw",
+    "limite_superior_kw": 240,
+    "categoria": "8703"
+  },
+  {
+    "id": "IS-8703-potencia-9",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "6.25",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo II, critério 3",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Selecionar primeira faixa de teto inclusivo; nulo = acima do último teto.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "potencia_kw",
+    "limite_superior_kw": 290,
+    "categoria": "8703"
+  },
+  {
+    "id": "IS-8703-potencia-10",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "6.5",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo II, critério 3",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Selecionar primeira faixa de teto inclusivo; nulo = acima do último teto.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "potencia_kw",
+    "limite_superior_kw": null,
+    "categoria": "8703"
+  },
+  {
+    "id": "IS-8703-eficiencia-item2",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "-2",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo II, critério 2",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Critérios dos Decretos 12.549 e 12.435 conforme anexo; requer comprovação.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "eficiencia",
+    "opcao": "item2",
+    "categoria": "8703"
+  },
+  {
+    "id": "IS-8703-eficiencia-item3",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "-1",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo II, critério 2",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Critérios dos Decretos 12.549 e 12.435 conforme anexo; requer comprovação.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "eficiencia",
+    "opcao": "item3",
+    "categoria": "8703"
+  },
+  {
+    "id": "IS-8703-eficiencia-nenhum",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "0",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo II, critério 2",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Critérios dos Decretos 12.549 e 12.435 conforme anexo; requer comprovação.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "eficiencia",
+    "opcao": "nenhum",
+    "categoria": "8703"
+  },
+  {
+    "id": "IS-8703-seguranca-item2",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "-1",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo II, critério 4",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Critérios dos Decretos 12.549 e 12.435 conforme anexo; requer comprovação.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "seguranca",
+    "opcao": "item2",
+    "categoria": "8703"
+  },
+  {
+    "id": "IS-8703-seguranca-nenhum",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "0",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo II, critério 4",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Critérios dos Decretos 12.549 e 12.435 conforme anexo; requer comprovação.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "seguranca",
+    "opcao": "nenhum",
+    "categoria": "8703"
+  },
+  {
+    "id": "IS-8703-reciclabilidade-item17",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "-2",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo II, critério 5",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Critérios dos Decretos 12.549 e 12.435 conforme anexo; requer comprovação.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "reciclabilidade",
+    "opcao": "item17",
+    "categoria": "8703"
+  },
+  {
+    "id": "IS-8703-reciclabilidade-item18",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "-1",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo II, critério 5",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Critérios dos Decretos 12.549 e 12.435 conforme anexo; requer comprovação.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "reciclabilidade",
+    "opcao": "item18",
+    "categoria": "8703"
+  },
+  {
+    "id": "IS-8703-reciclabilidade-nenhum",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "0",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo II, critério 5",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Critérios dos Decretos 12.549 e 12.435 conforme anexo; requer comprovação.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "reciclabilidade",
+    "opcao": "nenhum",
+    "categoria": "8703"
+  },
+  {
+    "id": "IS-utilitarios-energia-eletrico",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "-2",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo III, critério 1",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Categoria utilitarios",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "energia",
+    "opcao": "eletrico"
+  },
+  {
+    "id": "IS-utilitarios-energia-hibrido_recarregavel_flex_etanol",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "-2",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo III, critério 1",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Categoria utilitarios",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "energia",
+    "opcao": "hibrido_recarregavel_flex_etanol"
+  },
+  {
+    "id": "IS-utilitarios-energia-hibrido_completo_flex_etanol",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "-1.5",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo III, critério 1",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Categoria utilitarios",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "energia",
+    "opcao": "hibrido_completo_flex_etanol"
+  },
+  {
+    "id": "IS-utilitarios-energia-hibrido_leve_flex_etanol",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "-1",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo III, critério 1",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Categoria utilitarios",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "energia",
+    "opcao": "hibrido_leve_flex_etanol"
+  },
+  {
+    "id": "IS-utilitarios-energia-etanol",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "-0.5",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo III, critério 1",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Categoria utilitarios",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "energia",
+    "opcao": "etanol"
+  },
+  {
+    "id": "IS-utilitarios-energia-flex",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "0",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo III, critério 1",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Categoria utilitarios",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "energia",
+    "opcao": "flex"
+  },
+  {
+    "id": "IS-utilitarios-energia-hibrido_recarregavel_gasolina",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "0.5",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo III, critério 1",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Categoria utilitarios",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "energia",
+    "opcao": "hibrido_recarregavel_gasolina"
+  },
+  {
+    "id": "IS-utilitarios-energia-hibrido_completo_gasolina",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "1",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo III, critério 1",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Categoria utilitarios",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "energia",
+    "opcao": "hibrido_completo_gasolina"
+  },
+  {
+    "id": "IS-utilitarios-energia-hibrido_leve_gasolina",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "1.75",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo III, critério 1",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Categoria utilitarios",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "energia",
+    "opcao": "hibrido_leve_gasolina"
+  },
+  {
+    "id": "IS-utilitarios-energia-hibrido_recarregavel_diesel",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "1",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo III, critério 1",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Categoria utilitarios",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "energia",
+    "opcao": "hibrido_recarregavel_diesel"
+  },
+  {
+    "id": "IS-utilitarios-energia-hibrido_completo_diesel",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "1.5",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo III, critério 1",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Categoria utilitarios",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "energia",
+    "opcao": "hibrido_completo_diesel"
+  },
+  {
+    "id": "IS-utilitarios-energia-hibrido_leve_diesel",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "2",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo III, critério 1",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Categoria utilitarios",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "energia",
+    "opcao": "hibrido_leve_diesel"
+  },
+  {
+    "id": "IS-utilitarios-energia-gasolina",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "2.25",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo III, critério 1",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Categoria utilitarios",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "energia",
+    "opcao": "gasolina"
+  },
+  {
+    "id": "IS-utilitarios-energia-diesel",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "2.5",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo III, critério 1",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Categoria utilitarios",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "energia",
+    "opcao": "diesel"
+  },
+  {
+    "id": "IS-utilitarios-potencia-0",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "-0.25",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo III, critério 3",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Selecionar primeira faixa de teto inclusivo; nulo = acima do último teto.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "potencia_kw",
+    "limite_superior_kw": 85,
+    "categoria": "utilitarios"
+  },
+  {
+    "id": "IS-utilitarios-potencia-1",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "0",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo III, critério 3",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Selecionar primeira faixa de teto inclusivo; nulo = acima do último teto.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "potencia_kw",
+    "limite_superior_kw": 105,
+    "categoria": "utilitarios"
+  },
+  {
+    "id": "IS-utilitarios-potencia-2",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "0.25",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo III, critério 3",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Selecionar primeira faixa de teto inclusivo; nulo = acima do último teto.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "potencia_kw",
+    "limite_superior_kw": 132,
+    "categoria": "utilitarios"
+  },
+  {
+    "id": "IS-utilitarios-potencia-3",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "0.5",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo III, critério 3",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Selecionar primeira faixa de teto inclusivo; nulo = acima do último teto.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "potencia_kw",
+    "limite_superior_kw": 165,
+    "categoria": "utilitarios"
+  },
+  {
+    "id": "IS-utilitarios-potencia-4",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "1",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo III, critério 3",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Selecionar primeira faixa de teto inclusivo; nulo = acima do último teto.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "potencia_kw",
+    "limite_superior_kw": 240,
+    "categoria": "utilitarios"
+  },
+  {
+    "id": "IS-utilitarios-potencia-5",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "2",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo III, critério 3",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Selecionar primeira faixa de teto inclusivo; nulo = acima do último teto.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "potencia_kw",
+    "limite_superior_kw": 290,
+    "categoria": "utilitarios"
+  },
+  {
+    "id": "IS-utilitarios-potencia-6",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "3",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo III, critério 3",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Selecionar primeira faixa de teto inclusivo; nulo = acima do último teto.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "potencia_kw",
+    "limite_superior_kw": null,
+    "categoria": "utilitarios"
+  },
+  {
+    "id": "IS-utilitarios-eficiencia-item2",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "-2",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo III, critério 2",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Critérios dos Decretos 12.549 e 12.435 conforme anexo; requer comprovação.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "eficiencia",
+    "opcao": "item2",
+    "categoria": "utilitarios"
+  },
+  {
+    "id": "IS-utilitarios-eficiencia-item3",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "-1",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo III, critério 2",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Critérios dos Decretos 12.549 e 12.435 conforme anexo; requer comprovação.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "eficiencia",
+    "opcao": "item3",
+    "categoria": "utilitarios"
+  },
+  {
+    "id": "IS-utilitarios-eficiencia-nenhum",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "0",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo III, critério 2",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Critérios dos Decretos 12.549 e 12.435 conforme anexo; requer comprovação.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "eficiencia",
+    "opcao": "nenhum",
+    "categoria": "utilitarios"
+  },
+  {
+    "id": "IS-utilitarios-seguranca-item2",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "-1",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo III, critério 4",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Critérios dos Decretos 12.549 e 12.435 conforme anexo; requer comprovação.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "seguranca",
+    "opcao": "item2",
+    "categoria": "utilitarios"
+  },
+  {
+    "id": "IS-utilitarios-seguranca-nenhum",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "0",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo III, critério 4",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Critérios dos Decretos 12.549 e 12.435 conforme anexo; requer comprovação.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "seguranca",
+    "opcao": "nenhum",
+    "categoria": "utilitarios"
+  },
+  {
+    "id": "IS-utilitarios-reciclabilidade-item17",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "-2",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo III, critério 5",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Critérios dos Decretos 12.549 e 12.435 conforme anexo; requer comprovação.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "reciclabilidade",
+    "opcao": "item17",
+    "categoria": "utilitarios"
+  },
+  {
+    "id": "IS-utilitarios-reciclabilidade-item18",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "-1",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo III, critério 5",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Critérios dos Decretos 12.549 e 12.435 conforme anexo; requer comprovação.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "reciclabilidade",
+    "opcao": "item18",
+    "categoria": "utilitarios"
+  },
+  {
+    "id": "IS-utilitarios-reciclabilidade-nenhum",
+    "grupo": "imposto-seletivo",
+    "tributo": "IS",
+    "tipo": "ajuste_veiculo",
+    "valor": "0",
+    "unidade": "ponto_percentual",
+    "status": "MP_EFEITOS_FUTUROS",
+    "fonte_id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "fundamentacao": "Anexo III, critério 5",
+    "publicacao": "2026-11-04",
+    "inicio": "2027-02-02",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Critérios dos Decretos 12.549 e 12.435 conforme anexo; requer comprovação.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "criterio": "reciclabilidade",
+    "opcao": "nenhum",
+    "categoria": "utilitarios"
+  }
+]

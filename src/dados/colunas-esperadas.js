@@ -1,0 +1,143 @@
+/**
+ * Colunas que cada tabela do conjunto de dados deve ter. O carregador recusa tabela com coluna
+ * a mais ou a menos, para que uma mudança de estrutura no conjunto de dados seja percebida
+ * no carregamento e não como um valor ausente no meio de um cálculo.
+ */
+export const COLUNAS_ESPERADAS = Object.freeze({
+  aliquota_referencia: [
+    'ALRE_ID', 'ALRE_VALOR', 'ALRE_INICIO_VIGENCIA', 'ALRE_FIM_VIGENCIA', 'ALRE_TBTO_ID',
+  ],
+  aliquota_padrao: [
+    'ALPA_ID', 'ALPA_VALOR', 'ALPA_MUNI_CD', 'ALPA_UF_CD', 'ALPA_ALRE_ID',
+    'ALPA_FORMA_APLICACAO', 'ALPA_INICIO_VIGENCIA', 'ALPA_FIM_VIGENCIA',
+  ],
+  aliquota_ad_valorem: [
+    'AADV_ID', 'AADV_VALOR', 'AADV_TBTO_ID', 'AADV_INICIO_VIGENCIA', 'AADV_FIM_VIGENCIA',
+    'AADV_CLTR_ID',
+  ],
+  aliquota_ad_valorem_servico: [
+    'AAVS_ID', 'AAVS_NBS_CD', 'AAVS_AADV_ID', 'AAVS_INICIO_VIGENCIA', 'AAVS_FIM_VIGENCIA',
+  ],
+  excecao_ad_valorem_servico: [
+    'EAVS_ID', 'EAVS_NBS_CD', 'EAVS_AAVS_ID', 'EAVS_INICIO_VIGENCIA', 'EAVS_FIM_VIGENCIA',
+  ],
+  aliquota_ad_valorem_produto: [
+    'AAVP_ID', 'AAVP_NCM_CD', 'AAVP_AADV_ID', 'AAVP_INICIO_VIGENCIA', 'AAVP_FIM_VIGENCIA',
+  ],
+  excecao_ad_valorem_produto: [
+    'EAVP_ID', 'EAVP_NCM_CD', 'EAVP_AAVP_ID', 'EAVP_INICIO_VIGENCIA', 'EAVP_FIM_VIGENCIA',
+  ],
+  aliquota_ad_rem: [
+    'AARE_ID', 'AARE_VALOR', 'AARE_UNMD_ID', 'AARE_TBTO_ID', 'AARE_INICIO_VIGENCIA',
+    'AARE_FIM_VIGENCIA',
+  ],
+  aliquota_ad_rem_produto: [
+    'AARP_ID', 'AARP_NCM_CD', 'AARP_AARE_ID', 'AARP_INICIO_VIGENCIA', 'AARP_FIM_VIGENCIA',
+  ],
+  excecao_ad_rem_produto: [
+    'EARP_ID', 'EARP_NCM_CD', 'EARP_AARP_ID', 'EARP_INICIO_VIGENCIA', 'EARP_FIM_VIGENCIA',
+  ],
+  unidade_medida: [
+    'UNMD_ID', 'UNMD_SIGLA', 'UNMD_NOME', 'UNMD_DESCRICAO', 'UNMD_INICIO_VIGENCIA',
+    'UNMD_FIM_VIGENCIA',
+  ],
+  ncm: [
+    'NCM_CD', 'NCM_DESCRICAO', 'NCM_INICIO_VIGENCIA', 'NCM_FIM_VIGENCIA',
+  ],
+  nbs: [
+    'NBS_CD', 'NBS_DESCRICAO', 'NBS_LC_116', 'NBS_INICIO_VIGENCIA', 'NBS_FIM_VIGENCIA',
+  ],
+  percentual_reducao: [
+    'PERE_ID', 'PERE_CLTR_ID', 'PERE_TBTO_ID', 'PERE_VALOR', 'PERE_INICIO_VIGENCIA',
+    'PERE_FIM_VIGENCIA',
+  ],
+  redutor_compra_governamental: [
+    'RCGO_ID', 'RCGO_VALOR', 'RCGO_INICIO_VIGENCIA', 'RCGO_FIM_VIGENCIA',
+  ],
+  transferencia_cbs_ente_gov: [
+    'TCEG_ID', 'TCEG_VALOR', 'TCEG_INICIO_VIGENCIA', 'TCEG_FIM_VIGENCIA',
+  ],
+  classificacao_tributaria: [
+    'CLTR_ID', 'CLTR_CD', 'CLTR_DESCRICAO', 'CLTR_MEMORIA_CALCULO',
+    'CLTR_IN_APROPRIACAO_CREDITOS_ADQUIRENTES_CBS',
+    'CLTR_IN_APROPRIACAO_CREDITOS_ADQUIRENTES_IBS', 'CLTR_IN_CREDITO_PRESUMIDO_FORNECEDOR',
+    'CLTR_IN_CREDITO_PRESUMIDO_ADQUIRENTE', 'CLTR_SITR_ID', 'CLTR_TMES_ID',
+    'CLTR_TIPO_ALIQUOTA', 'CLTR_CREDITO_OPERACAO_ANTECEDENTE', 'CLTR_NOMENCLATURA',
+    'CLTR_INICIO_VIGENCIA', 'CLTR_FIM_VIGENCIA', 'CLTR_IND_GCREDPRESOPER',
+    'CLTR_IND_GMONOPADRAO', 'CLTR_IND_GMONORETEN', 'CLTR_IND_GMONORET', 'CLTR_IND_GMONODIF',
+    'CLTR_IND_GESTORNOCRED', 'CLTR_ANEXO', 'CLTR_DATA_ATUALIZACAO', 'CLTR_TPRBSN',
+  ],
+  situacao_tributaria: [
+    'SITR_ID', 'SITR_CD', 'SITR_DESCRICAO', 'SITR_INICIO_VIGENCIA', 'SITR_FIM_VIGENCIA',
+    'SITR_IND_GIBSCBS', 'SITR_IND_GIBSCBSMONO', 'SITR_IND_GRED', 'SITR_IND_GDIF',
+    'SITR_IND_GTRANSFCRED', 'SITR_IND_GCREDPRESIBSZFM', 'SITR_IND_GAJUSTECOMPET',
+  ],
+  tributo_situacao_tributaria: [
+    'TRST_ID', 'TRST_SITR_ID', 'TRST_TBTO_ID', 'TRST_INICIO_VIGENCIA', 'TRST_FIM_VIGENCIA',
+  ],
+  tributo: [
+    'TBTO_ID', 'TBTO_NOME', 'TBTO_SIGLA', 'TBTO_ENTE_FEDERATIVO', 'TBTO_INICIO_VIGENCIA',
+    'TBTO_FIM_VIGENCIA',
+  ],
+  tratamento_classificacao: [
+    'TRCL_ID', 'TRCL_CLTR_ID', 'TRCL_TRTR_ID', 'TRCL_INICIO_VIGENCIA', 'TRCL_FIM_VIGENCIA',
+  ],
+  tratamento_tributario: [
+    'TRTR_ID', 'TRTR_DESCRICAO', 'TRTR_EXPRESSAO_ALIQUOTA', 'TRTR_EXPRESSAO_ALIQUOTA_EFETIVA',
+    'TRTR_EXPRESSAO_BASE_CALCULO', 'TRTR_EXPRESSAO_TRIBUTO_CALCULADO',
+    'TRTR_EXPRESSAO_TRIBUTO_DEVIDO', 'TRTR_EXPRESSAO_PERCENTUAL_DIFERIMENTO',
+    'TRTR_EXPRESSAO_VALOR_DIFERIMENTO', 'TRTR_IN_INCOMPATIVEL_COM_SUSPENSAO',
+    'TRTR_IN_EXIGE_GRUPO_DESONERACAO', 'TRTR_IN_POSSUI_PERCENTUAL_REDUCAO',
+    'TRTR_IN_POSSUI_AJUSTE', 'TRTR_IN_POSSUI_REDUTOR', 'TRTR_INICIO_VIGENCIA',
+    'TRTR_FIM_VIGENCIA', 'TRTR_IN_POSSUI_MONOFASIA',
+  ],
+  fundamentacao_classificacao: [
+    'FDCL_ID', 'FDCL_CLTR_ID', 'FDCL_FDLG_ID', 'FDCL_INICIO_VIGENCIA', 'FDCL_FIM_VIGENCIA',
+  ],
+  fundamentacao_legal: [
+    'FDLG_ID', 'FDLG_TEXTO', 'FDLG_TEXTO_CURTO', 'FDLG_REFERENCIA_NORMATIVA',
+    'FDLG_INICIO_VIGENCIA', 'FDLG_FIM_VIGENCIA',
+  ],
+  tipo_dfe: [
+    'TPDF_ID', 'TPDF_TIPO', 'TPDF_SIGLA', 'TPDF_DESCRICAO', 'TPDF_INICIO_VIGENCIA',
+    'TPDF_FIM_VIGENCIA', 'TPDF_GRDF_ID',
+  ],
+  tipo_dfe_classificacao: [
+    'TDCL_ID', 'TDCL_CLTR_ID', 'TDCL_TPDF_ID', 'TDCL_INICIO_VIGENCIA', 'TDCL_FIM_VIGENCIA',
+  ],
+  ncm_aplicavel: [
+    'NCMA_ID', 'NCMA_NCM_CD', 'NCMA_CLTR_ID', 'NCMA_ANXO_ID', 'NCMA_INICIO_VIGENCIA',
+    'NCMA_FIM_VIGENCIA',
+  ],
+  excecao_ncm_aplicavel: [
+    'ENCM_ID', 'ENCM_NCM_CD', 'ENCM_NCMA_ID', 'ENCM_INICIO_VIGENCIA', 'ENCM_FIM_VIGENCIA',
+  ],
+  nbs_aplicavel: [
+    'NBSA_ID', 'NBSA_NBS_CD', 'NBSA_CLTR_ID', 'NBSA_ANXO_ID', 'NBSA_INICIO_VIGENCIA',
+    'NBSA_FIM_VIGENCIA',
+  ],
+  excecao_nbs_aplicavel: [
+    'ENBS_ID', 'ENBS_NBS_CD', 'ENBS_NBSA_ID', 'ENBS_INICIO_VIGENCIA', 'ENBS_FIM_VIGENCIA',
+  ],
+  uf: [
+    'UF_CD', 'UF_NOME', 'UF_SIGLA',
+  ],
+  municipio: [
+    'MUNI_CD', 'MUNI_UF_CD', 'MUNI_NOME',
+  ],
+  versao_base_dado: [
+    'VRBD_ID', 'VRBD_DATA', 'VRBD_DESCRICAO', 'VRBD_VERSAO_BASE_DADO',
+  ],
+  grupo_dfe: [
+    'GRDF_ID', 'GRDF_DESCRICAO', 'GRDF_INICIO_VIGENCIA', 'GRDF_FIM_VIGENCIA',
+  ],
+  grupo_ator: [
+    'GRAT_ID', 'GRAT_DESCRICAO', 'GRAT_INICIO_VIGENCIA', 'GRAT_FIM_VIGENCIA', 'GRAT_ORDEM',
+  ],
+  ator: [
+    'ATOR_ID', 'ATOR_DESCRICAO', 'ATOR_GRAT_ID', 'ATOR_INICIO_VIGENCIA', 'ATOR_FIM_VIGENCIA', 'ATOR_ORDEM',
+  ],
+  ator_classificacao: [
+    'ATCL_ID', 'ATCL_CLTR_ID', 'ATCL_ATOR_ID', 'ATCL_IN_PAPEL', 'ATCL_INICIO_VIGENCIA', 'ATCL_FIM_VIGENCIA',
+  ],
+});

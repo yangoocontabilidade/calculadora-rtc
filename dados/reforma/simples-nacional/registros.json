@@ -1,0 +1,896 @@
+[
+  {
+    "id": "SN-I-1",
+    "grupo": "simples-nacional",
+    "tributo": "DAS",
+    "tipo": "aliquota_nominal_faixa",
+    "valor": "4",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC123",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+    "fundamentacao": "Anexo I; art. 18 §1-A",
+    "publicacao": "2006-12-14",
+    "inicio": "2018-01-01",
+    "fim": "2026-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "DOCUMENTO_ANALISADO",
+    "condicoes": "Tabela nominal histórica até recorte de 2026; repartição, sublimite e exceções separadas.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "anexo": "I",
+    "faixa": 1,
+    "rbt12_min_exclusivo": 0,
+    "rbt12_max_inclusivo": 180000,
+    "parcela_deduzir_brl": "0"
+  },
+  {
+    "id": "SN-I-2",
+    "grupo": "simples-nacional",
+    "tributo": "DAS",
+    "tipo": "aliquota_nominal_faixa",
+    "valor": "7.3",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC123",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+    "fundamentacao": "Anexo I; art. 18 §1-A",
+    "publicacao": "2006-12-14",
+    "inicio": "2018-01-01",
+    "fim": "2026-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "DOCUMENTO_ANALISADO",
+    "condicoes": "Tabela nominal histórica até recorte de 2026; repartição, sublimite e exceções separadas.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "anexo": "I",
+    "faixa": 2,
+    "rbt12_min_exclusivo": 180000,
+    "rbt12_max_inclusivo": 360000,
+    "parcela_deduzir_brl": "5940"
+  },
+  {
+    "id": "SN-I-3",
+    "grupo": "simples-nacional",
+    "tributo": "DAS",
+    "tipo": "aliquota_nominal_faixa",
+    "valor": "9.5",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC123",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+    "fundamentacao": "Anexo I; art. 18 §1-A",
+    "publicacao": "2006-12-14",
+    "inicio": "2018-01-01",
+    "fim": "2026-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "DOCUMENTO_ANALISADO",
+    "condicoes": "Tabela nominal histórica até recorte de 2026; repartição, sublimite e exceções separadas.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "anexo": "I",
+    "faixa": 3,
+    "rbt12_min_exclusivo": 360000,
+    "rbt12_max_inclusivo": 720000,
+    "parcela_deduzir_brl": "13860"
+  },
+  {
+    "id": "SN-I-4",
+    "grupo": "simples-nacional",
+    "tributo": "DAS",
+    "tipo": "aliquota_nominal_faixa",
+    "valor": "10.7",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC123",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+    "fundamentacao": "Anexo I; art. 18 §1-A",
+    "publicacao": "2006-12-14",
+    "inicio": "2018-01-01",
+    "fim": "2026-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "DOCUMENTO_ANALISADO",
+    "condicoes": "Tabela nominal histórica até recorte de 2026; repartição, sublimite e exceções separadas.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "anexo": "I",
+    "faixa": 4,
+    "rbt12_min_exclusivo": 720000,
+    "rbt12_max_inclusivo": 1800000,
+    "parcela_deduzir_brl": "22500"
+  },
+  {
+    "id": "SN-I-5",
+    "grupo": "simples-nacional",
+    "tributo": "DAS",
+    "tipo": "aliquota_nominal_faixa",
+    "valor": "14.3",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC123",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+    "fundamentacao": "Anexo I; art. 18 §1-A",
+    "publicacao": "2006-12-14",
+    "inicio": "2018-01-01",
+    "fim": "2026-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "DOCUMENTO_ANALISADO",
+    "condicoes": "Tabela nominal histórica até recorte de 2026; repartição, sublimite e exceções separadas.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "anexo": "I",
+    "faixa": 5,
+    "rbt12_min_exclusivo": 1800000,
+    "rbt12_max_inclusivo": 3600000,
+    "parcela_deduzir_brl": "87300"
+  },
+  {
+    "id": "SN-I-6",
+    "grupo": "simples-nacional",
+    "tributo": "DAS",
+    "tipo": "aliquota_nominal_faixa",
+    "valor": "19",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC123",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+    "fundamentacao": "Anexo I; art. 18 §1-A",
+    "publicacao": "2006-12-14",
+    "inicio": "2018-01-01",
+    "fim": "2026-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "DOCUMENTO_ANALISADO",
+    "condicoes": "Tabela nominal histórica até recorte de 2026; repartição, sublimite e exceções separadas.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "anexo": "I",
+    "faixa": 6,
+    "rbt12_min_exclusivo": 3600000,
+    "rbt12_max_inclusivo": 4800000,
+    "parcela_deduzir_brl": "378000"
+  },
+  {
+    "id": "SN-II-1",
+    "grupo": "simples-nacional",
+    "tributo": "DAS",
+    "tipo": "aliquota_nominal_faixa",
+    "valor": "4.5",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC123",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+    "fundamentacao": "Anexo II; art. 18 §1-A",
+    "publicacao": "2006-12-14",
+    "inicio": "2018-01-01",
+    "fim": "2026-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "DOCUMENTO_ANALISADO",
+    "condicoes": "Tabela nominal histórica até recorte de 2026; repartição, sublimite e exceções separadas.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "anexo": "II",
+    "faixa": 1,
+    "rbt12_min_exclusivo": 0,
+    "rbt12_max_inclusivo": 180000,
+    "parcela_deduzir_brl": "0"
+  },
+  {
+    "id": "SN-II-2",
+    "grupo": "simples-nacional",
+    "tributo": "DAS",
+    "tipo": "aliquota_nominal_faixa",
+    "valor": "7.8",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC123",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+    "fundamentacao": "Anexo II; art. 18 §1-A",
+    "publicacao": "2006-12-14",
+    "inicio": "2018-01-01",
+    "fim": "2026-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "DOCUMENTO_ANALISADO",
+    "condicoes": "Tabela nominal histórica até recorte de 2026; repartição, sublimite e exceções separadas.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "anexo": "II",
+    "faixa": 2,
+    "rbt12_min_exclusivo": 180000,
+    "rbt12_max_inclusivo": 360000,
+    "parcela_deduzir_brl": "5940"
+  },
+  {
+    "id": "SN-II-3",
+    "grupo": "simples-nacional",
+    "tributo": "DAS",
+    "tipo": "aliquota_nominal_faixa",
+    "valor": "10",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC123",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+    "fundamentacao": "Anexo II; art. 18 §1-A",
+    "publicacao": "2006-12-14",
+    "inicio": "2018-01-01",
+    "fim": "2026-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "DOCUMENTO_ANALISADO",
+    "condicoes": "Tabela nominal histórica até recorte de 2026; repartição, sublimite e exceções separadas.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "anexo": "II",
+    "faixa": 3,
+    "rbt12_min_exclusivo": 360000,
+    "rbt12_max_inclusivo": 720000,
+    "parcela_deduzir_brl": "13860"
+  },
+  {
+    "id": "SN-II-4",
+    "grupo": "simples-nacional",
+    "tributo": "DAS",
+    "tipo": "aliquota_nominal_faixa",
+    "valor": "11.2",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC123",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+    "fundamentacao": "Anexo II; art. 18 §1-A",
+    "publicacao": "2006-12-14",
+    "inicio": "2018-01-01",
+    "fim": "2026-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "DOCUMENTO_ANALISADO",
+    "condicoes": "Tabela nominal histórica até recorte de 2026; repartição, sublimite e exceções separadas.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "anexo": "II",
+    "faixa": 4,
+    "rbt12_min_exclusivo": 720000,
+    "rbt12_max_inclusivo": 1800000,
+    "parcela_deduzir_brl": "22500"
+  },
+  {
+    "id": "SN-II-5",
+    "grupo": "simples-nacional",
+    "tributo": "DAS",
+    "tipo": "aliquota_nominal_faixa",
+    "valor": "14.7",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC123",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+    "fundamentacao": "Anexo II; art. 18 §1-A",
+    "publicacao": "2006-12-14",
+    "inicio": "2018-01-01",
+    "fim": "2026-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "DOCUMENTO_ANALISADO",
+    "condicoes": "Tabela nominal histórica até recorte de 2026; repartição, sublimite e exceções separadas.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "anexo": "II",
+    "faixa": 5,
+    "rbt12_min_exclusivo": 1800000,
+    "rbt12_max_inclusivo": 3600000,
+    "parcela_deduzir_brl": "85500"
+  },
+  {
+    "id": "SN-II-6",
+    "grupo": "simples-nacional",
+    "tributo": "DAS",
+    "tipo": "aliquota_nominal_faixa",
+    "valor": "30",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC123",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+    "fundamentacao": "Anexo II; art. 18 §1-A",
+    "publicacao": "2006-12-14",
+    "inicio": "2018-01-01",
+    "fim": "2026-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "DOCUMENTO_ANALISADO",
+    "condicoes": "Tabela nominal histórica até recorte de 2026; repartição, sublimite e exceções separadas.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "anexo": "II",
+    "faixa": 6,
+    "rbt12_min_exclusivo": 3600000,
+    "rbt12_max_inclusivo": 4800000,
+    "parcela_deduzir_brl": "720000"
+  },
+  {
+    "id": "SN-III-1",
+    "grupo": "simples-nacional",
+    "tributo": "DAS",
+    "tipo": "aliquota_nominal_faixa",
+    "valor": "6",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC123",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+    "fundamentacao": "Anexo III; art. 18 §1-A",
+    "publicacao": "2006-12-14",
+    "inicio": "2018-01-01",
+    "fim": "2026-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "DOCUMENTO_ANALISADO",
+    "condicoes": "Tabela nominal histórica até recorte de 2026; repartição, sublimite e exceções separadas.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "anexo": "III",
+    "faixa": 1,
+    "rbt12_min_exclusivo": 0,
+    "rbt12_max_inclusivo": 180000,
+    "parcela_deduzir_brl": "0"
+  },
+  {
+    "id": "SN-III-2",
+    "grupo": "simples-nacional",
+    "tributo": "DAS",
+    "tipo": "aliquota_nominal_faixa",
+    "valor": "11.2",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC123",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+    "fundamentacao": "Anexo III; art. 18 §1-A",
+    "publicacao": "2006-12-14",
+    "inicio": "2018-01-01",
+    "fim": "2026-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "DOCUMENTO_ANALISADO",
+    "condicoes": "Tabela nominal histórica até recorte de 2026; repartição, sublimite e exceções separadas.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "anexo": "III",
+    "faixa": 2,
+    "rbt12_min_exclusivo": 180000,
+    "rbt12_max_inclusivo": 360000,
+    "parcela_deduzir_brl": "9360"
+  },
+  {
+    "id": "SN-III-3",
+    "grupo": "simples-nacional",
+    "tributo": "DAS",
+    "tipo": "aliquota_nominal_faixa",
+    "valor": "13.5",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC123",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+    "fundamentacao": "Anexo III; art. 18 §1-A",
+    "publicacao": "2006-12-14",
+    "inicio": "2018-01-01",
+    "fim": "2026-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "DOCUMENTO_ANALISADO",
+    "condicoes": "Tabela nominal histórica até recorte de 2026; repartição, sublimite e exceções separadas.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "anexo": "III",
+    "faixa": 3,
+    "rbt12_min_exclusivo": 360000,
+    "rbt12_max_inclusivo": 720000,
+    "parcela_deduzir_brl": "17640"
+  },
+  {
+    "id": "SN-III-4",
+    "grupo": "simples-nacional",
+    "tributo": "DAS",
+    "tipo": "aliquota_nominal_faixa",
+    "valor": "16",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC123",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+    "fundamentacao": "Anexo III; art. 18 §1-A",
+    "publicacao": "2006-12-14",
+    "inicio": "2018-01-01",
+    "fim": "2026-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "DOCUMENTO_ANALISADO",
+    "condicoes": "Tabela nominal histórica até recorte de 2026; repartição, sublimite e exceções separadas.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "anexo": "III",
+    "faixa": 4,
+    "rbt12_min_exclusivo": 720000,
+    "rbt12_max_inclusivo": 1800000,
+    "parcela_deduzir_brl": "35640"
+  },
+  {
+    "id": "SN-III-5",
+    "grupo": "simples-nacional",
+    "tributo": "DAS",
+    "tipo": "aliquota_nominal_faixa",
+    "valor": "21",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC123",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+    "fundamentacao": "Anexo III; art. 18 §1-A",
+    "publicacao": "2006-12-14",
+    "inicio": "2018-01-01",
+    "fim": "2026-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "DOCUMENTO_ANALISADO",
+    "condicoes": "Tabela nominal histórica até recorte de 2026; repartição, sublimite e exceções separadas.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "anexo": "III",
+    "faixa": 5,
+    "rbt12_min_exclusivo": 1800000,
+    "rbt12_max_inclusivo": 3600000,
+    "parcela_deduzir_brl": "125640"
+  },
+  {
+    "id": "SN-III-6",
+    "grupo": "simples-nacional",
+    "tributo": "DAS",
+    "tipo": "aliquota_nominal_faixa",
+    "valor": "33",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC123",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+    "fundamentacao": "Anexo III; art. 18 §1-A",
+    "publicacao": "2006-12-14",
+    "inicio": "2018-01-01",
+    "fim": "2026-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "DOCUMENTO_ANALISADO",
+    "condicoes": "Tabela nominal histórica até recorte de 2026; repartição, sublimite e exceções separadas.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "anexo": "III",
+    "faixa": 6,
+    "rbt12_min_exclusivo": 3600000,
+    "rbt12_max_inclusivo": 4800000,
+    "parcela_deduzir_brl": "648000"
+  },
+  {
+    "id": "SN-IV-1",
+    "grupo": "simples-nacional",
+    "tributo": "DAS",
+    "tipo": "aliquota_nominal_faixa",
+    "valor": "4.5",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC123",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+    "fundamentacao": "Anexo IV; art. 18 §1-A",
+    "publicacao": "2006-12-14",
+    "inicio": "2018-01-01",
+    "fim": "2026-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "DOCUMENTO_ANALISADO",
+    "condicoes": "Tabela nominal histórica até recorte de 2026; repartição, sublimite e exceções separadas.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "anexo": "IV",
+    "faixa": 1,
+    "rbt12_min_exclusivo": 0,
+    "rbt12_max_inclusivo": 180000,
+    "parcela_deduzir_brl": "0"
+  },
+  {
+    "id": "SN-IV-2",
+    "grupo": "simples-nacional",
+    "tributo": "DAS",
+    "tipo": "aliquota_nominal_faixa",
+    "valor": "9",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC123",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+    "fundamentacao": "Anexo IV; art. 18 §1-A",
+    "publicacao": "2006-12-14",
+    "inicio": "2018-01-01",
+    "fim": "2026-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "DOCUMENTO_ANALISADO",
+    "condicoes": "Tabela nominal histórica até recorte de 2026; repartição, sublimite e exceções separadas.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "anexo": "IV",
+    "faixa": 2,
+    "rbt12_min_exclusivo": 180000,
+    "rbt12_max_inclusivo": 360000,
+    "parcela_deduzir_brl": "8100"
+  },
+  {
+    "id": "SN-IV-3",
+    "grupo": "simples-nacional",
+    "tributo": "DAS",
+    "tipo": "aliquota_nominal_faixa",
+    "valor": "10.2",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC123",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+    "fundamentacao": "Anexo IV; art. 18 §1-A",
+    "publicacao": "2006-12-14",
+    "inicio": "2018-01-01",
+    "fim": "2026-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "DOCUMENTO_ANALISADO",
+    "condicoes": "Tabela nominal histórica até recorte de 2026; repartição, sublimite e exceções separadas.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "anexo": "IV",
+    "faixa": 3,
+    "rbt12_min_exclusivo": 360000,
+    "rbt12_max_inclusivo": 720000,
+    "parcela_deduzir_brl": "12420"
+  },
+  {
+    "id": "SN-IV-4",
+    "grupo": "simples-nacional",
+    "tributo": "DAS",
+    "tipo": "aliquota_nominal_faixa",
+    "valor": "14",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC123",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+    "fundamentacao": "Anexo IV; art. 18 §1-A",
+    "publicacao": "2006-12-14",
+    "inicio": "2018-01-01",
+    "fim": "2026-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "DOCUMENTO_ANALISADO",
+    "condicoes": "Tabela nominal histórica até recorte de 2026; repartição, sublimite e exceções separadas.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "anexo": "IV",
+    "faixa": 4,
+    "rbt12_min_exclusivo": 720000,
+    "rbt12_max_inclusivo": 1800000,
+    "parcela_deduzir_brl": "39780"
+  },
+  {
+    "id": "SN-IV-5",
+    "grupo": "simples-nacional",
+    "tributo": "DAS",
+    "tipo": "aliquota_nominal_faixa",
+    "valor": "22",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC123",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+    "fundamentacao": "Anexo IV; art. 18 §1-A",
+    "publicacao": "2006-12-14",
+    "inicio": "2018-01-01",
+    "fim": "2026-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "DOCUMENTO_ANALISADO",
+    "condicoes": "Tabela nominal histórica até recorte de 2026; repartição, sublimite e exceções separadas.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "anexo": "IV",
+    "faixa": 5,
+    "rbt12_min_exclusivo": 1800000,
+    "rbt12_max_inclusivo": 3600000,
+    "parcela_deduzir_brl": "183780"
+  },
+  {
+    "id": "SN-IV-6",
+    "grupo": "simples-nacional",
+    "tributo": "DAS",
+    "tipo": "aliquota_nominal_faixa",
+    "valor": "33",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC123",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+    "fundamentacao": "Anexo IV; art. 18 §1-A",
+    "publicacao": "2006-12-14",
+    "inicio": "2018-01-01",
+    "fim": "2026-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "DOCUMENTO_ANALISADO",
+    "condicoes": "Tabela nominal histórica até recorte de 2026; repartição, sublimite e exceções separadas.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "anexo": "IV",
+    "faixa": 6,
+    "rbt12_min_exclusivo": 3600000,
+    "rbt12_max_inclusivo": 4800000,
+    "parcela_deduzir_brl": "828000"
+  },
+  {
+    "id": "SN-V-1",
+    "grupo": "simples-nacional",
+    "tributo": "DAS",
+    "tipo": "aliquota_nominal_faixa",
+    "valor": "15.5",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC123",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+    "fundamentacao": "Anexo V; art. 18 §1-A",
+    "publicacao": "2006-12-14",
+    "inicio": "2018-01-01",
+    "fim": "2026-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "DOCUMENTO_ANALISADO",
+    "condicoes": "Tabela nominal histórica até recorte de 2026; repartição, sublimite e exceções separadas.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "anexo": "V",
+    "faixa": 1,
+    "rbt12_min_exclusivo": 0,
+    "rbt12_max_inclusivo": 180000,
+    "parcela_deduzir_brl": "0"
+  },
+  {
+    "id": "SN-V-2",
+    "grupo": "simples-nacional",
+    "tributo": "DAS",
+    "tipo": "aliquota_nominal_faixa",
+    "valor": "18",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC123",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+    "fundamentacao": "Anexo V; art. 18 §1-A",
+    "publicacao": "2006-12-14",
+    "inicio": "2018-01-01",
+    "fim": "2026-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "DOCUMENTO_ANALISADO",
+    "condicoes": "Tabela nominal histórica até recorte de 2026; repartição, sublimite e exceções separadas.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "anexo": "V",
+    "faixa": 2,
+    "rbt12_min_exclusivo": 180000,
+    "rbt12_max_inclusivo": 360000,
+    "parcela_deduzir_brl": "4500"
+  },
+  {
+    "id": "SN-V-3",
+    "grupo": "simples-nacional",
+    "tributo": "DAS",
+    "tipo": "aliquota_nominal_faixa",
+    "valor": "19.5",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC123",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+    "fundamentacao": "Anexo V; art. 18 §1-A",
+    "publicacao": "2006-12-14",
+    "inicio": "2018-01-01",
+    "fim": "2026-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "DOCUMENTO_ANALISADO",
+    "condicoes": "Tabela nominal histórica até recorte de 2026; repartição, sublimite e exceções separadas.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "anexo": "V",
+    "faixa": 3,
+    "rbt12_min_exclusivo": 360000,
+    "rbt12_max_inclusivo": 720000,
+    "parcela_deduzir_brl": "9900"
+  },
+  {
+    "id": "SN-V-4",
+    "grupo": "simples-nacional",
+    "tributo": "DAS",
+    "tipo": "aliquota_nominal_faixa",
+    "valor": "20.5",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC123",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+    "fundamentacao": "Anexo V; art. 18 §1-A",
+    "publicacao": "2006-12-14",
+    "inicio": "2018-01-01",
+    "fim": "2026-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "DOCUMENTO_ANALISADO",
+    "condicoes": "Tabela nominal histórica até recorte de 2026; repartição, sublimite e exceções separadas.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "anexo": "V",
+    "faixa": 4,
+    "rbt12_min_exclusivo": 720000,
+    "rbt12_max_inclusivo": 1800000,
+    "parcela_deduzir_brl": "17100"
+  },
+  {
+    "id": "SN-V-5",
+    "grupo": "simples-nacional",
+    "tributo": "DAS",
+    "tipo": "aliquota_nominal_faixa",
+    "valor": "23",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC123",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+    "fundamentacao": "Anexo V; art. 18 §1-A",
+    "publicacao": "2006-12-14",
+    "inicio": "2018-01-01",
+    "fim": "2026-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "DOCUMENTO_ANALISADO",
+    "condicoes": "Tabela nominal histórica até recorte de 2026; repartição, sublimite e exceções separadas.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "anexo": "V",
+    "faixa": 5,
+    "rbt12_min_exclusivo": 1800000,
+    "rbt12_max_inclusivo": 3600000,
+    "parcela_deduzir_brl": "62100"
+  },
+  {
+    "id": "SN-V-6",
+    "grupo": "simples-nacional",
+    "tributo": "DAS",
+    "tipo": "aliquota_nominal_faixa",
+    "valor": "30.5",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC123",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+    "fundamentacao": "Anexo V; art. 18 §1-A",
+    "publicacao": "2006-12-14",
+    "inicio": "2018-01-01",
+    "fim": "2026-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "DOCUMENTO_ANALISADO",
+    "condicoes": "Tabela nominal histórica até recorte de 2026; repartição, sublimite e exceções separadas.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "anexo": "V",
+    "faixa": 6,
+    "rbt12_min_exclusivo": 3600000,
+    "rbt12_max_inclusivo": 4800000,
+    "parcela_deduzir_brl": "540000"
+  },
+  {
+    "id": "SN-FATOR-R",
+    "grupo": "simples-nacional",
+    "tributo": "DAS",
+    "tipo": "fator_r",
+    "valor": "28",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC123",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+    "fundamentacao": "art. 18 §§5-J e 5-M",
+    "publicacao": "2006-12-14",
+    "inicio": null,
+    "fim": null,
+    "verificado_em": "2026-11-26",
+    "evidencia": "DOCUMENTO_ANALISADO",
+    "condicoes": "Somente atividades sujeitas à regra; folha/RBT12 conforme legislação.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  }
+]

@@ -1,0 +1,122 @@
+[
+  {
+    "id": "TRANSICAO-2029",
+    "grupo": "transicao",
+    "tributo": "ICMS_ISS",
+    "tipo": "percentual_substituicao",
+    "valor": "10",
+    "unidade": "percentual",
+    "status": "OFICIAL_FUTURA",
+    "fonte_id": "EC132",
+    "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+    "fundamentacao": "ADCT arts. 128 e 129",
+    "publicacao": "2023-12-20",
+    "inicio": "2029-01-01",
+    "fim": "2029-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "DOCUMENTO_ANALISADO",
+    "condicoes": "Percentual de redução das alíquotas dos tributos antigos; NÃO é alíquota nominal do IBS.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "TRANSICAO-2030",
+    "grupo": "transicao",
+    "tributo": "ICMS_ISS",
+    "tipo": "percentual_substituicao",
+    "valor": "20",
+    "unidade": "percentual",
+    "status": "OFICIAL_FUTURA",
+    "fonte_id": "EC132",
+    "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+    "fundamentacao": "ADCT arts. 128 e 129",
+    "publicacao": "2023-12-20",
+    "inicio": "2030-01-01",
+    "fim": "2030-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "DOCUMENTO_ANALISADO",
+    "condicoes": "Percentual de redução das alíquotas dos tributos antigos; NÃO é alíquota nominal do IBS.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "TRANSICAO-2031",
+    "grupo": "transicao",
+    "tributo": "ICMS_ISS",
+    "tipo": "percentual_substituicao",
+    "valor": "30",
+    "unidade": "percentual",
+    "status": "OFICIAL_FUTURA",
+    "fonte_id": "EC132",
+    "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+    "fundamentacao": "ADCT arts. 128 e 129",
+    "publicacao": "2023-12-20",
+    "inicio": "2031-01-01",
+    "fim": "2031-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "DOCUMENTO_ANALISADO",
+    "condicoes": "Percentual de redução das alíquotas dos tributos antigos; NÃO é alíquota nominal do IBS.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "TRANSICAO-2032",
+    "grupo": "transicao",
+    "tributo": "ICMS_ISS",
+    "tipo": "percentual_substituicao",
+    "valor": "40",
+    "unidade": "percentual",
+    "status": "OFICIAL_FUTURA",
+    "fonte_id": "EC132",
+    "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+    "fundamentacao": "ADCT arts. 128 e 129",
+    "publicacao": "2023-12-20",
+    "inicio": "2032-01-01",
+    "fim": "2032-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "DOCUMENTO_ANALISADO",
+    "condicoes": "Percentual de redução das alíquotas dos tributos antigos; NÃO é alíquota nominal do IBS.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "TRANSICAO-2033",
+    "grupo": "transicao",
+    "tributo": "ICMS_ISS",
+    "tipo": "percentual_substituicao",
+    "valor": "100",
+    "unidade": "percentual",
+    "status": "OFICIAL_FUTURA",
+    "fonte_id": "EC132",
+    "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+    "fundamentacao": "ADCT arts. 128 e 129",
+    "publicacao": "2023-12-20",
+    "inicio": "2033-01-01",
+    "fim": "2033-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "DOCUMENTO_ANALISADO",
+    "condicoes": "Percentual de redução das alíquotas dos tributos antigos; NÃO é alíquota nominal do IBS.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  }
+]

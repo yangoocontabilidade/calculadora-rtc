@@ -1,0 +1,7 @@
+{
+  "procedencia": {"repositorioOficial":"https://github.com/ReceitaFederal/calculadora-rtc-regime-regular","versao":"1.6.1","commit":"150cccbe414d4a5edea703e4f7a424af5aa222c7","licenca":"MIT","tabelaOrigem":"ALIQUOTA_AD_VALOREM_SERVICO","migracoesQueAlteram":["B0001","V0053"]},
+  "colunas": [{"nome":"AAVS_ID","tipoDeclarado":"INTEGER","decimal":false},{"nome":"AAVS_NBS_CD","tipoDeclarado":"TEXT","decimal":false},{"nome":"AAVS_AADV_ID","tipoDeclarado":"INTEGER","decimal":false},{"nome":"AAVS_INICIO_VIGENCIA","tipoDeclarado":"TEXT","decimal":false},{"nome":"AAVS_FIM_VIGENCIA","tipoDeclarado":"TEXT","decimal":false}],
+  "linhas": [
+
+  ]
+}

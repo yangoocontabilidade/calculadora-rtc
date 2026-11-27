@@ -1,0 +1,7 @@
+{
+  "procedencia": {"repositorioOficial":"https://github.com/ReceitaFederal/calculadora-rtc-regime-regular","versao":"1.6.1","commit":"150cccbe414d4a5edea703e4f7a424af5aa222c7","licenca":"MIT","tabelaOrigem":"EXCECAO_AD_VALOREM_PRODUTO","migracoesQueAlteram":["B0001","V0053"]},
+  "colunas": [{"nome":"EAVP_ID","tipoDeclarado":"INTEGER","decimal":false},{"nome":"EAVP_NCM_CD","tipoDeclarado":"TEXT","decimal":false},{"nome":"EAVP_AAVP_ID","tipoDeclarado":"INTEGER","decimal":false},{"nome":"EAVP_INICIO_VIGENCIA","tipoDeclarado":"TEXT","decimal":false},{"nome":"EAVP_FIM_VIGENCIA","tipoDeclarado":"TEXT","decimal":false}],
+  "linhas": [
+    [1,"88026000",303,"2027-01-01","2033-12-31"]
+  ]
+}

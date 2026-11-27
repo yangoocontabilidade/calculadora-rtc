@@ -1,0 +1,2493 @@
+{
+  "versao_esquema": 1,
+  "calculadora_oficial": {
+    "revisao": "1.6.1",
+    "commit": "150cccbe414d4a5edea703e4f7a424af5aa222c7",
+    "raiz_relativa": "../calculadora-rtc-regime-regular"
+  },
+  "descricao": "Índice dos recursos de teste do repositório oficial (classe R), com hash SHA-256.",
+  "recursos": [
+    {
+      "id": "REC-0001",
+      "classe": "R",
+      "tst": "TST-0412",
+      "caminho_oficial": "src/test/resources/application-testes.yml",
+      "papel": "configuracao",
+      "finalidade": "Perfil de testes do original (somente leitura do banco, serialização JSON, caches); não é entrada de cálculo",
+      "bytes": 9218,
+      "sha256": "ebf18733c8d7e7627de4f9c32b4cabffba972f574421b1428ac7e0fc081aef3a",
+      "consumidores": [
+        "CompraGovControllerArquivoTest",
+        "CompraGovControllerComObservabilidadeArquivoTest",
+        "CompraGovControllerComObservabilidadeTest",
+        "CompraGovControllerTest",
+        "CompraGovServiceComObservabilidadeTest",
+        "CompraGovServiceTest",
+        "DadosAbertosControllerTest",
+        "DadosAbertosNcmVigentesControllerIT",
+        "DadosAbertosServiceTest",
+        "ObservabilidadeControllerTest",
+        "ObservabilidadeErroGlobalControllerTest",
+        "ObservabilidadeErroGlobalServiceTest",
+        "ObservabilidadeServiceTest",
+        "OffsetDateTimeCustomDeserializerApiIntegrationTest",
+        "OffsetDateTimeCustomDeserializerJacksonConfigTest",
+        "PedagioControllerTest",
+        "PedagioServiceTest",
+        "TesteRegressaoVariosItens",
+        "TesteRegressaoVariosItensComObservabilidade",
+        "Teste_000001_1",
+        "Teste_000001_2",
+        "Teste_000001_3",
+        "Teste_000001_4",
+        "Teste_000001_5",
+        "Teste_000001_6",
+        "Teste_000001_7",
+        "Teste_000001_8",
+        "Teste_000001_9",
+        "Teste_000001_EquivalenciaAliquotasNominais",
+        "Teste_011002_1",
+        "Teste_200002_1",
+        "Teste_200002_2",
+        "Teste_200002_3",
+        "Teste_200002_4",
+        "Teste_200032_1",
+        "Teste_200032_2",
+        "Teste_200032_3",
+        "Teste_200032_4",
+        "Teste_510002_1",
+        "Teste_620001_1",
+        "Teste_BaseCalculoCibs_Controller",
+        "Teste_BaseCalculoIS_Controller",
+        "Teste_BaseCalculoUnificadaNfse_Controller",
+        "Teste_dadosabertos_10_classificacaoUnicaCbsIbs",
+        "Teste_dadosabertos_11_situacaoClassificacaoAninhada",
+        "Teste_dadosabertos_13_classificacaoUnicaIs",
+        "Teste_dadosabertos_14_tiposDfeAgrupados",
+        "Teste_dadosabertos_15_atoresAgrupados",
+        "Teste_dadosabertos_16_classificacoesPorAtores",
+        "Teste_dadosabertos_1_consultarUfs",
+        "Teste_dadosabertos_2_consultarMunicipiosPorSiglaUf",
+        "Teste_dadosabertos_3_consultarSituacoesTributariasCbsIbs",
+        "Teste_dadosabertos_4_consultarClassificacoesTributariasPorIdSituacaoTributaria",
+        "Teste_dadosabertos_5_consultarSituacoesTributariasImpostoSeletivo",
+        "Teste_dadosabertos_6_consultarNcm",
+        "Teste_dadosabertos_7_consultarNbs",
+        "Teste_dadosabertos_8_consultarFundamentacoesLegais",
+        "Teste_dadosabertos_9_classificacoesTributariasPorCst",
+        "Teste_indicador_gRed_1_presente",
+        "Teste_indicador_gRed_2_ausente",
+        "Teste_indicador_gRed_3_tributacaoRegular",
+        "Teste_indicador_gRed_4_cst515",
+        "Teste_nfse_1_consultarIndicadoresOperacao",
+        "Teste_nfse_2_consultarLocalOperacao",
+        "Teste_nfse_3_calcularBaseCalculo",
+        "Teste_nfse_4_validarIndicadorOperacao",
+        "Teste_nfse_5_consultarSituacoesClassificacoes",
+        "Teste_nomenclatura_12_determinarNomenclatura",
+        "Teste_nomenclatura_13_obrigatoriedade",
+        "Teste_pedagio_validacao_1_NumeroDuplicado",
+        "Teste_pedagio_validacao_2_NumeroZero",
+        "Teste_pedagio_validacao_3_NumeroNegativo",
+        "Teste_pedagio_validacao_4_OrigemUfMunicipioDivergentes",
+        "Teste_pedagio_validacao_5_TrechoUfMunicipioDivergentes",
+        "Teste_pedagio_validacao_6_OrigemMunicipioInvalido",
+        "Teste_pedagio_validacao_7_TrechoMunicipioInvalido",
+        "Teste_totais_1",
+        "Teste_tpdoc_1_NfeNomenclaturaNcm",
+        "Teste_tpdoc_2_NfseNomenclaturaMisto",
+        "Teste_tpdoc_3_NfcomPermissivoRigido",
+        "Teste_tpdoc_4_ClassificacaoSemAnexo",
+        "Teste_tpdoc_5_TpDocInvalido",
+        "Teste_tpdoc_6_ClassificacaoSemVinculoTipoDfe",
+        "Teste_tpdoc_7_TributacaoRegular",
+        "Teste_tpdoc_8_ImpostoSeletivo",
+        "Teste_tpdoc_9_RegressaoAnexoVigenciaExcecao",
+        "Teste_validacao_10_SituacaoTributariaNaoEncontradaException",
+        "Teste_validacao_11_NomenclaturaException",
+        "Teste_validacao_12_IncompatibilidadeSuspensaoException",
+        "Teste_validacao_13_TributacaoRegularNaoInformadaException",
+        "Teste_validacao_14_TributacaoRegularInformadaIndevidamenteException",
+        "Teste_validacao_15_ImpostoSeletivoNaoInformadoException",
+        "Teste_validacao_16_ImpostoSeletivoInformadoIndevidamenteException",
+        "Teste_validacao_17_MunicipioNaoEncontradoException",
+        "Teste_validacao_18_UfNaoEncontradaException",
+        "Teste_validacao_19_MunicipioNaoPertencenteException",
+        "Teste_validacao_1_NcmNaoEncontradaException",
+        "Teste_validacao_21_DataFatoGeradorNaoInformadaException",
+        "Teste_validacao_22_ErroFaltaImplementacaoException",
+        "Teste_validacao_23_BaseCalculoNaoInformadaException",
+        "Teste_validacao_24_BaseCalculoInconsistenteException",
+        "Teste_validacao_25_BaseCalculoMenorBaseCalculoImpostoSeletivoException",
+        "Teste_validacao_2_NcmNaoVinculadaException",
+        "Teste_validacao_3_NbsNaoEncontradaException",
+        "Teste_validacao_4_NbsNaoVinculadaException",
+        "Teste_validacao_5_NcmNbsNaoInformadasException",
+        "Teste_validacao_6_NcmNbsSimultaneasException",
+        "Teste_validacao_7_ClassificacaoTributariaNaoEncontradaException",
+        "Teste_validacao_88",
+        "Teste_validacao_8_ClassificacaoTributariaNaoVinculadaException",
+        "Teste_validacao_99",
+        "Teste_validacao_9_AliquotaAdRemNaoEncontradaException",
+        "Teste_validacao_AliquotasNominaisPorAnoFatoGerador",
+        "XmlControllerGeracaoTest",
+        "XmlControllerValidacaoTest",
+        "XmlServiceGeracaoTest",
+        "XmlServiceValidacaoTest"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0002",
+      "classe": "R",
+      "tst": "TST-0413",
+      "caminho_oficial": "src/test/resources/entradas/calculoscorretos/Teste_000001_1.json",
+      "papel": "entrada",
+      "finalidade": "Entrada de um item para o teste de integração de mesmo nome (cálculo de item por classificação)",
+      "bytes": 367,
+      "sha256": "ed845dc12113643e1764ce9d08b326db51079f9a2e9223e8c8afc41d7fa4148a",
+      "consumidores": [
+        "Teste_000001_1",
+        "Teste_000001_9"
+      ],
+      "copiado": true,
+      "copia": {
+        "caminho": "entradas/Teste_000001_1.json",
+        "sha256": "ed845dc12113643e1764ce9d08b326db51079f9a2e9223e8c8afc41d7fa4148a"
+      },
+      "motivo_sem_copia": null,
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0003",
+      "classe": "R",
+      "tst": "TST-0414",
+      "caminho_oficial": "src/test/resources/entradas/calculoscorretos/Teste_000001_2.json",
+      "papel": "entrada",
+      "finalidade": "Entrada de um item para o teste de integração de mesmo nome (cálculo de item por classificação)",
+      "bytes": 791,
+      "sha256": "cb2fc05886ad38036c99aea2752a85a56fde0084474812a997236d66cbd15a42",
+      "consumidores": [
+        "Teste_000001_2",
+        "Teste_000001_9",
+        "Teste_000001_EquivalenciaAliquotasNominais",
+        "Teste_validacao_23_BaseCalculoNaoInformadaException"
+      ],
+      "copiado": true,
+      "copia": {
+        "caminho": "entradas/Teste_000001_2.json",
+        "sha256": "cb2fc05886ad38036c99aea2752a85a56fde0084474812a997236d66cbd15a42"
+      },
+      "motivo_sem_copia": null,
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0004",
+      "classe": "R",
+      "tst": "TST-0415",
+      "caminho_oficial": "src/test/resources/entradas/calculoscorretos/Teste_000001_3.json",
+      "papel": "entrada",
+      "finalidade": "Entrada de um item para o teste de integração de mesmo nome (cálculo de item por classificação)",
+      "bytes": 462,
+      "sha256": "cc1fe7e176e2a4c1e9de837f9a45983f8cf49bae8c44fec6f179e7c93a66783f",
+      "consumidores": [
+        "Teste_000001_3"
+      ],
+      "copiado": true,
+      "copia": {
+        "caminho": "entradas/Teste_000001_3.json",
+        "sha256": "cc1fe7e176e2a4c1e9de837f9a45983f8cf49bae8c44fec6f179e7c93a66783f"
+      },
+      "motivo_sem_copia": null,
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0005",
+      "classe": "R",
+      "tst": "TST-0416",
+      "caminho_oficial": "src/test/resources/entradas/calculoscorretos/Teste_000001_4.json",
+      "papel": "entrada",
+      "finalidade": "Entrada de um item para o teste de integração de mesmo nome (cálculo de item por classificação)",
+      "bytes": 886,
+      "sha256": "9fa882d0400c3f3932a7049128530416fd492f5462f111f16f4f25f2ccb10a8c",
+      "consumidores": [
+        "Teste_000001_4"
+      ],
+      "copiado": true,
+      "copia": {
+        "caminho": "entradas/Teste_000001_4.json",
+        "sha256": "9fa882d0400c3f3932a7049128530416fd492f5462f111f16f4f25f2ccb10a8c"
+      },
+      "motivo_sem_copia": null,
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0006",
+      "classe": "R",
+      "tst": "TST-0417",
+      "caminho_oficial": "src/test/resources/entradas/calculoscorretos/Teste_000001_5.json",
+      "papel": "entrada",
+      "finalidade": "Entrada de um item para o teste de integração de mesmo nome (cálculo de item por classificação)",
+      "bytes": 490,
+      "sha256": "4559920b0f2e4e0d41d11986a8ac741febc55601dfb3365724aa463baea2b5d5",
+      "consumidores": [
+        "Teste_000001_5"
+      ],
+      "copiado": true,
+      "copia": {
+        "caminho": "entradas/Teste_000001_5.json",
+        "sha256": "4559920b0f2e4e0d41d11986a8ac741febc55601dfb3365724aa463baea2b5d5"
+      },
+      "motivo_sem_copia": null,
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0007",
+      "classe": "R",
+      "tst": "TST-0418",
+      "caminho_oficial": "src/test/resources/entradas/calculoscorretos/Teste_000001_6.json",
+      "papel": "entrada",
+      "finalidade": "Entrada de um item para o teste de integração de mesmo nome (cálculo de item por classificação)",
+      "bytes": 767,
+      "sha256": "bf0547412e6c05b65ee8df4ce56a54818c4d656a98322a2bb65278b692bdcffd",
+      "consumidores": [
+        "Teste_000001_6"
+      ],
+      "copiado": true,
+      "copia": {
+        "caminho": "entradas/Teste_000001_6.json",
+        "sha256": "bf0547412e6c05b65ee8df4ce56a54818c4d656a98322a2bb65278b692bdcffd"
+      },
+      "motivo_sem_copia": null,
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0008",
+      "classe": "R",
+      "tst": "TST-0419",
+      "caminho_oficial": "src/test/resources/entradas/calculoscorretos/Teste_000001_7.json",
+      "papel": "entrada",
+      "finalidade": "Entrada de um item para o teste de integração de mesmo nome (cálculo de item por classificação)",
+      "bytes": 585,
+      "sha256": "3de215093f945a7a94fa5be0dcab417f4c68d4f6e5d72bfbdcf618523988c748",
+      "consumidores": [
+        "Teste_000001_7"
+      ],
+      "copiado": true,
+      "copia": {
+        "caminho": "entradas/Teste_000001_7.json",
+        "sha256": "3de215093f945a7a94fa5be0dcab417f4c68d4f6e5d72bfbdcf618523988c748"
+      },
+      "motivo_sem_copia": null,
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0009",
+      "classe": "R",
+      "tst": "TST-0420",
+      "caminho_oficial": "src/test/resources/entradas/calculoscorretos/Teste_000001_8.json",
+      "papel": "entrada",
+      "finalidade": "Entrada de um item para o teste de integração de mesmo nome (cálculo de item por classificação)",
+      "bytes": 862,
+      "sha256": "36811d413d1ca719a1f210fd0a782d48ffad49e5d7f09a7762ffd4027dce286e",
+      "consumidores": [
+        "Teste_000001_8"
+      ],
+      "copiado": true,
+      "copia": {
+        "caminho": "entradas/Teste_000001_8.json",
+        "sha256": "36811d413d1ca719a1f210fd0a782d48ffad49e5d7f09a7762ffd4027dce286e"
+      },
+      "motivo_sem_copia": null,
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0010",
+      "classe": "R",
+      "tst": "TST-0421",
+      "caminho_oficial": "src/test/resources/entradas/calculoscorretos/Teste_011002_1.json",
+      "papel": "entrada",
+      "finalidade": "Entrada de um item para o teste de integração de mesmo nome (cálculo de item por classificação)",
+      "bytes": 368,
+      "sha256": "2207016f49903dec4140690694f2febe76ada271834fecd1614ce6a8c38f8f1d",
+      "consumidores": [
+        "Teste_011002_1"
+      ],
+      "copiado": true,
+      "copia": {
+        "caminho": "entradas/Teste_011002_1.json",
+        "sha256": "2207016f49903dec4140690694f2febe76ada271834fecd1614ce6a8c38f8f1d"
+      },
+      "motivo_sem_copia": null,
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0011",
+      "classe": "R",
+      "tst": "TST-0422",
+      "caminho_oficial": "src/test/resources/entradas/calculoscorretos/Teste_200002_1.json",
+      "papel": "entrada",
+      "finalidade": "Entrada de um item para o teste de integração de mesmo nome (cálculo de item por classificação)",
+      "bytes": 367,
+      "sha256": "5945e832fb92dbadd9e301d94708cf850c4c195b0df7097c6ac2f4287b91351f",
+      "consumidores": [
+        "Teste_200002_1"
+      ],
+      "copiado": true,
+      "copia": {
+        "caminho": "entradas/Teste_200002_1.json",
+        "sha256": "5945e832fb92dbadd9e301d94708cf850c4c195b0df7097c6ac2f4287b91351f"
+      },
+      "motivo_sem_copia": null,
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0012",
+      "classe": "R",
+      "tst": "TST-0423",
+      "caminho_oficial": "src/test/resources/entradas/calculoscorretos/Teste_200002_2.json",
+      "papel": "entrada",
+      "finalidade": "Entrada de um item para o teste de integração de mesmo nome (cálculo de item por classificação)",
+      "bytes": 791,
+      "sha256": "eefec89ee40753056435ba917754c794d22a93b6c2d6935ba320bcc186f28505",
+      "consumidores": [
+        "Teste_200002_2"
+      ],
+      "copiado": true,
+      "copia": {
+        "caminho": "entradas/Teste_200002_2.json",
+        "sha256": "eefec89ee40753056435ba917754c794d22a93b6c2d6935ba320bcc186f28505"
+      },
+      "motivo_sem_copia": null,
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0013",
+      "classe": "R",
+      "tst": "TST-0424",
+      "caminho_oficial": "src/test/resources/entradas/calculoscorretos/Teste_200002_3.json",
+      "papel": "entrada",
+      "finalidade": "Entrada de um item para o teste de integração de mesmo nome (cálculo de item por classificação)",
+      "bytes": 462,
+      "sha256": "9b68cc378ad71e17d66e5c14c3f66335c5966761716d9917d81b6e7c6279ed99",
+      "consumidores": [
+        "Teste_200002_3"
+      ],
+      "copiado": true,
+      "copia": {
+        "caminho": "entradas/Teste_200002_3.json",
+        "sha256": "9b68cc378ad71e17d66e5c14c3f66335c5966761716d9917d81b6e7c6279ed99"
+      },
+      "motivo_sem_copia": null,
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0014",
+      "classe": "R",
+      "tst": "TST-0425",
+      "caminho_oficial": "src/test/resources/entradas/calculoscorretos/Teste_200002_4.json",
+      "papel": "entrada",
+      "finalidade": "Entrada de um item para o teste de integração de mesmo nome (cálculo de item por classificação)",
+      "bytes": 886,
+      "sha256": "6ffa085c9e1c6366b1498bb8cdff62dc8015f85c08c247f4f5e40e0d362f1d84",
+      "consumidores": [
+        "Teste_200002_4"
+      ],
+      "copiado": true,
+      "copia": {
+        "caminho": "entradas/Teste_200002_4.json",
+        "sha256": "6ffa085c9e1c6366b1498bb8cdff62dc8015f85c08c247f4f5e40e0d362f1d84"
+      },
+      "motivo_sem_copia": null,
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0015",
+      "classe": "R",
+      "tst": "TST-0426",
+      "caminho_oficial": "src/test/resources/entradas/calculoscorretos/Teste_200032_1.json",
+      "papel": "entrada",
+      "finalidade": "Entrada de um item para o teste de integração de mesmo nome (cálculo de item por classificação)",
+      "bytes": 367,
+      "sha256": "3811ecbf786473daf9709937e6c06eb329d92bfeea1196cef71bc3aae2c594bd",
+      "consumidores": [
+        "Teste_200032_1"
+      ],
+      "copiado": true,
+      "copia": {
+        "caminho": "entradas/Teste_200032_1.json",
+        "sha256": "3811ecbf786473daf9709937e6c06eb329d92bfeea1196cef71bc3aae2c594bd"
+      },
+      "motivo_sem_copia": null,
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0016",
+      "classe": "R",
+      "tst": "TST-0427",
+      "caminho_oficial": "src/test/resources/entradas/calculoscorretos/Teste_200032_2.json",
+      "papel": "entrada",
+      "finalidade": "Entrada de um item para o teste de integração de mesmo nome (cálculo de item por classificação)",
+      "bytes": 791,
+      "sha256": "5c6b0f1bd426bef00bb801cc74b5c1e95b5e4a6e392c0c18c90969d7fde8e8a7",
+      "consumidores": [
+        "Teste_200032_2"
+      ],
+      "copiado": true,
+      "copia": {
+        "caminho": "entradas/Teste_200032_2.json",
+        "sha256": "5c6b0f1bd426bef00bb801cc74b5c1e95b5e4a6e392c0c18c90969d7fde8e8a7"
+      },
+      "motivo_sem_copia": null,
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0017",
+      "classe": "R",
+      "tst": "TST-0428",
+      "caminho_oficial": "src/test/resources/entradas/calculoscorretos/Teste_200032_3.json",
+      "papel": "entrada",
+      "finalidade": "Entrada de um item para o teste de integração de mesmo nome (cálculo de item por classificação)",
+      "bytes": 462,
+      "sha256": "ea70262ce5b4891adff01808848ded2bba968d0ebb13030a1289ebb54ad33ca6",
+      "consumidores": [
+        "Teste_200032_3"
+      ],
+      "copiado": true,
+      "copia": {
+        "caminho": "entradas/Teste_200032_3.json",
+        "sha256": "ea70262ce5b4891adff01808848ded2bba968d0ebb13030a1289ebb54ad33ca6"
+      },
+      "motivo_sem_copia": null,
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0018",
+      "classe": "R",
+      "tst": "TST-0429",
+      "caminho_oficial": "src/test/resources/entradas/calculoscorretos/Teste_200032_4.json",
+      "papel": "entrada",
+      "finalidade": "Entrada de um item para o teste de integração de mesmo nome (cálculo de item por classificação)",
+      "bytes": 886,
+      "sha256": "bc655b2e0823b26f3526da1a135e07ad8074438603ee6e36c3b0fa8e657f6446",
+      "consumidores": [
+        "Teste_200032_4"
+      ],
+      "copiado": true,
+      "copia": {
+        "caminho": "entradas/Teste_200032_4.json",
+        "sha256": "bc655b2e0823b26f3526da1a135e07ad8074438603ee6e36c3b0fa8e657f6446"
+      },
+      "motivo_sem_copia": null,
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0019",
+      "classe": "R",
+      "tst": "TST-0430",
+      "caminho_oficial": "src/test/resources/entradas/calculoscorretos/Teste_510002_1.json",
+      "papel": "entrada",
+      "finalidade": "Entrada de um item para o teste de integração de mesmo nome (cálculo de item por classificação)",
+      "bytes": 367,
+      "sha256": "8d6e40abf496ab3d5cbb978bac2c21e903bc936e6601a5655738e7067da92738",
+      "consumidores": [
+        "Teste_510002_1"
+      ],
+      "copiado": true,
+      "copia": {
+        "caminho": "entradas/Teste_510002_1.json",
+        "sha256": "8d6e40abf496ab3d5cbb978bac2c21e903bc936e6601a5655738e7067da92738"
+      },
+      "motivo_sem_copia": null,
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0020",
+      "classe": "R",
+      "tst": "TST-0431",
+      "caminho_oficial": "src/test/resources/entradas/calculoscorretos/Teste_620001_1.json",
+      "papel": "entrada",
+      "finalidade": "Entrada de um item para o teste de integração de mesmo nome (cálculo de item por classificação)",
+      "bytes": 368,
+      "sha256": "956d44e74579f6683c437734d1e6a228bb0f4b3a62c34022ac23985c62ede99e",
+      "consumidores": [
+        "Teste_620001_1"
+      ],
+      "copiado": true,
+      "copia": {
+        "caminho": "entradas/Teste_620001_1.json",
+        "sha256": "956d44e74579f6683c437734d1e6a228bb0f4b3a62c34022ac23985c62ede99e"
+      },
+      "motivo_sem_copia": null,
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0021",
+      "classe": "R",
+      "tst": "TST-0432",
+      "caminho_oficial": "src/test/resources/entradas/calculoscorretos/compras-governamentais/entrada.json",
+      "papel": "entrada",
+      "finalidade": "Entrada de compra governamental (tpEnteGov 2) com tributação regular e imposto seletivo; o esperado está nos testes Java",
+      "bytes": 963,
+      "sha256": "608497b168787ce228e5ab156eed3ab2db4a9a7b208c375bbb35b89e338de500",
+      "consumidores": [
+        "CompraGovControllerComObservabilidadeTest",
+        "CompraGovControllerTest",
+        "CompraGovServiceComObservabilidadeTest",
+        "CompraGovServiceTest"
+      ],
+      "copiado": true,
+      "copia": {
+        "caminho": "entradas/compras-governamentais/entrada.json",
+        "sha256": "608497b168787ce228e5ab156eed3ab2db4a9a7b208c375bbb35b89e338de500"
+      },
+      "motivo_sem_copia": null,
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0022",
+      "classe": "R",
+      "tst": "TST-0433",
+      "caminho_oficial": "src/test/resources/entradas/calculoscorretos/compras-governamentais/testes/cenario_00_tipo_ente_invalido_input.json",
+      "papel": "entrada",
+      "finalidade": "Entrada de um cenário de compras governamentais",
+      "bytes": 554,
+      "sha256": "58fac2e2e07cebb8d9596f5d64cdf57bdc544fd7f6f6392aca0e3674b6ac69cf",
+      "consumidores": [
+        "CompraGovControllerArquivoTest",
+        "CompraGovControllerComObservabilidadeArquivoTest"
+      ],
+      "copiado": true,
+      "copia": {
+        "caminho": "entradas/compras-governamentais/testes/cenario_00_tipo_ente_invalido_input.json",
+        "sha256": "58fac2e2e07cebb8d9596f5d64cdf57bdc544fd7f6f6392aca0e3674b6ac69cf"
+      },
+      "motivo_sem_copia": null,
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0023",
+      "classe": "R",
+      "tst": "TST-0434",
+      "caminho_oficial": "src/test/resources/entradas/calculoscorretos/compras-governamentais/testes/cenario_00_tipo_operacao_invalido_input.json",
+      "papel": "entrada",
+      "finalidade": "Entrada de um cenário de compras governamentais",
+      "bytes": 554,
+      "sha256": "be95e3f9740542d0bc241a9fc762a57f9bd00e198463bca660265e0d5e1e46fa",
+      "consumidores": [
+        "CompraGovControllerArquivoTest",
+        "CompraGovControllerComObservabilidadeArquivoTest"
+      ],
+      "copiado": true,
+      "copia": {
+        "caminho": "entradas/compras-governamentais/testes/cenario_00_tipo_operacao_invalido_input.json",
+        "sha256": "be95e3f9740542d0bc241a9fc762a57f9bd00e198463bca660265e0d5e1e46fa"
+      },
+      "motivo_sem_copia": null,
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0024",
+      "classe": "R",
+      "tst": "TST-0435",
+      "caminho_oficial": "src/test/resources/entradas/calculoscorretos/compras-governamentais/testes/cenario_01_uniao_input.json",
+      "papel": "entrada",
+      "finalidade": "Entrada de um cenário de compras governamentais",
+      "bytes": 554,
+      "sha256": "6599ca523303be1fc56de01a180552fcc5bbd30a0b66d973bbcc75838a148c43",
+      "consumidores": [
+        "CompraGovControllerArquivoTest",
+        "CompraGovControllerComObservabilidadeArquivoTest"
+      ],
+      "copiado": true,
+      "copia": {
+        "caminho": "entradas/compras-governamentais/testes/cenario_01_uniao_input.json",
+        "sha256": "6599ca523303be1fc56de01a180552fcc5bbd30a0b66d973bbcc75838a148c43"
+      },
+      "motivo_sem_copia": null,
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0025",
+      "classe": "R",
+      "tst": "TST-0437",
+      "caminho_oficial": "src/test/resources/entradas/calculoscorretos/compras-governamentais/testes/cenario_01_uniao_output_observabilidade.json",
+      "papel": "saida_esperada",
+      "finalidade": "Saída esperada do cenário de compras governamentais no endpoint de observabilidade",
+      "bytes": 2914,
+      "sha256": "63f1c3e4fcfcf37bc91f95a3d22adf55300e62509b17722a90cb1f2436d86020",
+      "consumidores": [
+        "CompraGovControllerComObservabilidadeArquivoTest"
+      ],
+      "copiado": true,
+      "copia": {
+        "caminho": "entradas/compras-governamentais/testes/cenario_01_uniao_output_observabilidade.json",
+        "sha256": "63f1c3e4fcfcf37bc91f95a3d22adf55300e62509b17722a90cb1f2436d86020"
+      },
+      "motivo_sem_copia": null,
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0026",
+      "classe": "R",
+      "tst": "TST-0436",
+      "caminho_oficial": "src/test/resources/entradas/calculoscorretos/compras-governamentais/testes/cenario_01_uniao_output_regime_geral.json",
+      "papel": "saida_esperada",
+      "finalidade": "Saída esperada do cenário de compras governamentais no endpoint de regime geral (comparação leniente de texto)",
+      "bytes": 2905,
+      "sha256": "a252a78c91febe7220d7a7a41893f5dd212b77f16763b8f1216dae4f4c5f17ff",
+      "consumidores": [
+        "CompraGovControllerArquivoTest"
+      ],
+      "copiado": true,
+      "copia": {
+        "caminho": "entradas/compras-governamentais/testes/cenario_01_uniao_output_regime_geral.json",
+        "sha256": "a252a78c91febe7220d7a7a41893f5dd212b77f16763b8f1216dae4f4c5f17ff"
+      },
+      "motivo_sem_copia": null,
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0027",
+      "classe": "R",
+      "tst": "TST-0438",
+      "caminho_oficial": "src/test/resources/entradas/calculoscorretos/compras-governamentais/testes/cenario_02_estado_input.json",
+      "papel": "entrada",
+      "finalidade": "Entrada de um cenário de compras governamentais",
+      "bytes": 554,
+      "sha256": "f1aca57b95806d0e51b9856d94cd68a6d85f4f16db7b4bf6df07eca3c37b8f2b",
+      "consumidores": [
+        "CompraGovControllerArquivoTest",
+        "CompraGovControllerComObservabilidadeArquivoTest"
+      ],
+      "copiado": true,
+      "copia": {
+        "caminho": "entradas/compras-governamentais/testes/cenario_02_estado_input.json",
+        "sha256": "f1aca57b95806d0e51b9856d94cd68a6d85f4f16db7b4bf6df07eca3c37b8f2b"
+      },
+      "motivo_sem_copia": null,
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0028",
+      "classe": "R",
+      "tst": "TST-0440",
+      "caminho_oficial": "src/test/resources/entradas/calculoscorretos/compras-governamentais/testes/cenario_02_estado_output_observabilidade.json",
+      "papel": "saida_esperada",
+      "finalidade": "Saída esperada do cenário de compras governamentais no endpoint de observabilidade",
+      "bytes": 2914,
+      "sha256": "caa06e30761fdf862d1b10d5ded4b1d73ca994cdc422b1648358f171f145044c",
+      "consumidores": [
+        "CompraGovControllerComObservabilidadeArquivoTest"
+      ],
+      "copiado": true,
+      "copia": {
+        "caminho": "entradas/compras-governamentais/testes/cenario_02_estado_output_observabilidade.json",
+        "sha256": "caa06e30761fdf862d1b10d5ded4b1d73ca994cdc422b1648358f171f145044c"
+      },
+      "motivo_sem_copia": null,
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0029",
+      "classe": "R",
+      "tst": "TST-0439",
+      "caminho_oficial": "src/test/resources/entradas/calculoscorretos/compras-governamentais/testes/cenario_02_estado_output_regime_geral.json",
+      "papel": "saida_esperada",
+      "finalidade": "Saída esperada do cenário de compras governamentais no endpoint de regime geral (comparação leniente de texto)",
+      "bytes": 2905,
+      "sha256": "3b66a2050a56a3eb1ccfc32327a3d594b419cc6d03491352df5d3ac54c1ed99d",
+      "consumidores": [
+        "CompraGovControllerArquivoTest"
+      ],
+      "copiado": true,
+      "copia": {
+        "caminho": "entradas/compras-governamentais/testes/cenario_02_estado_output_regime_geral.json",
+        "sha256": "3b66a2050a56a3eb1ccfc32327a3d594b419cc6d03491352df5d3ac54c1ed99d"
+      },
+      "motivo_sem_copia": null,
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0030",
+      "classe": "R",
+      "tst": "TST-0441",
+      "caminho_oficial": "src/test/resources/entradas/calculoscorretos/compras-governamentais/testes/cenario_03_distrito_federal_input.json",
+      "papel": "entrada",
+      "finalidade": "Entrada de um cenário de compras governamentais",
+      "bytes": 554,
+      "sha256": "3d6d193e4260d889e73bbc250ea38fddbfe5500a91224485b97fe592ad380088",
+      "consumidores": [
+        "CompraGovControllerArquivoTest",
+        "CompraGovControllerComObservabilidadeArquivoTest"
+      ],
+      "copiado": true,
+      "copia": {
+        "caminho": "entradas/compras-governamentais/testes/cenario_03_distrito_federal_input.json",
+        "sha256": "3d6d193e4260d889e73bbc250ea38fddbfe5500a91224485b97fe592ad380088"
+      },
+      "motivo_sem_copia": null,
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0031",
+      "classe": "R",
+      "tst": "TST-0443",
+      "caminho_oficial": "src/test/resources/entradas/calculoscorretos/compras-governamentais/testes/cenario_03_distrito_federal_output_observabilidade.json",
+      "papel": "saida_esperada",
+      "finalidade": "Saída esperada do cenário de compras governamentais no endpoint de observabilidade",
+      "bytes": 2914,
+      "sha256": "de65dafa8f3935724e35bef71e799a2db7935b33ebdfa5e32726ac8f6c177617",
+      "consumidores": [
+        "CompraGovControllerComObservabilidadeArquivoTest"
+      ],
+      "copiado": true,
+      "copia": {
+        "caminho": "entradas/compras-governamentais/testes/cenario_03_distrito_federal_output_observabilidade.json",
+        "sha256": "de65dafa8f3935724e35bef71e799a2db7935b33ebdfa5e32726ac8f6c177617"
+      },
+      "motivo_sem_copia": null,
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0032",
+      "classe": "R",
+      "tst": "TST-0442",
+      "caminho_oficial": "src/test/resources/entradas/calculoscorretos/compras-governamentais/testes/cenario_03_distrito_federal_output_regime_geral.json",
+      "papel": "saida_esperada",
+      "finalidade": "Saída esperada do cenário de compras governamentais no endpoint de regime geral (comparação leniente de texto)",
+      "bytes": 2905,
+      "sha256": "8c9382ca9bc2478a9b696cc3c78030c27ecde84ed94cc71495dd5c785611a80c",
+      "consumidores": [
+        "CompraGovControllerArquivoTest"
+      ],
+      "copiado": true,
+      "copia": {
+        "caminho": "entradas/compras-governamentais/testes/cenario_03_distrito_federal_output_regime_geral.json",
+        "sha256": "8c9382ca9bc2478a9b696cc3c78030c27ecde84ed94cc71495dd5c785611a80c"
+      },
+      "motivo_sem_copia": null,
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0033",
+      "classe": "R",
+      "tst": "TST-0444",
+      "caminho_oficial": "src/test/resources/entradas/calculoscorretos/compras-governamentais/testes/cenario_04_municipio_input.json",
+      "papel": "entrada",
+      "finalidade": "Entrada de um cenário de compras governamentais",
+      "bytes": 554,
+      "sha256": "8783b7a79aa0a19075b3bb1a29b7dd225cba0be02d6376ad605686bdff8c73ea",
+      "consumidores": [
+        "CompraGovControllerArquivoTest",
+        "CompraGovControllerComObservabilidadeArquivoTest"
+      ],
+      "copiado": true,
+      "copia": {
+        "caminho": "entradas/compras-governamentais/testes/cenario_04_municipio_input.json",
+        "sha256": "8783b7a79aa0a19075b3bb1a29b7dd225cba0be02d6376ad605686bdff8c73ea"
+      },
+      "motivo_sem_copia": null,
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0034",
+      "classe": "R",
+      "tst": "TST-0446",
+      "caminho_oficial": "src/test/resources/entradas/calculoscorretos/compras-governamentais/testes/cenario_04_municipio_output_observabilidade.json",
+      "papel": "saida_esperada",
+      "finalidade": "Saída esperada do cenário de compras governamentais no endpoint de observabilidade",
+      "bytes": 2914,
+      "sha256": "1334956a3aa6ed316097c410e5f5cbf2d011332e09ca5d5f12331e622c537248",
+      "consumidores": [
+        "CompraGovControllerComObservabilidadeArquivoTest"
+      ],
+      "copiado": true,
+      "copia": {
+        "caminho": "entradas/compras-governamentais/testes/cenario_04_municipio_output_observabilidade.json",
+        "sha256": "1334956a3aa6ed316097c410e5f5cbf2d011332e09ca5d5f12331e622c537248"
+      },
+      "motivo_sem_copia": null,
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0035",
+      "classe": "R",
+      "tst": "TST-0445",
+      "caminho_oficial": "src/test/resources/entradas/calculoscorretos/compras-governamentais/testes/cenario_04_municipio_output_regime_geral.json",
+      "papel": "saida_esperada",
+      "finalidade": "Saída esperada do cenário de compras governamentais no endpoint de regime geral (comparação leniente de texto)",
+      "bytes": 2905,
+      "sha256": "970f7a9b2c44d80f6fb04af82f490a742a242e9b581fb9ff915cb0bf6ac260c1",
+      "consumidores": [
+        "CompraGovControllerArquivoTest"
+      ],
+      "copiado": true,
+      "copia": {
+        "caminho": "entradas/compras-governamentais/testes/cenario_04_municipio_output_regime_geral.json",
+        "sha256": "970f7a9b2c44d80f6fb04af82f490a742a242e9b581fb9ff915cb0bf6ac260c1"
+      },
+      "motivo_sem_copia": null,
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0036",
+      "classe": "R",
+      "tst": "TST-0447",
+      "caminho_oficial": "src/test/resources/entradas/calculoscorretos/compras-governamentais/testes/cenario_05_consorcio_input.json",
+      "papel": "entrada",
+      "finalidade": "Entrada de um cenário de compras governamentais",
+      "bytes": 554,
+      "sha256": "fba1f304459f9fdb891f8eef18f48e414b50bb689c64005ed1a0262cedeac1ee",
+      "consumidores": [
+        "CompraGovControllerArquivoTest",
+        "CompraGovControllerComObservabilidadeArquivoTest"
+      ],
+      "copiado": true,
+      "copia": {
+        "caminho": "entradas/compras-governamentais/testes/cenario_05_consorcio_input.json",
+        "sha256": "fba1f304459f9fdb891f8eef18f48e414b50bb689c64005ed1a0262cedeac1ee"
+      },
+      "motivo_sem_copia": null,
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0037",
+      "classe": "R",
+      "tst": "TST-0449",
+      "caminho_oficial": "src/test/resources/entradas/calculoscorretos/compras-governamentais/testes/cenario_05_consorcio_output_observabilidade.json",
+      "papel": "saida_esperada",
+      "finalidade": "Saída esperada do cenário de compras governamentais no endpoint de observabilidade",
+      "bytes": 2914,
+      "sha256": "a51b95119a561a05c3a938b90114ba6900849cf19c408514e6c33e256bed26c3",
+      "consumidores": [
+        "CompraGovControllerComObservabilidadeArquivoTest"
+      ],
+      "copiado": true,
+      "copia": {
+        "caminho": "entradas/compras-governamentais/testes/cenario_05_consorcio_output_observabilidade.json",
+        "sha256": "a51b95119a561a05c3a938b90114ba6900849cf19c408514e6c33e256bed26c3"
+      },
+      "motivo_sem_copia": null,
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0038",
+      "classe": "R",
+      "tst": "TST-0448",
+      "caminho_oficial": "src/test/resources/entradas/calculoscorretos/compras-governamentais/testes/cenario_05_consorcio_output_regime_geral.json",
+      "papel": "saida_esperada",
+      "finalidade": "Saída esperada do cenário de compras governamentais no endpoint de regime geral (comparação leniente de texto)",
+      "bytes": 2905,
+      "sha256": "95a43853323b0df6b2a8eaf4ff1dc0503789b348c6e7e2a122550049078f00af",
+      "consumidores": [
+        "CompraGovControllerArquivoTest"
+      ],
+      "copiado": true,
+      "copia": {
+        "caminho": "entradas/compras-governamentais/testes/cenario_05_consorcio_output_regime_geral.json",
+        "sha256": "95a43853323b0df6b2a8eaf4ff1dc0503789b348c6e7e2a122550049078f00af"
+      },
+      "motivo_sem_copia": null,
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0039",
+      "classe": "R",
+      "tst": "TST-0450",
+      "caminho_oficial": "src/test/resources/entradas/calculoscorretos/compras-governamentais/testes/cenario_06_comite_gestor_input.json",
+      "papel": "entrada",
+      "finalidade": "Entrada de um cenário de compras governamentais",
+      "bytes": 554,
+      "sha256": "c873a399ffdef1483e9c32569958cbfc67b195b6e430a57609dee4fdeebb1404",
+      "consumidores": [
+        "CompraGovControllerArquivoTest",
+        "CompraGovControllerComObservabilidadeArquivoTest"
+      ],
+      "copiado": true,
+      "copia": {
+        "caminho": "entradas/compras-governamentais/testes/cenario_06_comite_gestor_input.json",
+        "sha256": "c873a399ffdef1483e9c32569958cbfc67b195b6e430a57609dee4fdeebb1404"
+      },
+      "motivo_sem_copia": null,
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0040",
+      "classe": "R",
+      "tst": "TST-0452",
+      "caminho_oficial": "src/test/resources/entradas/calculoscorretos/compras-governamentais/testes/cenario_06_comite_gestor_output_observabilidade.json",
+      "papel": "saida_esperada",
+      "finalidade": "Saída esperada do cenário de compras governamentais no endpoint de observabilidade",
+      "bytes": 2914,
+      "sha256": "89638469f9c00d4629a3050dd747cbff865d9dcfdc720722ec118e64202cab7e",
+      "consumidores": [
+        "CompraGovControllerComObservabilidadeArquivoTest"
+      ],
+      "copiado": true,
+      "copia": {
+        "caminho": "entradas/compras-governamentais/testes/cenario_06_comite_gestor_output_observabilidade.json",
+        "sha256": "89638469f9c00d4629a3050dd747cbff865d9dcfdc720722ec118e64202cab7e"
+      },
+      "motivo_sem_copia": null,
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0041",
+      "classe": "R",
+      "tst": "TST-0451",
+      "caminho_oficial": "src/test/resources/entradas/calculoscorretos/compras-governamentais/testes/cenario_06_comite_gestor_output_regime_geral.json",
+      "papel": "saida_esperada",
+      "finalidade": "Saída esperada do cenário de compras governamentais no endpoint de regime geral (comparação leniente de texto)",
+      "bytes": 2905,
+      "sha256": "bd59a6e8890a2a4149e8e2541b08c581f0d4e99715cfbc29b622b9e6e552d5f2",
+      "consumidores": [
+        "CompraGovControllerArquivoTest"
+      ],
+      "copiado": true,
+      "copia": {
+        "caminho": "entradas/compras-governamentais/testes/cenario_06_comite_gestor_output_regime_geral.json",
+        "sha256": "bd59a6e8890a2a4149e8e2541b08c581f0d4e99715cfbc29b622b9e6e552d5f2"
+      },
+      "motivo_sem_copia": null,
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0042",
+      "classe": "R",
+      "tst": "TST-0453",
+      "caminho_oficial": "src/test/resources/entradas/calculoscorretos/observabilidade/entrada.json",
+      "papel": "entrada",
+      "finalidade": "Entrada do modo de observabilidade com itens válidos e inválidos",
+      "bytes": 3172,
+      "sha256": "26ea68ae9490c62bf261ab3f3f08c47552527c54250a24cf9227ea390250fbb4",
+      "consumidores": [
+        "ObservabilidadeControllerTest",
+        "ObservabilidadeServiceTest"
+      ],
+      "copiado": true,
+      "copia": {
+        "caminho": "entradas/observabilidade/entrada.json",
+        "sha256": "26ea68ae9490c62bf261ab3f3f08c47552527c54250a24cf9227ea390250fbb4"
+      },
+      "motivo_sem_copia": null,
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0043",
+      "classe": "R",
+      "tst": "TST-0454",
+      "caminho_oficial": "src/test/resources/entradas/calculoscorretos/observabilidade/entrada_com_erro_422.json",
+      "papel": "entrada",
+      "finalidade": "Entrada do modo de observabilidade com itens válidos e inválidos",
+      "bytes": 806,
+      "sha256": "9b38bd31ab8bce3ac83771dc559cbeba2b6819418451fde1394ee382cbcee7d3",
+      "consumidores": [
+        "ObservabilidadeErroGlobalControllerTest",
+        "ObservabilidadeErroGlobalServiceTest"
+      ],
+      "copiado": true,
+      "copia": {
+        "caminho": "entradas/observabilidade/entrada_com_erro_422.json",
+        "sha256": "9b38bd31ab8bce3ac83771dc559cbeba2b6819418451fde1394ee382cbcee7d3"
+      },
+      "motivo_sem_copia": null,
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0044",
+      "classe": "R",
+      "tst": "TST-0455",
+      "caminho_oficial": "src/test/resources/entradas/calculoscorretos/observabilidade/entrada_com_erro_global.json",
+      "papel": "entrada",
+      "finalidade": "Entrada do modo de observabilidade com itens válidos e inválidos",
+      "bytes": 805,
+      "sha256": "6041abc2dcd38d2765ae646f02105e8e0be868b26afceafebcb487e897970ae0",
+      "consumidores": [
+        "ObservabilidadeErroGlobalControllerTest",
+        "ObservabilidadeErroGlobalServiceTest"
+      ],
+      "copiado": true,
+      "copia": {
+        "caminho": "entradas/observabilidade/entrada_com_erro_global.json",
+        "sha256": "6041abc2dcd38d2765ae646f02105e8e0be868b26afceafebcb487e897970ae0"
+      },
+      "motivo_sem_copia": null,
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0045",
+      "classe": "R",
+      "tst": "TST-0456",
+      "caminho_oficial": "src/test/resources/entradas/calculoscorretos/totais/Teste_totais_1.json",
+      "papel": "entrada",
+      "finalidade": "Entrada de quatro itens para o teste de totais (desativado)",
+      "bytes": 1596,
+      "sha256": "93ca642a5f878f9d455a64fad99d533e935f6bdbb1847574f05f240051a72b27",
+      "consumidores": [
+        "Teste_totais_1"
+      ],
+      "copiado": true,
+      "copia": {
+        "caminho": "entradas/totais/Teste_totais_1.json",
+        "sha256": "93ca642a5f878f9d455a64fad99d533e935f6bdbb1847574f05f240051a72b27"
+      },
+      "motivo_sem_copia": null,
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0046",
+      "classe": "R",
+      "tst": "TST-0457",
+      "caminho_oficial": "src/test/resources/entradas/calculoscorretos/varios_itens/Teste_Varios_Itens.json",
+      "papel": "entrada",
+      "finalidade": "Entrada da regressão de 262 itens (2027-01-01, AC)",
+      "bytes": 156314,
+      "sha256": "49a98aef16f35443a4a78bcb5f727d4ab8f41b739ddd520515f719fccad8024f",
+      "consumidores": [
+        "TesteRegressaoVariosItens",
+        "TesteRegressaoVariosItensComObservabilidade"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Arquivo grande de regressão, referenciado por caminho e hash",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0047",
+      "classe": "R",
+      "tst": "TST-0458",
+      "caminho_oficial": "src/test/resources/entradas/indicadores/Teste_indicador_gRed_1_presente.json",
+      "papel": "entrada",
+      "finalidade": "Entrada para verificar a presença do grupo de redução (gRed) na saída",
+      "bytes": 367,
+      "sha256": "a57a5fe3e634dc128fcea55ad7a89dfbf2e66523d89c14ab0b19dc9aa06c7350",
+      "consumidores": [
+        "Teste_indicador_gRed_1_presente"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0048",
+      "classe": "R",
+      "tst": "TST-0459",
+      "caminho_oficial": "src/test/resources/entradas/indicadores/Teste_indicador_gRed_2_ausente.json",
+      "papel": "entrada",
+      "finalidade": "Entrada para verificar a presença do grupo de redução (gRed) na saída",
+      "bytes": 366,
+      "sha256": "6ae46a7ce675b31e02c7d32ac52afa4170862f49dcfae1357ca14205b9f80937",
+      "consumidores": [
+        "Teste_indicador_gRed_2_ausente"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0049",
+      "classe": "R",
+      "tst": "TST-0460",
+      "caminho_oficial": "src/test/resources/entradas/indicadores/Teste_indicador_gRed_3_tributacaoRegular.json",
+      "papel": "entrada",
+      "finalidade": "Entrada para verificar a presença do grupo de redução (gRed) na saída",
+      "bytes": 472,
+      "sha256": "ea06ec19b8e541346418eaa03b10733e95f9c1fcc8df9dc9f3d5732e9c564e88",
+      "consumidores": [
+        "Teste_indicador_gRed_3_tributacaoRegular"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0050",
+      "classe": "R",
+      "tst": "TST-0461",
+      "caminho_oficial": "src/test/resources/entradas/indicadores/Teste_indicador_gRed_4_cst515.json",
+      "papel": "entrada",
+      "finalidade": "Entrada para verificar a presença do grupo de redução (gRed) na saída",
+      "bytes": 365,
+      "sha256": "051dffcee25f2b699ca2a1c7e5693f971481542f787a60899e7cbdbfad4daed1",
+      "consumidores": [
+        "Teste_indicador_gRed_4_cst515"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0051",
+      "classe": "R",
+      "tst": "TST-0462",
+      "caminho_oficial": "src/test/resources/entradas/pedagio/entrada.json",
+      "papel": "entrada",
+      "finalidade": "Entrada do cálculo de pedágio com quatro trechos",
+      "bytes": 773,
+      "sha256": "8175044d355fa61cac75dd50806d54b5f27bb23a92740c5ee076f421345b8b7c",
+      "consumidores": [
+        "PedagioControllerTest",
+        "PedagioServiceTest"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0052",
+      "classe": "R",
+      "tst": "TST-0463",
+      "caminho_oficial": "src/test/resources/entradas/tpdoc/tpdoc_imposto_seletivo_2027.json",
+      "papel": "entrada",
+      "finalidade": "Entrada por tipo de documento fiscal (tpDoc)",
+      "bytes": 805,
+      "sha256": "d993ba1af3ecdfb02a2e44c6953d6f9f11be1f7e13f9b1f8b90a885990d15fff",
+      "consumidores": [
+        "Teste_tpdoc_8_ImpostoSeletivo"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0053",
+      "classe": "R",
+      "tst": "TST-0464",
+      "caminho_oficial": "src/test/resources/entradas/tpdoc/tpdoc_imposto_seletivo_superfluo_2026.json",
+      "papel": "entrada",
+      "finalidade": "Entrada por tipo de documento fiscal (tpDoc)",
+      "bytes": 589,
+      "sha256": "2fa633ff23a5d203d20aa1f11d6b8f7e3ebbcf4db63bcdcc0ad15c9b765a4d99",
+      "consumidores": [
+        "Teste_tpdoc_8_ImpostoSeletivo"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0054",
+      "classe": "R",
+      "tst": "TST-0465",
+      "caminho_oficial": "src/test/resources/entradas/tpdoc/tpdoc_nfcom_200044.json",
+      "papel": "entrada",
+      "finalidade": "Entrada por tipo de documento fiscal (tpDoc)",
+      "bytes": 357,
+      "sha256": "6a9a18ebbccf85a6d1cdbb3732ffa61ba2e6319ede6de790f6e17c0b18bfdb9f",
+      "consumidores": [
+        "Teste_tpdoc_3_NfcomPermissivoRigido"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0055",
+      "classe": "R",
+      "tst": "TST-0466",
+      "caminho_oficial": "src/test/resources/entradas/tpdoc/tpdoc_nfe_200043.json",
+      "papel": "entrada",
+      "finalidade": "Entrada por tipo de documento fiscal (tpDoc)",
+      "bytes": 383,
+      "sha256": "11bf50ade14780d87a7e35e3c94bf50e8e3fce381b5e4921e69e0beed3b90d58",
+      "consumidores": [
+        "Teste_tpdoc_1_NfeNomenclaturaNcm"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0056",
+      "classe": "R",
+      "tst": "TST-0467",
+      "caminho_oficial": "src/test/resources/entradas/tpdoc/tpdoc_nfse_200043.json",
+      "papel": "entrada",
+      "finalidade": "Entrada por tipo de documento fiscal (tpDoc)",
+      "bytes": 384,
+      "sha256": "7ae607f7718e1b0ee301b1d0c6a09f49492afc8ff9ec8667c378d4bf9936cbf3",
+      "consumidores": [
+        "Teste_tpdoc_2_NfseNomenclaturaMisto"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0057",
+      "classe": "R",
+      "tst": "TST-0468",
+      "caminho_oficial": "src/test/resources/entradas/tpdoc/tpdoc_observabilidade_vinculo.json",
+      "papel": "entrada",
+      "finalidade": "Entrada por tipo de documento fiscal (tpDoc)",
+      "bytes": 571,
+      "sha256": "f4924a26e175c1ee19b7f68f073d5fef33ac284e570604a41a0d6ddfdf89562d",
+      "consumidores": [
+        "Teste_tpdoc_6_ClassificacaoSemVinculoTipoDfe"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0058",
+      "classe": "R",
+      "tst": "TST-0469",
+      "caminho_oficial": "src/test/resources/entradas/tpdoc/tpdoc_sem_anexo_000001.json",
+      "papel": "entrada",
+      "finalidade": "Entrada por tipo de documento fiscal (tpDoc)",
+      "bytes": 383,
+      "sha256": "2b906027df22bd7ef0875b3f2d05d7d72029bece39738a3178d77aa1d3eaee40",
+      "consumidores": [
+        "Teste_tpdoc_4_ClassificacaoSemAnexo",
+        "Teste_tpdoc_5_TpDocInvalido"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0059",
+      "classe": "R",
+      "tst": "TST-0470",
+      "caminho_oficial": "src/test/resources/entradas/tpdoc/tpdoc_tributacao_regular.json",
+      "papel": "entrada",
+      "finalidade": "Entrada por tipo de documento fiscal (tpDoc)",
+      "bytes": 478,
+      "sha256": "8c9d2b36ed692c6d3cb780e7443ee77d70074450997847f5eb3819999bbdcd5e",
+      "consumidores": [
+        "Teste_tpdoc_7_TributacaoRegular"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0060",
+      "classe": "R",
+      "tst": "TST-0480",
+      "caminho_oficial": "src/test/resources/entradas/validacoes/Teste_validacao_10_SituacaoTributariaNaoEncontradaException.json",
+      "papel": "entrada_invalida",
+      "finalidade": "Entrada que provoca o erro de negócio indicado no nome do arquivo",
+      "bytes": 367,
+      "sha256": "aedd7f9207782fb178d30bcb322fedf5be2ac890ea8f4903375413520dd40df5",
+      "consumidores": [
+        "Teste_validacao_10_SituacaoTributariaNaoEncontradaException"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0061",
+      "classe": "R",
+      "tst": "TST-0481",
+      "caminho_oficial": "src/test/resources/entradas/validacoes/Teste_validacao_11_NomenclaturaException.json",
+      "papel": "entrada_invalida",
+      "finalidade": "Entrada que provoca o erro de negócio indicado no nome do arquivo",
+      "bytes": 367,
+      "sha256": "c31a1ecad50f8ad61fc366949c2d08cc333767bb2fd8b3f790d6a14cd0efa760",
+      "consumidores": [
+        "Teste_validacao_11_NomenclaturaException"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0062",
+      "classe": "R",
+      "tst": "TST-0482",
+      "caminho_oficial": "src/test/resources/entradas/validacoes/Teste_validacao_12_IncompatibilidadeSuspensaoException.json",
+      "papel": "entrada_invalida",
+      "finalidade": "Entrada que provoca o erro de negócio indicado no nome do arquivo",
+      "bytes": 462,
+      "sha256": "093cb6b3fc12e0086f447060940dcef8847de5a0ca309826d9046702dd363333",
+      "consumidores": [
+        "Teste_validacao_12_IncompatibilidadeSuspensaoException"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0063",
+      "classe": "R",
+      "tst": "TST-0483",
+      "caminho_oficial": "src/test/resources/entradas/validacoes/Teste_validacao_13_TributacaoRegularNaoInformadaException.json",
+      "papel": "entrada_invalida",
+      "finalidade": "Entrada que provoca o erro de negócio indicado no nome do arquivo",
+      "bytes": 367,
+      "sha256": "9b4c396a056d397c27520a21c0fae50ae23f203cc7e38dd64492df311346e63c",
+      "consumidores": [
+        "Teste_validacao_13_TributacaoRegularNaoInformadaException"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0064",
+      "classe": "R",
+      "tst": "TST-0484",
+      "caminho_oficial": "src/test/resources/entradas/validacoes/Teste_validacao_14_TributacaoRegularInformadaIndevidamenteException.json",
+      "papel": "entrada_invalida",
+      "finalidade": "Entrada que provoca o erro de negócio indicado no nome do arquivo",
+      "bytes": 462,
+      "sha256": "4be18679dbcd998119bbc28ee74089be799e2b5b0d7524c30ef1c408e4db8219",
+      "consumidores": [
+        "Teste_validacao_14_TributacaoRegularInformadaIndevidamenteException"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0065",
+      "classe": "R",
+      "tst": "TST-0485",
+      "caminho_oficial": "src/test/resources/entradas/validacoes/Teste_validacao_15_ImpostoSeletivoNaoInformadoException.json",
+      "papel": "entrada_invalida",
+      "finalidade": "Entrada que provoca o erro de negócio indicado no nome do arquivo",
+      "bytes": 490,
+      "sha256": "3c0da93eb05db5938adebaa4c61a6b6837db4af6e3da2bed690984d1f8463f4d",
+      "consumidores": [
+        "Teste_validacao_15_ImpostoSeletivoNaoInformadoException",
+        "Teste_validacao_AliquotasNominaisPorAnoFatoGerador"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0066",
+      "classe": "R",
+      "tst": "TST-0486",
+      "caminho_oficial": "src/test/resources/entradas/validacoes/Teste_validacao_16_ImpostoSeletivoInformadoIndevidamenteException.json",
+      "papel": "entrada_invalida",
+      "finalidade": "Entrada que provoca o erro de negócio indicado no nome do arquivo",
+      "bytes": 573,
+      "sha256": "5fd1fe11ed95a7efd33032eed339044b99b2a4d706179e8e74efce4ee2edf143",
+      "consumidores": [
+        "Teste_validacao_16_ImpostoSeletivoInformadoIndevidamenteException"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0067",
+      "classe": "R",
+      "tst": "TST-0487",
+      "caminho_oficial": "src/test/resources/entradas/validacoes/Teste_validacao_17_MunicipioNaoEncontradoException.json",
+      "papel": "entrada_invalida",
+      "finalidade": "Entrada que provoca o erro de negócio indicado no nome do arquivo",
+      "bytes": 367,
+      "sha256": "95366ec8d1ce2dbd7ad536fcdbef4a204e3a1fc1d6900ca48b647926b53ebba5",
+      "consumidores": [
+        "Teste_validacao_17_MunicipioNaoEncontradoException"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0068",
+      "classe": "R",
+      "tst": "TST-0488",
+      "caminho_oficial": "src/test/resources/entradas/validacoes/Teste_validacao_18_UfNaoEncontradaException.json",
+      "papel": "entrada_invalida",
+      "finalidade": "Entrada que provoca o erro de negócio indicado no nome do arquivo",
+      "bytes": 367,
+      "sha256": "5400cef392dbe8f7d9412cfa3f41a28cbe92b506f3c197f1fafaf08c406b233b",
+      "consumidores": [
+        "Teste_validacao_18_UfNaoEncontradaException"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0069",
+      "classe": "R",
+      "tst": "TST-0489",
+      "caminho_oficial": "src/test/resources/entradas/validacoes/Teste_validacao_19_MunicipioNaoPertencenteException.json",
+      "papel": "entrada_invalida",
+      "finalidade": "Entrada que provoca o erro de negócio indicado no nome do arquivo",
+      "bytes": 367,
+      "sha256": "fd509db590463347a8488260b586be762ad612298d9bbfba1e6836765129bfdb",
+      "consumidores": [
+        "Teste_validacao_19_MunicipioNaoPertencenteException"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0070",
+      "classe": "R",
+      "tst": "TST-0471",
+      "caminho_oficial": "src/test/resources/entradas/validacoes/Teste_validacao_1_NcmNaoEncontradaException.json",
+      "papel": "entrada_invalida",
+      "finalidade": "Entrada que provoca o erro de negócio indicado no nome do arquivo",
+      "bytes": 367,
+      "sha256": "1d960f48aec7991eb375115a6ecf3ce59527ffe8e9b93020180891e53f9c6850",
+      "consumidores": [
+        "Teste_validacao_1_NcmNaoEncontradaException"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0071",
+      "classe": "R",
+      "tst": "TST-0490",
+      "caminho_oficial": "src/test/resources/entradas/validacoes/Teste_validacao_21_DataFatoGeradorNaoInformadaException.json",
+      "papel": "entrada_invalida",
+      "finalidade": "Entrada que provoca o erro de negócio indicado no nome do arquivo",
+      "bytes": 318,
+      "sha256": "edb52ae3d9f70fa07cf7a380d44d92043f82e0868f6a5163ce8381f229b53017",
+      "consumidores": [
+        "Teste_validacao_21_DataFatoGeradorNaoInformadaException"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0072",
+      "classe": "R",
+      "tst": "TST-0491",
+      "caminho_oficial": "src/test/resources/entradas/validacoes/Teste_validacao_22_ErroFaltaImplementacaoException.json",
+      "papel": "entrada_invalida",
+      "finalidade": "Entrada que provoca o erro de negócio indicado no nome do arquivo",
+      "bytes": 367,
+      "sha256": "d894def869571684c4883f21d86015fc2513ae989c9f908b91fdc5cd4285f0d8",
+      "consumidores": [
+        "Teste_validacao_22_ErroFaltaImplementacaoException"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0073",
+      "classe": "R",
+      "tst": "TST-0492",
+      "caminho_oficial": "src/test/resources/entradas/validacoes/Teste_validacao_23_BaseCalculoNaoInformadaException.json",
+      "papel": "entrada_invalida",
+      "finalidade": "Entrada que provoca o erro de negócio indicado no nome do arquivo",
+      "bytes": 342,
+      "sha256": "9544e1088a5e17dd4b967bb3ba818c6ebaebf5a51749f36e552acb86c5491c05",
+      "consumidores": [
+        "Teste_validacao_23_BaseCalculoNaoInformadaException"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0074",
+      "classe": "R",
+      "tst": "TST-0493",
+      "caminho_oficial": "src/test/resources/entradas/validacoes/Teste_validacao_24_BaseCalculoInconsistenteException.json",
+      "papel": "entrada_invalida",
+      "finalidade": "Entrada que provoca o erro de negócio indicado no nome do arquivo",
+      "bytes": 576,
+      "sha256": "d8f2288b46c1f87d41f81d1684cc2587189fb1ee975e5fe98234b012425c02bb",
+      "consumidores": [
+        "Teste_validacao_24_BaseCalculoInconsistenteException"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0075",
+      "classe": "R",
+      "tst": "TST-0494",
+      "caminho_oficial": "src/test/resources/entradas/validacoes/Teste_validacao_25_BaseCalculoMenorBaseCalculoImpostoSeletivoException.json",
+      "papel": "entrada_invalida",
+      "finalidade": "Entrada que provoca o erro de negócio indicado no nome do arquivo",
+      "bytes": 543,
+      "sha256": "d3a47a2b538e7f94771a6f54fd95d05bbe48be0bb3937c0ac1bfe13ff4e28c3e",
+      "consumidores": [
+        "Teste_validacao_25_BaseCalculoMenorBaseCalculoImpostoSeletivoException"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0076",
+      "classe": "R",
+      "tst": "TST-0472",
+      "caminho_oficial": "src/test/resources/entradas/validacoes/Teste_validacao_2_NcmNaoVinculadaException.json",
+      "papel": "entrada_invalida",
+      "finalidade": "Entrada que provoca o erro de negócio indicado no nome do arquivo",
+      "bytes": 367,
+      "sha256": "f92c489756cc9befa45d6b22b3fa5f12add99b60b4e631940b63222efd203f8a",
+      "consumidores": [
+        "Teste_validacao_2_NcmNaoVinculadaException"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0077",
+      "classe": "R",
+      "tst": "TST-0473",
+      "caminho_oficial": "src/test/resources/entradas/validacoes/Teste_validacao_3_NbsNaoEncontradaException.json",
+      "papel": "entrada_invalida",
+      "finalidade": "Entrada que provoca o erro de negócio indicado no nome do arquivo",
+      "bytes": 368,
+      "sha256": "edb15f93bd940c2bb535283efbfa7c5e0d623d04da2e0dcf0f7418765dc71d07",
+      "consumidores": [
+        "Teste_validacao_3_NbsNaoEncontradaException"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0078",
+      "classe": "R",
+      "tst": "TST-0474",
+      "caminho_oficial": "src/test/resources/entradas/validacoes/Teste_validacao_4_NbsNaoVinculadaException.json",
+      "papel": "entrada_invalida",
+      "finalidade": "Entrada que provoca o erro de negócio indicado no nome do arquivo",
+      "bytes": 368,
+      "sha256": "14ac2cba26a46c65f6f3afe6563b8cb13efc3854f67289343c4b3f0d772c11bd",
+      "consumidores": [
+        "Teste_validacao_4_NbsNaoVinculadaException"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0079",
+      "classe": "R",
+      "tst": "TST-0475",
+      "caminho_oficial": "src/test/resources/entradas/validacoes/Teste_validacao_5_NcmNbsNaoInformadasException.json",
+      "papel": "entrada_invalida",
+      "finalidade": "Entrada que provoca o erro de negócio indicado no nome do arquivo",
+      "bytes": 341,
+      "sha256": "f49f776849cb18abea00db599acbfbecb36719843ebf329e2b30b7bb9b10d6e3",
+      "consumidores": [
+        "Teste_validacao_5_NcmNbsNaoInformadasException"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0080",
+      "classe": "R",
+      "tst": "TST-0476",
+      "caminho_oficial": "src/test/resources/entradas/validacoes/Teste_validacao_6_NcmNbsSimultaneasException.json",
+      "papel": "entrada_invalida",
+      "finalidade": "Entrada que provoca o erro de negócio indicado no nome do arquivo",
+      "bytes": 394,
+      "sha256": "042a673262134134bb6f4adfa6d12368052468fa5efde79857d449ab86fee9ca",
+      "consumidores": [
+        "Teste_validacao_6_NcmNbsSimultaneasException"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0081",
+      "classe": "R",
+      "tst": "TST-0477",
+      "caminho_oficial": "src/test/resources/entradas/validacoes/Teste_validacao_7_ClassificacaoTributariaNaoEncontradaException.json",
+      "papel": "entrada_invalida",
+      "finalidade": "Entrada que provoca o erro de negócio indicado no nome do arquivo",
+      "bytes": 367,
+      "sha256": "2f19e0bd8a379d32c96bab301cb6f248f2a6a3edca940cd2e6b0ff0ea83f2d9d",
+      "consumidores": [
+        "Teste_validacao_7_ClassificacaoTributariaNaoEncontradaException"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0082",
+      "classe": "R",
+      "tst": "TST-0495",
+      "caminho_oficial": "src/test/resources/entradas/validacoes/Teste_validacao_88.json",
+      "papel": "entrada_invalida",
+      "finalidade": "Entrada que provoca o erro de negócio indicado no nome do arquivo",
+      "bytes": 719,
+      "sha256": "fa519d2f0597080a6ddbf1ed52244469ad57c84f93e07431d650a49c083592f8",
+      "consumidores": [
+        "Teste_validacao_88"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0083",
+      "classe": "R",
+      "tst": "TST-0478",
+      "caminho_oficial": "src/test/resources/entradas/validacoes/Teste_validacao_8_ClassificacaoTributariaNaoVinculadaException.json",
+      "papel": "entrada_invalida",
+      "finalidade": "Entrada que provoca o erro de negócio indicado no nome do arquivo",
+      "bytes": 367,
+      "sha256": "1976acfc70e2e5bda96f89ce24cf3da586cc8568f0fd2daaa1c133819998ca91",
+      "consumidores": [
+        "Teste_validacao_8_ClassificacaoTributariaNaoVinculadaException"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0084",
+      "classe": "R",
+      "tst": "TST-0496",
+      "caminho_oficial": "src/test/resources/entradas/validacoes/Teste_validacao_99.json",
+      "papel": "entrada_invalida",
+      "finalidade": "Entrada que provoca o erro de negócio indicado no nome do arquivo",
+      "bytes": 367,
+      "sha256": "f6dcbd377050e0aaa5b4a40547dd33e0f8a43316a376830c25d45a20683e3470",
+      "consumidores": [
+        "Teste_validacao_99"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0085",
+      "classe": "R",
+      "tst": "TST-0479",
+      "caminho_oficial": "src/test/resources/entradas/validacoes/Teste_validacao_9_AliquotaAdRemNaoEncontradaException.json",
+      "papel": "entrada_invalida",
+      "finalidade": "Entrada que provoca o erro de negócio indicado no nome do arquivo",
+      "bytes": 367,
+      "sha256": "4e8d37aa812ccce713b227809e3f4da9fadd5eb2cd4b8bdd40d688e3f785e2a3",
+      "consumidores": [
+        "Teste_validacao_9_AliquotaAdRemNaoEncontradaException"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0086",
+      "classe": "R",
+      "tst": "TST-0497",
+      "caminho_oficial": "src/test/resources/entradas/validacoes/pedagio/Teste_pedagio_validacao_1_NumeroDuplicado.json",
+      "papel": "entrada_invalida",
+      "finalidade": "Entrada que deve ser rejeitada pela validação do pedágio",
+      "bytes": 499,
+      "sha256": "170eced809c92eaa9e0c0485935fb82e1b1b98ea3dd053cc3776add77eb9a6f0",
+      "consumidores": [
+        "Teste_pedagio_validacao_1_NumeroDuplicado"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0087",
+      "classe": "R",
+      "tst": "TST-0498",
+      "caminho_oficial": "src/test/resources/entradas/validacoes/pedagio/Teste_pedagio_validacao_2_NumeroZero.json",
+      "papel": "entrada_invalida",
+      "finalidade": "Entrada que deve ser rejeitada pela validação do pedágio",
+      "bytes": 362,
+      "sha256": "e7c28d5b356084dbf1b30477aaee77c185ac2348e21d743cbdf90d924c123219",
+      "consumidores": [
+        "Teste_pedagio_validacao_2_NumeroZero"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0088",
+      "classe": "R",
+      "tst": "TST-0499",
+      "caminho_oficial": "src/test/resources/entradas/validacoes/pedagio/Teste_pedagio_validacao_3_NumeroNegativo.json",
+      "papel": "entrada_invalida",
+      "finalidade": "Entrada que deve ser rejeitada pela validação do pedágio",
+      "bytes": 363,
+      "sha256": "ff75bc5463547eba6c32c6ac35ef96762c1d9c28c291d9b3b401c8e76257c6a0",
+      "consumidores": [
+        "Teste_pedagio_validacao_3_NumeroNegativo"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0089",
+      "classe": "R",
+      "tst": "TST-0500",
+      "caminho_oficial": "src/test/resources/entradas/validacoes/pedagio/Teste_pedagio_validacao_4_OrigemUfMunicipioDivergentes.json",
+      "papel": "entrada_invalida",
+      "finalidade": "Entrada que deve ser rejeitada pela validação do pedágio",
+      "bytes": 362,
+      "sha256": "6e7315301efa539ce6557275fd63937d34a02e35974d8f0337978911a0dac4c9",
+      "consumidores": [
+        "Teste_pedagio_validacao_4_OrigemUfMunicipioDivergentes"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0090",
+      "classe": "R",
+      "tst": "TST-0501",
+      "caminho_oficial": "src/test/resources/entradas/validacoes/pedagio/Teste_pedagio_validacao_5_TrechoUfMunicipioDivergentes.json",
+      "papel": "entrada_invalida",
+      "finalidade": "Entrada que deve ser rejeitada pela validação do pedágio",
+      "bytes": 362,
+      "sha256": "d547f698068baf454b9ecd79c37ff6ca32afba1868ab744df215582e1b3f9a6f",
+      "consumidores": [
+        "Teste_pedagio_validacao_5_TrechoUfMunicipioDivergentes"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0091",
+      "classe": "R",
+      "tst": "TST-0502",
+      "caminho_oficial": "src/test/resources/entradas/validacoes/pedagio/Teste_pedagio_validacao_6_OrigemMunicipioInvalido.json",
+      "papel": "entrada_invalida",
+      "finalidade": "Entrada que deve ser rejeitada pela validação do pedágio",
+      "bytes": 362,
+      "sha256": "5dd0a5a172d7f1e890f74155de7279d2a42ddc2201aaad8e4a222131e2eefce2",
+      "consumidores": [
+        "Teste_pedagio_validacao_6_OrigemMunicipioInvalido"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0092",
+      "classe": "R",
+      "tst": "TST-0503",
+      "caminho_oficial": "src/test/resources/entradas/validacoes/pedagio/Teste_pedagio_validacao_7_TrechoMunicipioInvalido.json",
+      "papel": "entrada_invalida",
+      "finalidade": "Entrada que deve ser rejeitada pela validação do pedágio",
+      "bytes": 362,
+      "sha256": "0af539abbd199e683a395d020edf5566036535dbcd7ff660d9733a23e01555f5",
+      "consumidores": [
+        "Teste_pedagio_validacao_7_TrechoMunicipioInvalido"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0093",
+      "classe": "R",
+      "tst": "TST-0504",
+      "caminho_oficial": "src/test/resources/entradas/xml/bpe-tm.xml",
+      "papel": "xml_esperado",
+      "finalidade": "Documento XML esperado da geração a partir de entradas/xml/entrada.json",
+      "bytes": 2669,
+      "sha256": "5f71d7c681a545f088774dfcc7bc370dc0bb04c0448dd2d7e9a00ec7dc9cef58",
+      "consumidores": [
+        "XmlControllerValidacaoTest",
+        "XmlServiceValidacaoTest"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0094",
+      "classe": "R",
+      "tst": "TST-0505",
+      "caminho_oficial": "src/test/resources/entradas/xml/bpe.xml",
+      "papel": "xml_esperado",
+      "finalidade": "Documento XML esperado da geração a partir de entradas/xml/entrada.json",
+      "bytes": 1852,
+      "sha256": "7ebda611cb0c52842b17fee04e9b56c3de8d58f3e117414446092f11efe57104",
+      "consumidores": [
+        "XmlControllerValidacaoTest",
+        "XmlServiceValidacaoTest"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0095",
+      "classe": "R",
+      "tst": "TST-0506",
+      "caminho_oficial": "src/test/resources/entradas/xml/cte-simplificado.xml",
+      "papel": "xml_esperado",
+      "finalidade": "Documento XML esperado da geração a partir de entradas/xml/entrada.json",
+      "bytes": 1852,
+      "sha256": "b1d04b1a74859afdd523ea286656834bab7ab7e300f636dcaa12b6d89869bd77",
+      "consumidores": [
+        "XmlControllerValidacaoTest",
+        "XmlServiceValidacaoTest"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0096",
+      "classe": "R",
+      "tst": "TST-0507",
+      "caminho_oficial": "src/test/resources/entradas/xml/cte.xml",
+      "papel": "xml_esperado",
+      "finalidade": "Documento XML esperado da geração a partir de entradas/xml/entrada.json",
+      "bytes": 1852,
+      "sha256": "b1d04b1a74859afdd523ea286656834bab7ab7e300f636dcaa12b6d89869bd77",
+      "consumidores": [
+        "XmlControllerValidacaoTest",
+        "XmlServiceValidacaoTest"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0097",
+      "classe": "R",
+      "tst": "TST-0508",
+      "caminho_oficial": "src/test/resources/entradas/xml/entrada.json",
+      "papel": "entrada",
+      "finalidade": "Entrada de geração de XML (saída do cálculo de compra governamental)",
+      "bytes": 5147,
+      "sha256": "981b181e8d15082bbd4d2a7a97fcd4405f3a38c05d5fe49257ee0559468625c0",
+      "consumidores": [
+        "XmlControllerGeracaoTest",
+        "XmlServiceGeracaoTest"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0098",
+      "classe": "R",
+      "tst": "TST-0509",
+      "caminho_oficial": "src/test/resources/entradas/xml/nf3e.xml",
+      "papel": "xml_esperado",
+      "finalidade": "Documento XML esperado da geração a partir de entradas/xml/entrada.json",
+      "bytes": 2811,
+      "sha256": "ad916b6ff5353ff019ac4b62a5b40718e4bbaf37223764368577d00f35fc2903",
+      "consumidores": [
+        "XmlControllerValidacaoTest",
+        "XmlServiceValidacaoTest"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0099",
+      "classe": "R",
+      "tst": "TST-0510",
+      "caminho_oficial": "src/test/resources/entradas/xml/nfce.xml",
+      "papel": "xml_esperado",
+      "finalidade": "Documento XML esperado da geração a partir de entradas/xml/entrada.json",
+      "bytes": 3154,
+      "sha256": "e412f97d0ebf88ba7102839e5ad29eeec3ad2337ac5bde62c4f03cf0b3ee5a7e",
+      "consumidores": [
+        "XmlControllerValidacaoTest",
+        "XmlServiceValidacaoTest"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0100",
+      "classe": "R",
+      "tst": "TST-0511",
+      "caminho_oficial": "src/test/resources/entradas/xml/nfe.xml",
+      "papel": "xml_esperado",
+      "finalidade": "Documento XML esperado da geração a partir de entradas/xml/entrada.json",
+      "bytes": 3308,
+      "sha256": "607fa7988668b408dc048d6fd388ac7104576836714b86e3236d047b8aa7759f",
+      "consumidores": [
+        "XmlControllerValidacaoTest",
+        "XmlServiceValidacaoTest"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0101",
+      "classe": "R",
+      "tst": "TST-0512",
+      "caminho_oficial": "src/test/resources/roc/00001_caso_mais_simples.json",
+      "papel": "sem_consumidor",
+      "finalidade": "Arquivo sem consumidor localizado nos testes",
+      "bytes": 367,
+      "sha256": "f201d7f650b2f66dddf51a86a80241dead23167749d0a33559c07fcc0fb6ba04",
+      "consumidores": [],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0102",
+      "classe": "R",
+      "tst": "TST-0513",
+      "caminho_oficial": "src/test/resources/roc/00002_caso_mais_completo.json",
+      "papel": "sem_consumidor",
+      "finalidade": "Arquivo sem consumidor localizado nos testes",
+      "bytes": 781,
+      "sha256": "32280520aff9bde7044333a2f13a2343120e0422c0f11a1971216b5f1c518fa3",
+      "consumidores": [],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0103",
+      "classe": "R",
+      "tst": "TST-0514",
+      "caminho_oficial": "src/test/resources/roc/00003_financeiras.json",
+      "papel": "sem_consumidor",
+      "finalidade": "Arquivo sem consumidor localizado nos testes",
+      "bytes": 523,
+      "sha256": "fa11aab290d7948aade7c777652d52deaa69d370e86df2b29066751aaaa5a7a4",
+      "consumidores": [],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0104",
+      "classe": "R",
+      "tst": "TST-0515",
+      "caminho_oficial": "src/test/resources/saidas/Teste_Varios_Itens.json",
+      "papel": "saida_esperada",
+      "finalidade": "Gabarito da regressão de 262 itens, comparado como texto, sem memoriaCalculo",
+      "bytes": 420397,
+      "sha256": "0ea9e6665bca44f9cdf06b4792fb3ed68d1deaef04b984a9f26faedf6315139f",
+      "consumidores": [
+        "TesteRegressaoVariosItens",
+        "TesteRegressaoVariosItensComObservabilidade"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Arquivo acima de 200 KB",
+      "totais_declarados": {
+        "ISTot.vIS": "4257.00",
+        "IBSCBSTot.vBCIBSCBS": "39554.20",
+        "IBSCBSTot.gIBS.gIBSUF.vDif": "0.38",
+        "IBSCBSTot.gIBS.gIBSUF.vDevTrib": "0.00",
+        "IBSCBSTot.gIBS.gIBSUF.vIBSUF": "5.99",
+        "IBSCBSTot.gIBS.gIBSMun.vDif": "0.38",
+        "IBSCBSTot.gIBS.gIBSMun.vDevTrib": "0.00",
+        "IBSCBSTot.gIBS.gIBSMun.vIBSMun": "4.36",
+        "IBSCBSTot.gIBS.vIBS": "10.35",
+        "IBSCBSTot.gIBS.vCredPres": "0.00",
+        "IBSCBSTot.gIBS.vCredPresCondSus": "0.00",
+        "IBSCBSTot.gCBS.vDif": "64.45",
+        "IBSCBSTot.gCBS.vDevTrib": "0.00",
+        "IBSCBSTot.gCBS.vCBS": "779.17",
+        "IBSCBSTot.gCBS.vCredPres": "0.00",
+        "IBSCBSTot.gCBS.vCredPresCondSus": "0.00",
+        "IBSCBSTot.gMono.vIBSMono": "0.00",
+        "IBSCBSTot.gMono.vCBSMono": "0.00",
+        "IBSCBSTot.gMono.vIBSMonoReten": "0.00",
+        "IBSCBSTot.gMono.vCBSMonoReten": "0.00",
+        "IBSCBSTot.gMono.vIBSMonoRet": "0.00",
+        "IBSCBSTot.gMono.vCBSMonoRet": "0.00"
+      },
+      "resumo": {
+        "itens_na_entrada": 262,
+        "objetos_na_saida": 262,
+        "data_hora_emissao": "2027-01-01T00:00:00-03:00",
+        "campos_fora_da_comparacao": [
+          "memoriaCalculo",
+          "calculoSimulado"
+        ]
+      }
+    },
+    {
+      "id": "REC-0105",
+      "classe": "R",
+      "tst": "TST-0516",
+      "caminho_oficial": "src/test/resources/xml/bpe-tm/valido/grupo/bpe_tm_valido.xml",
+      "papel": "xml_valido",
+      "finalidade": "Fragmento XML válido para a validação por esquema (grupo)",
+      "bytes": 1093,
+      "sha256": "cc5b2ea44ffd989d47875b514ab5e973a1919835024fa490d85dfd27ced9c676",
+      "consumidores": [
+        "XmlUtilTest"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0106",
+      "classe": "R",
+      "tst": "TST-0517",
+      "caminho_oficial": "src/test/resources/xml/bpe-tm/valido/nota/bpe_tm_valido.xml",
+      "papel": "xml_valido",
+      "finalidade": "Documento XML válido para a validação por esquema (nota)",
+      "bytes": 4820,
+      "sha256": "116534e763b323f4d7c52fd6849bb09a87fbd7ad82b4bbd0e81180062f09ecb1",
+      "consumidores": [
+        "XmlUtilTest"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0107",
+      "classe": "R",
+      "tst": "TST-0518",
+      "caminho_oficial": "src/test/resources/xml/bpe/valido/grupo/bpe_valido.xml",
+      "papel": "xml_valido",
+      "finalidade": "Fragmento XML válido para a validação por esquema (grupo)",
+      "bytes": 522,
+      "sha256": "a6d96bf3f338cc0cdc7c3e9a9912a2ef9d9df18195b9516147f1b7463739d229",
+      "consumidores": [
+        "XmlUtilTest"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0108",
+      "classe": "R",
+      "tst": "TST-0519",
+      "caminho_oficial": "src/test/resources/xml/bpe/valido/nota/bpe_valido.xml",
+      "papel": "xml_valido",
+      "finalidade": "Documento XML válido para a validação por esquema (nota)",
+      "bytes": 5785,
+      "sha256": "6daffb11d7d0ad4e17ec23271a0fa6785f019212bee7b6accf36a4ebd794a970",
+      "consumidores": [
+        "XmlUtilTest"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0109",
+      "classe": "R",
+      "tst": "TST-0520",
+      "caminho_oficial": "src/test/resources/xml/cte-simplificado/valido/grupo/cte_simplificado_valido.xml",
+      "papel": "xml_valido",
+      "finalidade": "Fragmento XML válido para a validação por esquema (grupo)",
+      "bytes": 740,
+      "sha256": "56235d5ebaa4b4dadf9bfb7194742b09754d4395e0c05b994ee599e88ab143f3",
+      "consumidores": [
+        "XmlUtilTest"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0110",
+      "classe": "R",
+      "tst": "TST-0521",
+      "caminho_oficial": "src/test/resources/xml/cte-simplificado/valido/nota/cte_simplificado_valido.xml",
+      "papel": "xml_valido",
+      "finalidade": "Documento XML válido para a validação por esquema (nota)",
+      "bytes": 7058,
+      "sha256": "5d590f654bd72ea40ca59911611a27c0ba4881717ca250c5072cf706fa57ea91",
+      "consumidores": [
+        "XmlUtilTest"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0111",
+      "classe": "R",
+      "tst": "TST-0522",
+      "caminho_oficial": "src/test/resources/xml/cte/valido/grupo/cte_valido.xml",
+      "papel": "xml_valido",
+      "finalidade": "Fragmento XML válido para a validação por esquema (grupo)",
+      "bytes": 1653,
+      "sha256": "ac4b4725b2fd7866b55041dede9c224d6c0bf18aaa38fc1662d9ab5b318f7708",
+      "consumidores": [
+        "XmlUtilTest"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0112",
+      "classe": "R",
+      "tst": "TST-0523",
+      "caminho_oficial": "src/test/resources/xml/cte/valido/nota/cte_valido.xml",
+      "papel": "xml_valido",
+      "finalidade": "Documento XML válido para a validação por esquema (nota)",
+      "bytes": 8524,
+      "sha256": "8a0c954912a1f461f3886615162bc90c695ca4b130cbb18fd81ae1b4853fcf1f",
+      "consumidores": [
+        "XmlUtilTest"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0113",
+      "classe": "R",
+      "tst": "TST-0524",
+      "caminho_oficial": "src/test/resources/xml/nf3e/valido/grupo/nf3e_valido.xml",
+      "papel": "xml_valido",
+      "finalidade": "Fragmento XML válido para a validação por esquema (grupo)",
+      "bytes": 1690,
+      "sha256": "915c58d17f64eff5f45dd2cd3b40c7e6b5175010087e603c54725d165e5ecc6d",
+      "consumidores": [
+        "XmlUtilTest"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0114",
+      "classe": "R",
+      "tst": "TST-0525",
+      "caminho_oficial": "src/test/resources/xml/nf3e/valido/nota/nf3e_valido.xml",
+      "papel": "xml_valido",
+      "finalidade": "Documento XML válido para a validação por esquema (nota)",
+      "bytes": 11849,
+      "sha256": "67fa6ecc8291b4f06b632c92a3f52146321d0ba1305767d1d34242882a91cec6",
+      "consumidores": [
+        "XmlUtilTest"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0115",
+      "classe": "R",
+      "tst": "TST-0526",
+      "caminho_oficial": "src/test/resources/xml/nfce/valido/grupo/nfce_valido.xml",
+      "papel": "xml_valido",
+      "finalidade": "Fragmento XML válido para a validação por esquema (grupo)",
+      "bytes": 2471,
+      "sha256": "257b8b92f4fcb979d448dc64ad5d6879892b11aed14480747c3fbc9c977eea94",
+      "consumidores": [
+        "XmlUtilTest"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0116",
+      "classe": "R",
+      "tst": "TST-0527",
+      "caminho_oficial": "src/test/resources/xml/nfce/valido/nota/nfce_valido.xml",
+      "papel": "xml_valido",
+      "finalidade": "Documento XML válido para a validação por esquema (nota)",
+      "bytes": 10272,
+      "sha256": "a11594e5140c4f59a66421da2c4e2fa6bd3a14ac14bdcdd3a1cc6caaea97a57e",
+      "consumidores": [
+        "XmlUtilTest"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0117",
+      "classe": "R",
+      "tst": "TST-0528",
+      "caminho_oficial": "src/test/resources/xml/nfe/valido/grupo/nfe_valido.xml",
+      "papel": "xml_valido",
+      "finalidade": "Fragmento XML válido para a validação por esquema (grupo)",
+      "bytes": 2471,
+      "sha256": "257b8b92f4fcb979d448dc64ad5d6879892b11aed14480747c3fbc9c977eea94",
+      "consumidores": [
+        "XmlUtilTest"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0118",
+      "classe": "R",
+      "tst": "TST-0529",
+      "caminho_oficial": "src/test/resources/xml/nfe/valido/nota/nfe_valido.xml",
+      "papel": "xml_valido",
+      "finalidade": "Documento XML válido para a validação por esquema (nota)",
+      "bytes": 8483,
+      "sha256": "b8d9be14bf7434d999f02500a98f473660403da3c3a160c8a5b0645374e1c048",
+      "consumidores": [
+        "XmlUtilTest"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0119",
+      "classe": "R",
+      "tst": "TST-0530",
+      "caminho_oficial": "src/test/resources/xml/nfse/valido/grupo/nfse_valido.xml",
+      "papel": "xml_valido",
+      "finalidade": "Fragmento XML válido para a validação por esquema (grupo)",
+      "bytes": 1194,
+      "sha256": "2cc8aa16d1a9fe0236745c3356b349951d724057f78703ac7250ea4364ca0fb9",
+      "consumidores": [
+        "XmlUtilTest"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0120",
+      "classe": "R",
+      "tst": "TST-0531",
+      "caminho_oficial": "src/test/resources/xml/nfse/valido/nota/nfse_valido_com_IBSCBS.xml",
+      "papel": "xml_valido",
+      "finalidade": "Documento XML válido para a validação por esquema (nota)",
+      "bytes": 5666,
+      "sha256": "b8e3b646cc86e5295ff1916b69b24cd2d0f9ff13e54f3e4ee466d756e3f1b8a7",
+      "consumidores": [
+        "XmlUtilTest"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    },
+    {
+      "id": "REC-0121",
+      "classe": "R",
+      "tst": "TST-0532",
+      "caminho_oficial": "src/test/resources/xml/nfse/valido/nota/nfse_valido_sem_IBSCBS.xml",
+      "papel": "xml_valido",
+      "finalidade": "Documento XML válido para a validação por esquema (nota)",
+      "bytes": 4125,
+      "sha256": "8271155144f8b5f5101d511c509a351798d720768f7d1f292e42b65f2d053610",
+      "consumidores": [
+        "XmlUtilTest"
+      ],
+      "copiado": false,
+      "copia": null,
+      "motivo_sem_copia": "Fora do escopo das entradas pequenas de cálculo",
+      "totais_declarados": null,
+      "resumo": null
+    }
+  ]
+}

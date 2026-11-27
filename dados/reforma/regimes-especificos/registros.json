@@ -1,0 +1,50 @@
+[
+  {
+    "id": "RED-261-LOC",
+    "grupo": "regimes-especificos",
+    "tributo": "CBS_IBS",
+    "tipo": "reducao",
+    "valor": "70",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "art. 261 parágrafo único",
+    "publicacao": "2025-01-16",
+    "inicio": null,
+    "fim": null,
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Locação, cessão onerosa e arrendamento imobiliário; não cumulativo com redução geral.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "IMOVEL-LOC-REDUTOR",
+    "grupo": "regimes-especificos",
+    "tributo": "CBS_IBS",
+    "tipo": "redutor_social_base",
+    "valor": "600",
+    "unidade": "BRL",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "art. 260",
+    "publicacao": "2025-01-16",
+    "inicio": null,
+    "fim": null,
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Valor-base por imóvel residencial, limitado à base; atualização monetária e condições a verificar.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  }
+]

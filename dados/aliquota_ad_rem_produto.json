@@ -1,0 +1,9 @@
+{
+  "procedencia": {"repositorioOficial":"https://github.com/ReceitaFederal/calculadora-rtc-regime-regular","versao":"1.6.1","commit":"150cccbe414d4a5edea703e4f7a424af5aa222c7","licenca":"MIT","tabelaOrigem":"ALIQUOTA_AD_REM_PRODUTO","migracoesQueAlteram":["B0001","V0053","V0057"]},
+  "colunas": [{"nome":"AARP_ID","tipoDeclarado":"INTEGER","decimal":false},{"nome":"AARP_NCM_CD","tipoDeclarado":"TEXT","decimal":false},{"nome":"AARP_AARE_ID","tipoDeclarado":"INTEGER","decimal":false},{"nome":"AARP_INICIO_VIGENCIA","tipoDeclarado":"TEXT","decimal":false},{"nome":"AARP_FIM_VIGENCIA","tipoDeclarado":"TEXT","decimal":false}],
+  "linhas": [
+    [1,"24021000",1,"2027-01-01","2033-12-31"],
+    [2,"24022000",2,"2027-01-01","2033-12-31"],
+    [3,"24029000",2,"2027-01-01","2033-12-31"]
+  ]
+}

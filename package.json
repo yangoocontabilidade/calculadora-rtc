@@ -1,0 +1,64 @@
+{
+  "name": "motor-rtc",
+  "version": "0.1.0",
+  "description": "Calculadora RTC da Reforma Tributária em JavaScript: CBS, IBS e Imposto Seletivo (LC 214/2025) com os mesmos resultados da calculadora oficial da Receita Federal (regime regular), na qual foi baseada. Código aberto, sem dependências, com geração de XML para NF-e, NFC-e, CT-e, BP-e e NF3-e.",
+  "keywords": [
+    "reforma tributaria",
+    "reforma tributaria do consumo",
+    "rtc",
+    "calculadora rtc",
+    "cbs",
+    "ibs",
+    "imposto seletivo",
+    "regime regular",
+    "simples nacional",
+    "lc 214/2025",
+    "iva dual",
+    "nfe",
+    "nfse",
+    "tributos",
+    "calculadora tributaria",
+    "calculadora reforma tributaria",
+    "receita federal",
+    "nfce",
+    "cte",
+    "bpe",
+    "nf3e",
+    "xml",
+    "javascript",
+    "zero-dependencies"
+  ],
+  "homepage": "https://github.com/yangoocontabilidade/motor-rtc-js#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yangoocontabilidade/motor-rtc-js.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yangoocontabilidade/motor-rtc-js/issues"
+  },
+  "author": "Yangoo Contabilidade Digital (https://yangoocontabilidadedigital.com/)",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    "./numerico": "./src/numerico/index.js",
+    "./expressoes": "./src/expressoes/index.js",
+    "./dados": "./src/dados/index.js",
+    "./dados/arquivos": "./src/dados/fonte-arquivos.js",
+    "./erros": "./src/erros/index.js",
+    "./calculo": "./src/calculo/index.js",
+    "./operacao": "./src/operacao/index.js",
+    "./contrato": "./src/contrato/index.js",
+    "./validacao": "./src/validacao/index.js",
+    "./bases": "./src/bases/index.js",
+    "./pedagio": "./src/pedagio/index.js",
+    "./dados-abertos": "./src/dados-abertos/index.js",
+    "./xml": "./src/xml/index.js"
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.js\""
+  }
+}

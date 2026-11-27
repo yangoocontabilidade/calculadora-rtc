@@ -1,0 +1,7 @@
+{
+  "procedencia": {"repositorioOficial":"https://github.com/ReceitaFederal/calculadora-rtc-regime-regular","versao":"1.6.1","commit":"150cccbe414d4a5edea703e4f7a424af5aa222c7","licenca":"MIT","tabelaOrigem":"ALIQUOTA_PADRAO","migracoesQueAlteram":["B0001","V0015"]},
+  "colunas": [{"nome":"ALPA_ID","tipoDeclarado":"INTEGER","decimal":false},{"nome":"ALPA_VALOR","tipoDeclarado":"REAL","decimal":true},{"nome":"ALPA_MUNI_CD","tipoDeclarado":"INTEGER","decimal":false},{"nome":"ALPA_UF_CD","tipoDeclarado":"INTEGER","decimal":false},{"nome":"ALPA_ALRE_ID","tipoDeclarado":"INTEGER","decimal":false},{"nome":"ALPA_FORMA_APLICACAO","tipoDeclarado":"TEXT","decimal":false},{"nome":"ALPA_INICIO_VIGENCIA","tipoDeclarado":"TEXT","decimal":false},{"nome":"ALPA_FIM_VIGENCIA","tipoDeclarado":"TEXT","decimal":false}],
+  "linhas": [
+
+  ]
+}

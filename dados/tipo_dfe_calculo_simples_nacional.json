@@ -1,0 +1,14 @@
+{
+  "procedencia": {"repositorioOficial":"https://github.com/ReceitaFederal/calculadora-rtc-regime-regular","versao":"1.6.1","commit":"150cccbe414d4a5edea703e4f7a424af5aa222c7","licenca":"MIT","tabelaOrigem":"TIPO_DFE_CALCULO_SIMPLES_NACIONAL","migracoesQueAlteram":["V0050","V0051"]},
+  "colunas": [{"nome":"TDCS_ID","tipoDeclarado":"INTEGER","decimal":false},{"nome":"TDCS_TPDF_ID","tipoDeclarado":"INTEGER","decimal":false},{"nome":"TDCS_INICIO_VIGENCIA","tipoDeclarado":"TEXT","decimal":false},{"nome":"TDCS_FIM_VIGENCIA","tipoDeclarado":"TEXT","decimal":false}],
+  "linhas": [
+    [1,2,"2027-01-01",null],
+    [2,3,"2027-01-01",null],
+    [3,10,"2027-01-01",null],
+    [4,4,"2027-01-01",null],
+    [5,5,"2027-01-01",null],
+    [6,6,"2027-01-01",null],
+    [7,8,"2027-01-01",null],
+    [8,12,"2027-01-01",null]
+  ]
+}

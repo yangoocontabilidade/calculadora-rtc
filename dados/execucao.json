@@ -1,0 +1,471 @@
+{
+  "modo": "hibrido",
+  "versaoSqlite": "3.51.2",
+  "scripts": [
+    {
+      "id": "beforeMigrate",
+      "arquivo": "beforeMigrate.sql",
+      "tipo": "callback",
+      "instrucoes": 12
+    },
+    {
+      "id": "B0001",
+      "arquivo": "B0001__sistema_tributario_completo.sql",
+      "tipo": "baseline",
+      "instrucoes": 123
+    },
+    {
+      "id": "V0002",
+      "arquivo": "V0002__update_tratamento_tributario_campo_ajuste.sql",
+      "tipo": "versionada",
+      "instrucoes": 1
+    },
+    {
+      "id": "V0003",
+      "arquivo": "V0003__municipio_exterior.sql",
+      "tipo": "versionada",
+      "instrucoes": 1
+    },
+    {
+      "id": "V0004",
+      "arquivo": "V0004__ncm_aplicavel_imposto_seletivo.sql",
+      "tipo": "versionada",
+      "instrucoes": 1
+    },
+    {
+      "id": "V0005",
+      "arquivo": "V0005__nbs_aplicavel_imposto_seletivo.sql",
+      "tipo": "versionada",
+      "instrucoes": 1
+    },
+    {
+      "id": "V0006",
+      "arquivo": "V0006__vigencia_retroativa.sql",
+      "tipo": "versionada",
+      "instrucoes": 0
+    },
+    {
+      "id": "V0007",
+      "arquivo": "V0007__manutencao.sql",
+      "tipo": "versionada",
+      "instrucoes": 14
+    },
+    {
+      "id": "V0008",
+      "arquivo": "V0008__correcao_fk_nbs_aplicavel.sql",
+      "tipo": "versionada",
+      "instrucoes": 2
+    },
+    {
+      "id": "V0009",
+      "arquivo": "V0009__aliquota_uniforme_setorial.sql",
+      "tipo": "versionada",
+      "instrucoes": 17
+    },
+    {
+      "id": "V0010",
+      "arquivo": "V0010__estrutura_carga_tabelas_dfe.sql",
+      "tipo": "versionada",
+      "instrucoes": 262
+    },
+    {
+      "id": "V0011",
+      "arquivo": "V0011__nova_tabela_cclasstrib_portal_03_10_2025.sql",
+      "tipo": "versionada",
+      "instrucoes": 1405
+    },
+    {
+      "id": "V0012",
+      "arquivo": "V0012__tratamento_tributario_monofasia.sql",
+      "tipo": "versionada",
+      "instrucoes": 8
+    },
+    {
+      "id": "V0013",
+      "arquivo": "V0013__nova_tabela_cclasstrib_portal_19_ou_24_11_2025.sql",
+      "tipo": "versionada",
+      "instrucoes": 81
+    },
+    {
+      "id": "V0014",
+      "arquivo": "V0014__desativacao_monofasia_correcao_nomenclatura_200020.sql",
+      "tipo": "versionada",
+      "instrucoes": 8
+    },
+    {
+      "id": "V0015",
+      "arquivo": "V0015__exclusao_aliquotas_padrao_ficticias.sql",
+      "tipo": "versionada",
+      "instrucoes": 2
+    },
+    {
+      "id": "V0016",
+      "arquivo": "V0016__ajuste_colunas_sem_tipo_definido_na_criacao.sql",
+      "tipo": "versionada",
+      "instrucoes": 49
+    },
+    {
+      "id": "V0017",
+      "arquivo": "V0017__nova_tabela_cclasstrib_portal_12_ou_15_12_2025.sql",
+      "tipo": "versionada",
+      "instrucoes": 16
+    },
+    {
+      "id": "V0018",
+      "arquivo": "V0018__aliquotas_fixas_ligadas_a_cclasstrib.sql",
+      "tipo": "versionada",
+      "instrucoes": 17
+    },
+    {
+      "id": "V0019",
+      "arquivo": "V0019__estrutura_carga_tabelas_redutor_transferencia.sql",
+      "tipo": "versionada",
+      "instrucoes": 9
+    },
+    {
+      "id": "V0020",
+      "arquivo": "V0020__estrutura_carga_tabelas_IndOP_IBSCBS_LC116_CLASSIF_NBS_INDOP_LC.sql",
+      "tipo": "versionada",
+      "instrucoes": 28
+    },
+    {
+      "id": "V0021",
+      "arquivo": "V0021__criacao_indices.sql",
+      "tipo": "versionada",
+      "instrucoes": 17
+    },
+    {
+      "id": "V0022",
+      "arquivo": "V0022__ajustes_campos_booleanos.sql",
+      "tipo": "versionada",
+      "instrucoes": 5
+    },
+    {
+      "id": "V0023",
+      "arquivo": "V0023__inclusao_redutor_compra_gov_2026.sql",
+      "tipo": "versionada",
+      "instrucoes": 4
+    },
+    {
+      "id": "V0024",
+      "arquivo": "V0024__atualizacao_cindop.sql",
+      "tipo": "versionada",
+      "instrucoes": 12
+    },
+    {
+      "id": "V0025",
+      "arquivo": "V0025__ajustes_classif_nbs_indop_lc.sql",
+      "tipo": "versionada",
+      "instrucoes": 55
+    },
+    {
+      "id": "V0026",
+      "arquivo": "V0026__inclusao_cltr_data_atualizacao.sql",
+      "tipo": "versionada",
+      "instrucoes": 4
+    },
+    {
+      "id": "V0027",
+      "arquivo": "V0027__nova_tabela_cclasstrib_parte_1_inclusao_novas_cclasstribs.sql",
+      "tipo": "versionada",
+      "instrucoes": 91
+    },
+    {
+      "id": "V0028",
+      "arquivo": "V0028__nova_tabela_cclasstrib_parte_2_atualizacao_cclasstribs_existentes.sql",
+      "tipo": "versionada",
+      "instrucoes": 63
+    },
+    {
+      "id": "V0029",
+      "arquivo": "V0029__nova_tabela_cclasstrib_parte_3_atualizacao_cclasstribs_existentes.sql",
+      "tipo": "versionada",
+      "instrucoes": 3
+    },
+    {
+      "id": "V0030",
+      "arquivo": "V0030__atualizacao_cindop_para_pk_fk_ck.sql",
+      "tipo": "versionada",
+      "instrucoes": 28
+    },
+    {
+      "id": "V0031",
+      "arquivo": "V0031__atualizacoes_tratamento_tributario.sql",
+      "tipo": "versionada",
+      "instrucoes": 7
+    },
+    {
+      "id": "V0032",
+      "arquivo": "V0032__nova_tabela_cclasstrib_15_04_2026.sql",
+      "tipo": "versionada",
+      "instrucoes": 55
+    },
+    {
+      "id": "V0033",
+      "arquivo": "V0033__ajustes_tabela_cclasstrib_15_04_2026.sql",
+      "tipo": "versionada",
+      "instrucoes": 6
+    },
+    {
+      "id": "V0034",
+      "arquivo": "V0034__correcao_duplicata_classif_nbs_indop_lc_125041100.sql",
+      "tipo": "versionada",
+      "instrucoes": 2
+    },
+    {
+      "id": "V0035",
+      "arquivo": "V0035__inclusao_novos_cclasstrib.sql",
+      "tipo": "versionada",
+      "instrucoes": 70
+    },
+    {
+      "id": "V0036",
+      "arquivo": "V0036__atualizacoes_tabela_cclasstrib_23_06_2026.sql",
+      "tipo": "versionada",
+      "instrucoes": 14
+    },
+    {
+      "id": "V0037",
+      "arquivo": "V0037__inclusao_aliquotas_fixas_mais_ajustes_excecao_ncm_aplicavel.sql",
+      "tipo": "versionada",
+      "instrucoes": 11
+    },
+    {
+      "id": "V0038",
+      "arquivo": "V0038__deleta_registros_ncm_nbs_aplicavel.sql",
+      "tipo": "versionada",
+      "instrucoes": 788
+    },
+    {
+      "id": "V0039",
+      "arquivo": "V0039__inserir_extinguir_ncm.sql",
+      "tipo": "versionada",
+      "instrucoes": 26
+    },
+    {
+      "id": "V0040",
+      "arquivo": "V0040__atualizacao_lista_servicos_lc116.sql",
+      "tipo": "versionada",
+      "instrucoes": 9
+    },
+    {
+      "id": "V0041",
+      "arquivo": "V0041__adiciona_local_ocorrencia_anexo_vii.sql",
+      "tipo": "versionada",
+      "instrucoes": 69
+    },
+    {
+      "id": "V0042",
+      "arquivo": "V0042__atualizacao_anexo_viii_nfse.sql",
+      "tipo": "versionada",
+      "instrucoes": 3198
+    },
+    {
+      "id": "V0043",
+      "arquivo": "V0043__ajustes_vigencia_cindop.sql",
+      "tipo": "versionada",
+      "instrucoes": 5
+    },
+    {
+      "id": "V0044",
+      "arquivo": "V0044__grupo_dfe.sql",
+      "tipo": "versionada",
+      "instrucoes": 46
+    },
+    {
+      "id": "V0045",
+      "arquivo": "V0045__criacao_tabelas_ator.sql",
+      "tipo": "versionada",
+      "instrucoes": 18
+    },
+    {
+      "id": "V0046",
+      "arquivo": "V0046__carga_final_atores.sql",
+      "tipo": "versionada",
+      "instrucoes": 254
+    },
+    {
+      "id": "V0047",
+      "arquivo": "V0047__tipo_receita_bruta_sn.sql",
+      "tipo": "versionada",
+      "instrucoes": 9
+    },
+    {
+      "id": "V0048",
+      "arquivo": "V0048__tipo_dfe_classificacao_dir_duimp.sql",
+      "tipo": "versionada",
+      "instrucoes": 5
+    },
+    {
+      "id": "V0049",
+      "arquivo": "V0049__catalogo_oficial_atividades_simples_nacional.sql",
+      "tipo": "versionada",
+      "instrucoes": 17
+    },
+    {
+      "id": "V0050",
+      "arquivo": "V0050__parametrizacao_calculo_simples_nacional.sql",
+      "tipo": "versionada",
+      "instrucoes": 44
+    },
+    {
+      "id": "V0051",
+      "arquivo": "V0051__vinculo_atividades_cte_bpe_nfcom_simples_nacional.sql",
+      "tipo": "versionada",
+      "instrucoes": 16
+    },
+    {
+      "id": "V0052",
+      "arquivo": "V0052__exclusao_cclasstrib.sql",
+      "tipo": "versionada",
+      "instrucoes": 6
+    },
+    {
+      "id": "V0053",
+      "arquivo": "V0053__ajustes_aliquotas.sql",
+      "tipo": "versionada",
+      "instrucoes": 17
+    },
+    {
+      "id": "V0054",
+      "arquivo": "V0054__ajustes_vigencia_cindop.sql",
+      "tipo": "versionada",
+      "instrucoes": 5
+    },
+    {
+      "id": "V0055",
+      "arquivo": "V0055__desabilitacao_8xx.sql",
+      "tipo": "versionada",
+      "instrucoes": 7
+    },
+    {
+      "id": "V0056",
+      "arquivo": "V0056__novas_aliquotas.sql",
+      "tipo": "versionada",
+      "instrucoes": 34
+    },
+    {
+      "id": "V0057",
+      "arquivo": "V0057__remocao_aliquotas_monofasia.sql",
+      "tipo": "versionada",
+      "instrucoes": 6
+    },
+    {
+      "id": "V0058",
+      "arquivo": "V0058__ajustes_vigencia_cindop.sql",
+      "tipo": "versionada",
+      "instrucoes": 5
+    },
+    {
+      "id": "V0059",
+      "arquivo": "V0059__habilitacao_820.sql",
+      "tipo": "versionada",
+      "instrucoes": 2
+    },
+    {
+      "id": "afterMigrate",
+      "arquivo": "afterMigrate.sql",
+      "tipo": "callback",
+      "instrucoes": 63
+    }
+  ],
+  "falhas": [],
+  "verificacoes": [
+    {
+      "script": "afterMigrate",
+      "comando": "PRAGMA integrity_check",
+      "linhas": [
+        {
+          "integrity_check": "ok"
+        }
+      ]
+    },
+    {
+      "script": "afterMigrate",
+      "comando": "PRAGMA foreign_key_check",
+      "linhas": []
+    }
+  ],
+  "residuosBinarios": [],
+  "textosComExpoente": [],
+  "carimbosDeAplicacaoNeutralizados": [
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "tiposEmColunasDecimais": [],
+  "conferencias": [
+    {
+      "id": "C01",
+      "descricao": "Tratamentos tributários",
+      "esperado": 43,
+      "obtido": 43,
+      "resultado": "CONFERE"
+    },
+    {
+      "id": "C02",
+      "descricao": "Tratamentos com TRTR_IN_POSSUI_AJUSTE = 1",
+      "esperado": 16,
+      "obtido": 16,
+      "resultado": "CONFERE"
+    },
+    {
+      "id": "C03",
+      "descricao": "Expressões distintas (sete colunas, sem NULL nem vazio)",
+      "esperado": 21,
+      "obtido": 21,
+      "resultado": "CONFERE"
+    },
+    {
+      "id": "C04",
+      "descricao": "Redutor de compra governamental: uma linha, valor 0.0, sem fim de vigência",
+      "esperado": "1 linha; 0.0; fim nulo",
+      "obtido": "1 linha(s); 0.0; fim null",
+      "resultado": "CONFERE"
+    },
+    {
+      "id": "C05",
+      "descricao": "Linhas de ALIQUOTA_PADRAO",
+      "esperado": 0,
+      "obtido": 0,
+      "resultado": "CONFERE"
+    },
+    {
+      "id": "C06",
+      "descricao": "Alíquotas de referência: só 2026, CBS 0.90, IBS UF 0.10, IBS município 0.00",
+      "esperado": "3 linhas de 2026",
+      "obtido": "tributo 2: 0.9 (2026-01-01 a 2026-12-31); tributo 3: 0.1 (2026-01-01 a 2026-12-31); tributo 4: 0.0 (2026-01-01 a 2026-12-31)",
+      "resultado": "CONFERE"
+    },
+    {
+      "id": "C07",
+      "descricao": "Alíquotas do Imposto Seletivo anuladas pelo afterMigrate (ad valorem e ad rem)",
+      "esperado": "todas nulas (37 e 2)",
+      "obtido": "ad valorem 37 de 37; ad rem 2 de 2",
+      "resultado": "CONFERE"
+    },
+    {
+      "id": "C08",
+      "descricao": "Textos distintos de tipo de alíquota",
+      "esperado": 6,
+      "obtido": 6,
+      "resultado": "CONFERE"
+    },
+    {
+      "id": "C09",
+      "descricao": "Classificações por tipo de alíquota (62/82/29/8/7/5)",
+      "esperado": "{\"Padrão\":62,\"Sem alíquota\":82,\"Alíquotas Combinadas (Ad Valorem e Ad Rem)\":29,\"Uniforme setorial\":8,\"Fixa\":7,\"Uniforme nacional (referência)\":5}",
+      "obtido": "{\"Padrão\":62,\"Uniforme setorial\":8,\"Uniforme nacional (referência)\":5,\"Fixa\":7,\"Sem alíquota\":82,\"Alíquotas Combinadas (Ad Valorem e Ad Rem)\":29}",
+      "resultado": "CONFERE"
+    },
+    {
+      "id": "C10",
+      "descricao": "Total de classificações tributárias",
+      "esperado": 193,
+      "obtido": 193,
+      "resultado": "CONFERE"
+    }
+  ]
+}

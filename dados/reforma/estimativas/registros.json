@@ -1,0 +1,182 @@
+[
+  {
+    "id": "CBS-2027-TCU-BRUTO",
+    "grupo": "estimativas",
+    "tributo": "CBS",
+    "tipo": "referencia_bruta",
+    "valor": "11.3468",
+    "unidade": "percentual",
+    "status": "CALCULO_TECNICO_OFICIAL",
+    "fonte_id": "TCU2933",
+    "url": "https://legis.senado.gov.br/sdleg-getter/documento/download/78254ef4-18c0-4f7e-bc36-c86f32224be3",
+    "fundamentacao": "item 9.1.1; LC 214 art. 349 §14",
+    "publicacao": "2026-11-06",
+    "inicio": "2027-01-01",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Valor antes de arredondar; não usar como referência legal.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "etapa": "calculo_aprovado_TCU",
+    "aprovacao_pendente": "Senado Federal"
+  },
+  {
+    "id": "CBS-2027-TCU",
+    "grupo": "estimativas",
+    "tributo": "CBS",
+    "tipo": "referencia_arredondada",
+    "valor": "11.3",
+    "unidade": "percentual",
+    "status": "CALCULO_TECNICO_OFICIAL",
+    "fonte_id": "TCU2933",
+    "url": "https://legis.senado.gov.br/sdleg-getter/documento/download/78254ef4-18c0-4f7e-bc36-c86f32224be3",
+    "fundamentacao": "item 9.1.1",
+    "publicacao": "2026-11-06",
+    "inicio": "2027-01-01",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Entregue ao Senado em 10/11/2026; verificar resolução e eventual regra subsidiária do art. 349 §2.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "etapa": "encaminhado_ao_Senado",
+    "aprovacao_pendente": "Senado Federal"
+  },
+  {
+    "id": "CBS-2027-TCU-APLICAVEL",
+    "grupo": "estimativas",
+    "tributo": "CBS",
+    "tipo": "nominal_simulada",
+    "valor": "11.2",
+    "unidade": "percentual",
+    "status": "SIMULACAO",
+    "fonte_id": "TCU2933",
+    "url": "https://legis.senado.gov.br/sdleg-getter/documento/download/78254ef4-18c0-4f7e-bc36-c86f32224be3",
+    "fundamentacao": "LC 214 art. 347 + acórdão item 9.1.1",
+    "publicacao": "2026-11-06",
+    "inicio": "2027-01-01",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Derivação 11.3 - 0.1 p.p.; somente regra geral, cenário não vinculante.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "derivacao": [
+      "CBS-2027-TCU",
+      "CBS-2027-AJUSTE"
+    ]
+  },
+  {
+    "id": "CBS-2027-REDUTOR-TCU",
+    "grupo": "estimativas",
+    "tributo": "CBS",
+    "tipo": "redutor_compras_publicas",
+    "valor": "44.2",
+    "unidade": "percentual",
+    "status": "CALCULO_TECNICO_OFICIAL",
+    "fonte_id": "TCU2933",
+    "url": "https://legis.senado.gov.br/sdleg-getter/documento/download/78254ef4-18c0-4f7e-bc36-c86f32224be3",
+    "fundamentacao": "item 9.1.2; LC 214 arts. 370 e 472",
+    "publicacao": "2026-11-06",
+    "inicio": "2027-01-01",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Proposta ao Senado; exceções legais; não aplicar de modo automático.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "IBS-LONGO-PRAZO-CGIBS",
+    "grupo": "estimativas",
+    "tributo": "IBS",
+    "tipo": "premissa_metodologica",
+    "valor": "18.7",
+    "unidade": "percentual",
+    "status": "ESTIMATIVA_OFICIAL",
+    "fonte_id": "CGIBS14",
+    "url": "https://www.cgibs.gov.br/upload/arquivos/202607/31144942-resoluc-ao-cgibs-n-14-de-29-de-julho-de-2026-proposta-percentual-ibs-cgibs-2027.pdf",
+    "fundamentacao": "Anexo, Quadro 2",
+    "publicacao": "2026-07-31",
+    "inicio": null,
+    "fim": null,
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Premissa de orçamento; sem divisão estadual/municipal nem vigência legal.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "IVA-CGIBS-2026",
+    "grupo": "estimativas",
+    "tributo": "IVA_DUAL",
+    "tipo": "premissa_metodologica",
+    "valor": "27.91",
+    "unidade": "percentual",
+    "status": "ESTIMATIVA_OFICIAL",
+    "fonte_id": "CGIBS14",
+    "url": "https://www.cgibs.gov.br/upload/arquivos/202607/31144942-resoluc-ao-cgibs-n-14-de-29-de-julho-de-2026-proposta-percentual-ibs-cgibs-2027.pdf",
+    "fundamentacao": "Anexo, Quadro 2",
+    "publicacao": "2026-07-31",
+    "inicio": null,
+    "fim": null,
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Cenário utilizado em julho de 2026; não confundir com soma de premissas de épocas distintas.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "IVA-CENARIO-COMBINADO",
+    "grupo": "estimativas",
+    "tributo": "IVA_DUAL",
+    "tipo": "hipotese",
+    "valor": "30.0",
+    "unidade": "percentual",
+    "status": "SIMULACAO",
+    "fonte_id": "CGIBS14",
+    "url": "https://www.cgibs.gov.br/upload/arquivos/202607/31144942-resoluc-ao-cgibs-n-14-de-29-de-julho-de-2026-proposta-percentual-ibs-cgibs-2027.pdf",
+    "fundamentacao": "Quadro 2 + TCU2933 item 9.1.1",
+    "publicacao": "2026-07-31",
+    "inicio": null,
+    "fim": null,
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "11.3 + 18.7, hipóteses de momentos diferentes; não é previsão oficial de um mesmo ano.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ],
+    "derivacao": [
+      "CBS-2027-TCU",
+      "IBS-LONGO-PRAZO-CGIBS"
+    ]
+  }
+]

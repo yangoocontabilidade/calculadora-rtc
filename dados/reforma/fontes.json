@@ -1,0 +1,866 @@
+[
+  {
+    "id": "EC132",
+    "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+    "publicacao": "2023-12-20",
+    "verificado_em": null,
+    "evidencia": "DOCUMENTO_ANALISADO",
+    "observacao": "Data de publicação não preenchida quando não apurada; verificar texto integral e alterações."
+  },
+  {
+    "id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "publicacao": "2025-01-16",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "observacao": "Data de publicação não preenchida quando não apurada; verificar texto integral e alterações."
+  },
+  {
+    "id": "LC214_ORIGINAL",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+    "publicacao": "2025-01-16",
+    "verificado_em": null,
+    "evidencia": "DOCUMENTO_ANALISADO",
+    "observacao": "Data de publicação não preenchida quando não apurada; verificar texto integral e alterações."
+  },
+  {
+    "id": "LC227",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp227.htm",
+    "publicacao": "2026-01-13",
+    "verificado_em": null,
+    "evidencia": "DOCUMENTO_ANALISADO",
+    "observacao": "Data de publicação não preenchida quando não apurada; verificar texto integral e alterações."
+  },
+  {
+    "id": "LC123",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+    "publicacao": "2006-12-14",
+    "verificado_em": null,
+    "evidencia": "DOCUMENTO_ANALISADO",
+    "observacao": "Data de publicação não preenchida quando não apurada; verificar texto integral e alterações."
+  },
+  {
+    "id": "LC238",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp238.htm",
+    "publicacao": "2026-10-21",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "observacao": "Data de publicação não preenchida quando não apurada; verificar texto integral e alterações."
+  },
+  {
+    "id": "CTN",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm",
+    "publicacao": "1966-10-25",
+    "verificado_em": null,
+    "evidencia": "DOCUMENTO_ANALISADO",
+    "observacao": "Data de publicação não preenchida quando não apurada; verificar texto integral e alterações."
+  },
+  {
+    "id": "DEC12955",
+    "url": "https://legislacao.presidencia.gov.br/atos/?ano=2026&ato=e6bcXWE50djpWT8ec&data=29%2F04%2F2026&numero=12955&tipo=DEC",
+    "publicacao": "2026-04-29",
+    "verificado_em": null,
+    "evidencia": "DOCUMENTO_ANALISADO",
+    "observacao": "Data de publicação não preenchida quando não apurada; verificar texto integral e alterações."
+  },
+  {
+    "id": "RFB501",
+    "url": "https://normas.receita.fazenda.gov.br/",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "DOCUMENTO_ANALISADO",
+    "observacao": "Data de publicação não preenchida quando não apurada; verificar texto integral e alterações."
+  },
+  {
+    "id": "RFB549",
+    "url": "https://normas.receita.fazenda.gov.br/",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Data de publicação não preenchida quando não apurada; verificar texto integral e alterações."
+  },
+  {
+    "id": "RFB763",
+    "url": "https://normas.receita.fazenda.gov.br/",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Data de publicação não preenchida quando não apurada; verificar texto integral e alterações."
+  },
+  {
+    "id": "TCU2933",
+    "url": "https://legis.senado.gov.br/sdleg-getter/documento/download/78254ef4-18c0-4f7e-bc36-c86f32224be3",
+    "publicacao": "2026-11-06",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "observacao": "Data de publicação não preenchida quando não apurada; verificar texto integral e alterações."
+  },
+  {
+    "id": "TCU_PAINEL",
+    "url": "https://sites.tcu.gov.br/reforma-tributaria/visao-cbs-2027.html",
+    "publicacao": "2026-10-28",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "observacao": "Data de publicação não preenchida quando não apurada; verificar texto integral e alterações."
+  },
+  {
+    "id": "SENADO_CBS",
+    "url": "https://www12.senado.leg.br/institucional/presidencia/noticia/davi-alcolumbre/davi-alcolumbre-recebe-do-presidente-do-tcu-relatorio-sobre-aliquota-da-cbs-para-2027",
+    "publicacao": "2026-11-10",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "observacao": "Data de publicação não preenchida quando não apurada; verificar texto integral e alterações."
+  },
+  {
+    "id": "CGIBS14",
+    "url": "https://www.cgibs.gov.br/upload/arquivos/202607/31144942-resoluc-ao-cgibs-n-14-de-29-de-julho-de-2026-proposta-percentual-ibs-cgibs-2027.pdf",
+    "publicacao": "2026-07-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "observacao": "Data de publicação não preenchida quando não apurada; verificar texto integral e alterações."
+  },
+  {
+    "id": "MP1399",
+    "url": "https://legis.senado.leg.br/norma/44331919/publicacao/44333087",
+    "publicacao": "2026-11-04",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "observacao": "Data de publicação não preenchida quando não apurada; verificar texto integral e alterações."
+  },
+  {
+    "id": "MP1399_ANEXOS",
+    "url": "https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-anexo-pe.pdf",
+    "publicacao": "2026-11-04",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "observacao": "Data de publicação não preenchida quando não apurada; verificar texto integral e alterações."
+  },
+  {
+    "id": "MP1399_TRAMITE",
+    "url": "https://www.congressonacional.leg.br/materias/medidas-provisorias/-/mpv/176208",
+    "publicacao": null,
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "observacao": "Data de publicação não preenchida quando não apurada; verificar texto integral e alterações."
+  },
+  {
+    "id": "CGSN196",
+    "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/novembro/comite-gestor-do-simples-nacional-publica-novas-regras-para-o-simples-nacional-e-para-a-transicao-da-reforma-tributaria/",
+    "publicacao": null,
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "observacao": "Data de publicação não preenchida quando não apurada; verificar texto integral e alterações."
+  },
+  {
+    "id": "MOTOR",
+    "url": "https://github.com/ReceitaFederal/calculadora-rtc-regime-regular/tree/150cccbe414d4a5edea703e4f7a424af5aa222c7",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Data de publicação não preenchida quando não apurada; verificar texto integral e alterações."
+  },
+  {
+    "id": "FAZENDA_ESTIMATIVA",
+    "url": "https://www.gov.br/fazenda/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria/perguntas-e-respostas/quais-vao-ser-as-aliquotas",
+    "publicacao": null,
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "observacao": "Data de publicação não preenchida quando não apurada; verificar texto integral e alterações."
+  },
+  {
+    "id": "NFE_TABELAS",
+    "url": "https://www.nfe.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=%2FNJarYc9nus%3D",
+    "publicacao": null,
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "observacao": "Data de publicação não preenchida quando não apurada; verificar texto integral e alterações."
+  },
+  {
+    "id": "IBGE",
+    "url": "https://servicodados.ibge.gov.br/api/v1/localidades/municipios",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Data de publicação não preenchida quando não apurada; verificar texto integral e alterações."
+  },
+  {
+    "id": "CGIBS6",
+    "url": "https://cgibs.gov.br/upload/arquivos/202604/30084927-res-cgibs-n-6-30-abr-2026-regulamenta-o-ibs.pdf",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Data de publicação não preenchida quando não apurada; verificar texto integral e alterações."
+  },
+  {
+    "id": "CGIBS13",
+    "url": "https://cgibs.gov.br/upload/arquivos/202607/22121010-resolucao-cgibs-n-13-de-22-de-julho-de-2026.pdf",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Data de publicação não preenchida quando não apurada; verificar texto integral e alterações."
+  },
+  {
+    "id": "PORTARIA7",
+    "url": "https://cgibs.gov.br/upload/arquivos/202604/30094136-sei-mgi-60959979-portaria-conjunta.pdf",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Data de publicação não preenchida quando não apurada; verificar texto integral e alterações."
+  },
+  {
+    "id": "MANUAIS",
+    "url": "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/manuais/reforma-tributaria-do-consumo",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "DOCUMENTO_ANALISADO",
+    "observacao": "Data de publicação não preenchida quando não apurada; verificar texto integral e alterações."
+  },
+  {
+    "id": "PORTAL_TCU",
+    "url": "https://sites.tcu.gov.br/reforma-tributaria/index.html",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Data de publicação não preenchida quando não apurada; verificar texto integral e alterações."
+  },
+  {
+    "id": "CNAE",
+    "url": "https://concla.ibge.gov.br/",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Data de publicação não preenchida quando não apurada; verificar texto integral e alterações."
+  },
+  {
+    "id": "NCM",
+    "url": "https://www.gov.br/receitafederal/pt-br/assuntos/aduana-e-comercio-exterior/classificacao-fiscal-de-mercadorias/download-ncm-nomenclatura-comum-do-mercosul",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Data de publicação não preenchida quando não apurada; verificar texto integral e alterações."
+  },
+  {
+    "id": "NBS",
+    "url": "https://www.gov.br/mdic/pt-br/assuntos/sdic/comercio-e-servicos/nbs-nomenclatura-brasileira-de-servicos",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Data de publicação não preenchida quando não apurada; verificar texto integral e alterações."
+  },
+  {
+    "id": "TIPI",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/decreto/d11158.htm",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Data de publicação não preenchida quando não apurada; verificar texto integral e alterações."
+  },
+  {
+    "id": "PLP282",
+    "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/176169",
+    "publicacao": null,
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "observacao": "Data de publicação não preenchida quando não apurada; verificar texto integral e alterações."
+  },
+  {
+    "id": "CARTILHA_TCU",
+    "url": "https://sites.tcu.gov.br/reforma-tributaria/index.html",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "DOCUMENTO_ANALISADO",
+    "observacao": "Data de publicação não preenchida quando não apurada; verificar texto integral e alterações."
+  },
+  {
+    "id": "GLOSSARIO_RTC",
+    "url": "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/manuais/reforma-tributaria-do-consumo",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "DOCUMENTO_ANALISADO",
+    "observacao": "Data de publicação não preenchida quando não apurada; verificar texto integral e alterações."
+  },
+  {
+    "id": "XML_NFE",
+    "url": "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/manuais/reforma-tributaria-do-consumo",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "DOCUMENTO_ANALISADO",
+    "observacao": "Data de publicação não preenchida quando não apurada; verificar texto integral e alterações."
+  },
+  {
+    "id": "BIBLIOTECA",
+    "url": "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/manuais/reforma-tributaria-do-consumo",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "DOCUMENTO_ANALISADO",
+    "observacao": "Data de publicação não preenchida quando não apurada; verificar texto integral e alterações."
+  },
+  {
+    "id": "BIB001",
+    "url": "https://cgibs.gov.br/apuracao-assistida-do-ibs",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB002",
+    "url": "https://cgibs.gov.br/atos-conjuntos",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB003",
+    "url": "https://cgibs.gov.br/cartilha-orientativa-para-emissao-da-nf-e-do-ibs-volume-2-6977b9d25ade8",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB004",
+    "url": "https://cgibs.gov.br/declaracao-de-regimes-especificos-dere",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB005",
+    "url": "https://cgibs.gov.br/legislacoes",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB006",
+    "url": "https://cgibs.gov.br/mapa-do-site",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB007",
+    "url": "https://cgibs.gov.br/regulamentos",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB008",
+    "url": "https://cgibs.gov.br/resolucoes",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB009",
+    "url": "https://cgibs.gov.br/split-payment",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB010",
+    "url": "https://concla.ibge.gov.br/",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB011",
+    "url": "https://consumo.tributos.gov.br/servico/calcular-tributos-consumo/api/swagger-ui/index.html",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB012",
+    "url": "https://dfe-portal.svrs.rs.gov.br/",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB013",
+    "url": "https://dfe-portal.svrs.rs.gov.br/Bpe",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB014",
+    "url": "https://dfe-portal.svrs.rs.gov.br/DFE/ClassificacaoTributaria",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB015",
+    "url": "https://dfe-portal.svrs.rs.gov.br/Nf3e",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB016",
+    "url": "https://dfe-portal.svrs.rs.gov.br/Nfcom",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB017",
+    "url": "https://dfe-portal.svrs.rs.gov.br/Nfe/Documentos",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB018",
+    "url": "https://github.com/ReceitaFederal",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB019",
+    "url": "https://github.com/ReceitaFederal/calculadora-rtc-regime-regular",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB020",
+    "url": "https://github.com/ReceitaFederal/calculadora-rtc-regime-regular/releases",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB021",
+    "url": "https://github.com/ReceitaFederal/calculadora-rtc-simples-nacional",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB022",
+    "url": "https://github.com/ReceitaFederal/calculadora-rtc-simples-nacional/releases",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB023",
+    "url": "https://github.com/orgs/ReceitaFederal/repositories",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB024",
+    "url": "https://legislacao.presidencia.gov.br/atos/?ano=2026",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB025",
+    "url": "https://normas.receita.fazenda.gov.br/",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB026",
+    "url": "https://planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB027",
+    "url": "https://planalto.gov.br/ccivil_03/leis/lcp/lcp227.htm",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB028",
+    "url": "https://portalunico.siscomex.gov.br/classif/",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB029",
+    "url": "https://sites.tcu.gov.br/reforma-tributaria/index.html",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB030",
+    "url": "https://www.cgibs.gov.br/atos-tecnicos-conjuntos",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB031",
+    "url": "https://www.cgibs.gov.br/guia-orientativo-pdf",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB032",
+    "url": "https://www.congressonacional.leg.br/materias/medidas-provisorias",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB033",
+    "url": "https://www.cte.fazenda.gov.br/",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB034",
+    "url": "https://www.google.com/s2/favicons?domain=https%3A%2F%2Flegislacao.presidencia.gov.br",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB035",
+    "url": "https://www.google.com/s2/favicons?domain=https%3A%2F%2Fplanalto.gov.br",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB036",
+    "url": "https://www.google.com/s2/favicons?domain=https%3A%2F%2Fsites.tcu.gov.br",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB037",
+    "url": "https://www.google.com/s2/favicons?domain=https%3A%2F%2Fwww.gov.br",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB038",
+    "url": "https://www.google.com/s2/favicons?domain=https%3A%2F%2Fwww.nfe.fazenda.gov.br",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB039",
+    "url": "https://www.gov.br/fazenda/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria/",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB040",
+    "url": "https://www.gov.br/fazenda/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria/reforma-tributaria-regulamentacao/",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB041",
+    "url": "https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/novembro/governo-federal-define-aliquotas-do-imposto-seletivo-para-2027-por-meio-de-medida-provisoria/",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB042",
+    "url": "https://www.gov.br/mdic/pt-br/assuntos/sdic/comercio-e-servicos/nbs-nomenclatura-brasileira-de-servicos",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB043",
+    "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB044",
+    "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB045",
+    "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/producao-restrita",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB046",
+    "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB047",
+    "url": "https://www.gov.br/nfse/pt-br/nfs-e-via/documentacao-tecnica/manuais-e-anexos",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB048",
+    "url": "https://www.gov.br/pgfn/pt-br/cidadania-tributaria/por-dentro-da-reforma-tributaria-do-consumo",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB049",
+    "url": "https://www.gov.br/pt-br/servicos/escolher-regime-de-apuracao-de-bens-e-servicos-ibs-e-da-contribuicao-sobre-bens-e-servicos-cbs",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB050",
+    "url": "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/reforma-tributaria-do-consumo/orientacoes-da-reforma-tributaria",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB051",
+    "url": "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB052",
+    "url": "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo/legislacao",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB053",
+    "url": "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo/legislacao/principais-marcos-regulatorios/",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB054",
+    "url": "https://www.gov.br/receitafederal/pt-br/assuntos/aduana-e-comercio-exterior/classificacao-fiscal-de-mercadorias/download-ncm-nomenclatura-comum-do-mercosul",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB055",
+    "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/agosto/cgsn-atualiza-regras-do-simples-nacional-para-adequacao-a-reforma-tributaria-do-consumo",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB056",
+    "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/novembro/comite-gestor-do-simples-nacional-publica-novas-regras-para-o-simples-nacional-e-para-a-transicao-da-reforma-tributaria/",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB057",
+    "url": "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/manuais/reforma-tributaria-do-consumo",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB058",
+    "url": "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/manuais/reforma-tributaria-do-consumo/manual-plataforma-cbs-21-maio-2026-07h40.pdf/@@download/file",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB059",
+    "url": "https://www.ibge.gov.br/explica/codigos-dos-municipios.php",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB060",
+    "url": "https://www.in.gov.br/consulta",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB061",
+    "url": "https://www.nfe.fazenda.gov.br/",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB062",
+    "url": "https://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=smW4wB7T1Cs%3D",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB063",
+    "url": "https://www.nfe.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=%2FNJarYc9nus%3D",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB064",
+    "url": "https://www.nfe.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=hXzemuyNHW4%3D",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB065",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/decreto/d11158.htm",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB066",
+    "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB067",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB068",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB069",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB070",
+    "url": "https://www25.senado.leg.br/web/atividade",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  },
+  {
+    "id": "BIB071",
+    "url": "https://www8.receita.fazenda.gov.br/SimplesNacional/",
+    "publicacao": null,
+    "verificado_em": null,
+    "evidencia": "LINK_CATALOGADO",
+    "observacao": "Extraído de bibliografia de referência; não verificado individualmente."
+  }
+]

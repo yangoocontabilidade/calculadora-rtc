@@ -1,0 +1,128 @@
+[
+  {
+    "tema": "CNAE",
+    "fonte_id": "CNAE",
+    "url": "https://concla.ibge.gov.br/",
+    "acao": "Tabela CONCLA atual, versão 2.3 e correspondências; não inferir tributação por CNAE.",
+    "status": "PENDENTE"
+  },
+  {
+    "tema": "CST/cClassTrib",
+    "fonte_id": "NFE_TABELAS",
+    "url": "https://www.nfe.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=%2FNJarYc9nus%3D",
+    "acao": "Confrontar IT 2025.002 v1.71 com snapshot motor e tabela de créditos v1.70.",
+    "status": "PENDENTE"
+  },
+  {
+    "tema": "municipios",
+    "fonte_id": "IBGE",
+    "url": "https://servicodados.ibge.gov.br/api/v1/localidades/municipios",
+    "acao": "Confrontar lista técnica do motor com API IBGE e atos de cada ente; separar DF.",
+    "status": "PENDENTE"
+  },
+  {
+    "tema": "leis locais",
+    "fonte_id": "CGIBS6",
+    "url": "https://cgibs.gov.br/upload/arquivos/202604/30084927-res-cgibs-n-6-30-abr-2026-regulamenta-o-ibs.pdf",
+    "acao": "Pesquisar Diários e atos de cada UF e município; ausência na base não prova ausência de lei.",
+    "status": "PENDENTE"
+  },
+  {
+    "tema": "Simples futuro",
+    "fonte_id": "LC123",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+    "acao": "Extrair repartições e faixas futuras com vigência, Resolução 196 integral, fator R e sublimites.",
+    "status": "PENDENTE"
+  },
+  {
+    "tema": "creditos presumidos",
+    "fonte_id": "NFE_TABELAS",
+    "url": "https://www.nfe.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=%2FNJarYc9nus%3D",
+    "acao": "Obter cCredPres, atos anuais, percentuais e condições.",
+    "status": "PENDENTE"
+  },
+  {
+    "tema": "IS",
+    "fonte_id": "MP1399_TRAMITE",
+    "url": "https://www.congressonacional.leg.br/materias/medidas-provisorias/-/mpv/176208",
+    "acao": "Monitorar conversão/caducidade, decretos, regras permanentes e exceções.",
+    "status": "PENDENTE"
+  },
+  {
+    "tema": "TIPI",
+    "fonte_id": "TIPI",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/decreto/d11158.htm",
+    "acao": "Obter versão vigente em 04/11/2026 e exceções Ex.",
+    "status": "PENDENTE"
+  },
+  {
+    "tema": "NCM/NBS",
+    "fonte_id": "NCM",
+    "url": "https://www.gov.br/receitafederal/pt-br/assuntos/aduana-e-comercio-exterior/classificacao-fiscal-de-mercadorias/download-ncm-nomenclatura-comum-do-mercosul",
+    "acao": "Conferir versões primárias, NBS e NEBS.",
+    "status": "PENDENTE"
+  },
+  {
+    "tema": "combustiveis",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "acao": "Obter alíquotas ad rem definitivas e unidades por período.",
+    "status": "PENDENTE"
+  },
+  {
+    "tema": "financeiros",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "acao": "Extrair tabela e regras específicas atualizadas; validar eventuais valores de teste.",
+    "status": "PENDENTE"
+  },
+  {
+    "tema": "documentos fiscais",
+    "fonte_id": "NFE_TABELAS",
+    "url": "https://www.nfe.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=%2FNJarYc9nus%3D",
+    "acao": "Baixar NT, XSD, versões e datas de produção; conferir DeRE e split.",
+    "status": "PENDENTE"
+  },
+  {
+    "tema": "IBS futuro",
+    "fonte_id": "CGIBS14",
+    "url": "https://www.cgibs.gov.br/upload/arquivos/202607/31144942-resoluc-ao-cgibs-n-14-de-29-de-julho-de-2026-proposta-percentual-ibs-cgibs-2027.pdf",
+    "acao": "Aguardar fixação por esfera e leis locais; não repartir 18.7% sem premissa explícita.",
+    "status": "PENDENTE"
+  },
+  {
+    "tema": "CBS futura",
+    "fonte_id": "SENADO_CBS",
+    "url": "https://www12.senado.leg.br/institucional/presidencia/noticia/davi-alcolumbre/davi-alcolumbre-recebe-do-presidente-do-tcu-relatorio-sobre-aliquota-da-cbs-para-2027",
+    "acao": "Verificar resolução Senado e art. 349 §2; reavaliar efeitos IS e redutor.",
+    "status": "PENDENTE"
+  },
+  {
+    "tema": "regulamentos",
+    "fonte_id": "CGIBS6",
+    "url": "https://cgibs.gov.br/upload/arquivos/202604/30084927-res-cgibs-n-6-30-abr-2026-regulamenta-o-ibs.pdf",
+    "acao": "Obter íntegra Res. 6, 13, Portaria 7 e demais atos; cruzar Decreto 12955.",
+    "status": "PENDENTE"
+  },
+  {
+    "tema": "piloto",
+    "fonte_id": "RFB763",
+    "url": "https://normas.receita.fazenda.gov.br/",
+    "acao": "Verificar íntegra da Portaria 763 e revogação da 549.",
+    "status": "PENDENTE"
+  },
+  {
+    "tema": "MEI/nano",
+    "fonte_id": "LC238",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp238.htm",
+    "acao": "Conferir hipóteses especiais, remissão, DAS e alterações CGSN; não automatizados.",
+    "status": "PENDENTE"
+  },
+  {
+    "tema": "cashback",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "acao": "Conferir leis locais com percentuais superiores e implementação operacional.",
+    "status": "PENDENTE"
+  }
+]

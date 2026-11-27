@@ -1,0 +1,26 @@
+[
+  {
+    "id": "RURAL-LIMITE",
+    "grupo": "creditos",
+    "tributo": "CBS_IBS",
+    "tipo": "limite_nao_contribuinte",
+    "valor": "3600000",
+    "unidade": "BRL",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "arts. 164 e 167",
+    "publicacao": "2025-01-16",
+    "inicio": null,
+    "fim": null,
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Receita inferior ao limite; valor-base sujeito a IPCA anual, não valor atualizado; produtor integrado regra própria.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  }
+]

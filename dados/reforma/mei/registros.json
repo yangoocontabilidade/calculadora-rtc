@@ -1,0 +1,74 @@
+[
+  {
+    "id": "MEI-2026",
+    "grupo": "mei",
+    "tributo": "SIMEI",
+    "tipo": "limite_receita",
+    "valor": "81000",
+    "unidade": "BRL",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC123",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+    "fundamentacao": "LC 123 art. 18-A",
+    "publicacao": "2006-12-14",
+    "inicio": "2026-01-01",
+    "fim": "2026-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "DOCUMENTO_ANALISADO",
+    "condicoes": "Limite geral; não aplica automaticamente a MEI caminhoneiro; proporcionalidade e demais condições. A partir de 2027, condicionado às exigências orçamentárias do art. 3º da LC 238/2026.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "MEI-2027",
+    "grupo": "mei",
+    "tributo": "SIMEI",
+    "tipo": "limite_receita",
+    "valor": "110000",
+    "unidade": "BRL",
+    "status": "OFICIAL_FUTURA_CONDICIONADA",
+    "fonte_id": "LC238",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp238.htm",
+    "fundamentacao": "LC 123 art. 18-A; LC 238 regras de efeitos",
+    "publicacao": "2026-10-21",
+    "inicio": "2027-01-01",
+    "fim": "2027-12-31",
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Limite geral; não aplica automaticamente a MEI caminhoneiro; proporcionalidade e demais condições. A partir de 2027, condicionado às exigências orçamentárias do art. 3º da LC 238/2026.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "MEI-2028",
+    "grupo": "mei",
+    "tributo": "SIMEI",
+    "tipo": "limite_receita",
+    "valor": "140000",
+    "unidade": "BRL",
+    "status": "OFICIAL_FUTURA_CONDICIONADA",
+    "fonte_id": "LC238",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp238.htm",
+    "fundamentacao": "LC 123 art. 18-A; LC 238 regras de efeitos",
+    "publicacao": "2026-10-21",
+    "inicio": "2028-01-01",
+    "fim": null,
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Limite geral; não aplica automaticamente a MEI caminhoneiro; proporcionalidade e demais condições. A partir de 2027, condicionado às exigências orçamentárias do art. 3º da LC 238/2026.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  }
+]

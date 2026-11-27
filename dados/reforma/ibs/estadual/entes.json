@@ -1,0 +1,218 @@
+[
+  {
+    "codigo": "11",
+    "nome": "RONDÔNIA",
+    "uf": "RO",
+    "fonte_id": "MOTOR",
+    "status_local_2029_mais": "PENDENTE_PESQUISA_LOCAL",
+    "valor_local_2029_mais": null
+  },
+  {
+    "codigo": "12",
+    "nome": "ACRE",
+    "uf": "AC",
+    "fonte_id": "MOTOR",
+    "status_local_2029_mais": "PENDENTE_PESQUISA_LOCAL",
+    "valor_local_2029_mais": null
+  },
+  {
+    "codigo": "13",
+    "nome": "AMAZONAS",
+    "uf": "AM",
+    "fonte_id": "MOTOR",
+    "status_local_2029_mais": "PENDENTE_PESQUISA_LOCAL",
+    "valor_local_2029_mais": null
+  },
+  {
+    "codigo": "14",
+    "nome": "RORAIMA",
+    "uf": "RR",
+    "fonte_id": "MOTOR",
+    "status_local_2029_mais": "PENDENTE_PESQUISA_LOCAL",
+    "valor_local_2029_mais": null
+  },
+  {
+    "codigo": "15",
+    "nome": "PARÁ",
+    "uf": "PA",
+    "fonte_id": "MOTOR",
+    "status_local_2029_mais": "PENDENTE_PESQUISA_LOCAL",
+    "valor_local_2029_mais": null
+  },
+  {
+    "codigo": "16",
+    "nome": "AMAPÁ",
+    "uf": "AP",
+    "fonte_id": "MOTOR",
+    "status_local_2029_mais": "PENDENTE_PESQUISA_LOCAL",
+    "valor_local_2029_mais": null
+  },
+  {
+    "codigo": "17",
+    "nome": "TOCANTINS",
+    "uf": "TO",
+    "fonte_id": "MOTOR",
+    "status_local_2029_mais": "PENDENTE_PESQUISA_LOCAL",
+    "valor_local_2029_mais": null
+  },
+  {
+    "codigo": "21",
+    "nome": "MARANHÃO",
+    "uf": "MA",
+    "fonte_id": "MOTOR",
+    "status_local_2029_mais": "PENDENTE_PESQUISA_LOCAL",
+    "valor_local_2029_mais": null
+  },
+  {
+    "codigo": "22",
+    "nome": "PIAUÍ",
+    "uf": "PI",
+    "fonte_id": "MOTOR",
+    "status_local_2029_mais": "PENDENTE_PESQUISA_LOCAL",
+    "valor_local_2029_mais": null
+  },
+  {
+    "codigo": "23",
+    "nome": "CEARÁ",
+    "uf": "CE",
+    "fonte_id": "MOTOR",
+    "status_local_2029_mais": "PENDENTE_PESQUISA_LOCAL",
+    "valor_local_2029_mais": null
+  },
+  {
+    "codigo": "24",
+    "nome": "RIO GRANDE DO NORTE",
+    "uf": "RN",
+    "fonte_id": "MOTOR",
+    "status_local_2029_mais": "PENDENTE_PESQUISA_LOCAL",
+    "valor_local_2029_mais": null
+  },
+  {
+    "codigo": "25",
+    "nome": "PARAÍBA",
+    "uf": "PB",
+    "fonte_id": "MOTOR",
+    "status_local_2029_mais": "PENDENTE_PESQUISA_LOCAL",
+    "valor_local_2029_mais": null
+  },
+  {
+    "codigo": "26",
+    "nome": "PERNAMBUCO",
+    "uf": "PE",
+    "fonte_id": "MOTOR",
+    "status_local_2029_mais": "PENDENTE_PESQUISA_LOCAL",
+    "valor_local_2029_mais": null
+  },
+  {
+    "codigo": "27",
+    "nome": "ALAGOAS",
+    "uf": "AL",
+    "fonte_id": "MOTOR",
+    "status_local_2029_mais": "PENDENTE_PESQUISA_LOCAL",
+    "valor_local_2029_mais": null
+  },
+  {
+    "codigo": "28",
+    "nome": "SERGIPE",
+    "uf": "SE",
+    "fonte_id": "MOTOR",
+    "status_local_2029_mais": "PENDENTE_PESQUISA_LOCAL",
+    "valor_local_2029_mais": null
+  },
+  {
+    "codigo": "29",
+    "nome": "BAHIA",
+    "uf": "BA",
+    "fonte_id": "MOTOR",
+    "status_local_2029_mais": "PENDENTE_PESQUISA_LOCAL",
+    "valor_local_2029_mais": null
+  },
+  {
+    "codigo": "31",
+    "nome": "MINAS GERAIS",
+    "uf": "MG",
+    "fonte_id": "MOTOR",
+    "status_local_2029_mais": "PENDENTE_PESQUISA_LOCAL",
+    "valor_local_2029_mais": null
+  },
+  {
+    "codigo": "32",
+    "nome": "ESPÍRITO SANTO",
+    "uf": "ES",
+    "fonte_id": "MOTOR",
+    "status_local_2029_mais": "PENDENTE_PESQUISA_LOCAL",
+    "valor_local_2029_mais": null
+  },
+  {
+    "codigo": "33",
+    "nome": "RIO DE JANEIRO",
+    "uf": "RJ",
+    "fonte_id": "MOTOR",
+    "status_local_2029_mais": "PENDENTE_PESQUISA_LOCAL",
+    "valor_local_2029_mais": null
+  },
+  {
+    "codigo": "35",
+    "nome": "SÃO PAULO",
+    "uf": "SP",
+    "fonte_id": "MOTOR",
+    "status_local_2029_mais": "PENDENTE_PESQUISA_LOCAL",
+    "valor_local_2029_mais": null
+  },
+  {
+    "codigo": "41",
+    "nome": "PARANÁ",
+    "uf": "PR",
+    "fonte_id": "MOTOR",
+    "status_local_2029_mais": "PENDENTE_PESQUISA_LOCAL",
+    "valor_local_2029_mais": null
+  },
+  {
+    "codigo": "42",
+    "nome": "SANTA CATARINA",
+    "uf": "SC",
+    "fonte_id": "MOTOR",
+    "status_local_2029_mais": "PENDENTE_PESQUISA_LOCAL",
+    "valor_local_2029_mais": null
+  },
+  {
+    "codigo": "43",
+    "nome": "RIO GRANDE DO SUL",
+    "uf": "RS",
+    "fonte_id": "MOTOR",
+    "status_local_2029_mais": "PENDENTE_PESQUISA_LOCAL",
+    "valor_local_2029_mais": null
+  },
+  {
+    "codigo": "50",
+    "nome": "MATO GROSSO DO SUL",
+    "uf": "MS",
+    "fonte_id": "MOTOR",
+    "status_local_2029_mais": "PENDENTE_PESQUISA_LOCAL",
+    "valor_local_2029_mais": null
+  },
+  {
+    "codigo": "51",
+    "nome": "MATO GROSSO",
+    "uf": "MT",
+    "fonte_id": "MOTOR",
+    "status_local_2029_mais": "PENDENTE_PESQUISA_LOCAL",
+    "valor_local_2029_mais": null
+  },
+  {
+    "codigo": "52",
+    "nome": "GOIÁS",
+    "uf": "GO",
+    "fonte_id": "MOTOR",
+    "status_local_2029_mais": "PENDENTE_PESQUISA_LOCAL",
+    "valor_local_2029_mais": null
+  },
+  {
+    "codigo": "53",
+    "nome": "DISTRITO FEDERAL",
+    "uf": "DF",
+    "fonte_id": "MOTOR",
+    "status_local_2029_mais": "PENDENTE_PESQUISA_LOCAL",
+    "valor_local_2029_mais": null
+  }
+]

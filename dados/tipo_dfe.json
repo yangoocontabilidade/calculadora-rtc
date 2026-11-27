@@ -1,0 +1,24 @@
+{
+  "procedencia": {"repositorioOficial":"https://github.com/ReceitaFederal/calculadora-rtc-regime-regular","versao":"1.6.1","commit":"150cccbe414d4a5edea703e4f7a424af5aa222c7","licenca":"MIT","tabelaOrigem":"TIPO_DFE","migracoesQueAlteram":["V0010","V0011","V0035","V0044"]},
+  "colunas": [{"nome":"TPDF_ID","tipoDeclarado":"INTEGER","decimal":false},{"nome":"TPDF_TIPO","tipoDeclarado":"INTEGER","decimal":false},{"nome":"TPDF_SIGLA","tipoDeclarado":"TEXT","decimal":false},{"nome":"TPDF_DESCRICAO","tipoDeclarado":"TEXT","decimal":false},{"nome":"TPDF_INICIO_VIGENCIA","tipoDeclarado":"TEXT","decimal":false},{"nome":"TPDF_FIM_VIGENCIA","tipoDeclarado":"TEXT","decimal":false},{"nome":"TPDF_GRDF_ID","tipoDeclarado":"INTEGER","decimal":false}],
+  "linhas": [
+    [1,77,"NF-e ABI","Nota Fiscal Eletrônica de Alienação de Bens Imóveis","2026-01-01",null,5],
+    [2,55,"NF-e","Nota Fiscal Eletrônica","2026-01-01",null,1],
+    [3,65,"NFC-e","Nota Fiscal de Consumidor Eletrônica","2026-01-01",null,1],
+    [4,57,"CT-e","Conhecimento de Transporte Eletrônico","2026-01-01",null,3],
+    [5,67,"CT-e OS","Conhecimento de Transporte Eletrônico para Outros Serviços ","2026-01-01",null,3],
+    [6,63,"BP-e","Bilhete de Passagem Eletrônico","2026-01-01",null,3],
+    [7,83,"BP-e TA","Bilhete de Passagem Eletrônico para Transporte Aéreo","2026-01-01",null,3],
+    [8,93,"BP-e TM","Bilhete de Passagem Eletrônico de Transporte Metropolitano","2026-01-01",null,3],
+    [9,66,"NF3-e","Nota Fiscal de Energia Elétrica Eletrônica","2026-01-01",null,4],
+    [10,91,"NFS-e","Nota Fiscal de Serviços Eletrônica","2026-01-01",null,2],
+    [11,92,"NFS-e Via","Nota Fiscal de Serviço Eletrônica de Exploração de Vias","2026-01-01",null,2],
+    [12,62,"NFCom","Nota Fiscal de Fatura de Serviços de Comunicação Eletrônica","2026-01-01",null,4],
+    [13,94,"DERE","Declaração de Regimes Específicos","2026-01-01",null,5],
+    [14,75,"NFAg","Nota Fiscal da Água e Saneamento Eletrônica","2026-01-01",null,4],
+    [15,76,"NFGas","Nota Fiscal Eletrônica do Gás","2026-01-01",null,4],
+    [16,97,"CT-e Simplificado","Conhecimento de Transporte Eletrônico Simplificado","2026-01-01",null,3],
+    [17,95,"DIR","Declaração de Importação de Remessa","2026-01-01",null,5],
+    [18,96,"Duimp","Declaração Única de Importação ","2026-01-01",null,5]
+  ]
+}

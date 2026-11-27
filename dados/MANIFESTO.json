@@ -1,0 +1,287 @@
+{
+  "versaoConjuntoDados": "1.6.1-1",
+  "geradoEm": "2026-11-21T15:37:51.630Z",
+  "origem": {
+    "repositorioOficial": "https://github.com/ReceitaFederal/calculadora-rtc-regime-regular",
+    "versao": "1.6.1",
+    "commit": "150cccbe414d4a5edea703e4f7a424af5aa222c7",
+    "licenca": "MIT"
+  },
+  "arquivos": [
+    {
+      "arquivo": "ajuste.json",
+      "linhas": 0,
+      "sha256": "1c2152d1f74ca86827ae9a98236265dc34fba842100e0e9edcc62d4ab48d25f2"
+    },
+    {
+      "arquivo": "aliquota_ad_rem.json",
+      "linhas": 2,
+      "sha256": "bfe995315d912307a3adee2015407fe427881122da6d4bf1115972795cde6982"
+    },
+    {
+      "arquivo": "aliquota_ad_rem_produto.json",
+      "linhas": 3,
+      "sha256": "993deff9f97aab3055bdd47affccd168d8aa880fcfbc77a2ce57390e1d265bb3"
+    },
+    {
+      "arquivo": "aliquota_ad_rem_servico.json",
+      "linhas": 0,
+      "sha256": "4aa6b42025493e874d4ffc4893a027fecfe6e24aa34461680963e863c3faaab6"
+    },
+    {
+      "arquivo": "aliquota_ad_valorem.json",
+      "linhas": 46,
+      "sha256": "b1a3e54c8864915087513fc2cc8fab9ee92f99ac5546379e14bd86f04ec4d70c"
+    },
+    {
+      "arquivo": "aliquota_ad_valorem_produto.json",
+      "linhas": 331,
+      "sha256": "5dabffe05f5a68e663220767e839490b6f0e8acafddbb91df47b43d7800e556a"
+    },
+    {
+      "arquivo": "aliquota_ad_valorem_servico.json",
+      "linhas": 0,
+      "sha256": "8bac589e04658e05d002c1fd00ab72d65fd23c937bcfac5f0f8c07a1aa1baa0d"
+    },
+    {
+      "arquivo": "aliquota_padrao.json",
+      "linhas": 0,
+      "sha256": "dfd065c2369b7f6fcee705b1ad37b11709bfe55d4a4dae93bf132f42641b3074"
+    },
+    {
+      "arquivo": "aliquota_referencia.json",
+      "linhas": 3,
+      "sha256": "ccade3223e3706b5e0902684adadb66e4254b0c14c2597b5081122c7040af2b7"
+    },
+    {
+      "arquivo": "anexo.json",
+      "linhas": 821,
+      "sha256": "42afad426f6b4fb1c15c0f12e5e2ce4abbe950bbaaea11c5b7bb77932d8085ac"
+    },
+    {
+      "arquivo": "apropriacao_credito_adquirente.json",
+      "linhas": 0,
+      "sha256": "dc278654f1f9718a37fc1ca4dfc335892c421e5bd2b76b6eab3e570064e34b7f"
+    },
+    {
+      "arquivo": "atividade_simples_nacional.json",
+      "linhas": 15,
+      "sha256": "ffee382a18434e6da09887cfb06b698106d3641f21acb9d3c56482ec7aa17423"
+    },
+    {
+      "arquivo": "ator.json",
+      "linhas": 90,
+      "sha256": "dc32f44fa0d9f4c71abe241181761cda3e220afb7032f7d951318264264c7bcf"
+    },
+    {
+      "arquivo": "ator_classificacao.json",
+      "linhas": 146,
+      "sha256": "66f3b9584e60d82e0ebe8cd7667f791c03c68a2145a65821456a6e7369f1731c"
+    },
+    {
+      "arquivo": "ator_classificacao_fundamentacao.json",
+      "linhas": 0,
+      "sha256": "c4570db0208653fb3fd48a0f159a125a06b501bbaf7d59c8f4c35f62ac7f826b"
+    },
+    {
+      "arquivo": "classificacao_tributaria.json",
+      "linhas": 193,
+      "sha256": "853a7c754659b22382d19cfd98a216bdeaed895a3950113957d6cdd300d6d1d7"
+    },
+    {
+      "arquivo": "classif_nbs_indop_lc.json",
+      "linhas": 3196,
+      "sha256": "013b901fff5f0eaa6ec6b017c5ae5c750764e55885ccb20d9e8df5de94ee286e"
+    },
+    {
+      "arquivo": "excecao_ad_rem_produto.json",
+      "linhas": 0,
+      "sha256": "b6dd88a9758c355b679bf4f93a309a69a64e3f7ffa75229d3f0fc075f69d903d"
+    },
+    {
+      "arquivo": "excecao_ad_rem_servico.json",
+      "linhas": 0,
+      "sha256": "b611eedde17a6d748faa5af46ef15bdccf28083cc5282ed7b599dabced7eb7cb"
+    },
+    {
+      "arquivo": "excecao_ad_valorem_produto.json",
+      "linhas": 1,
+      "sha256": "8ab10757be9d91ad4b939b3686978c30103fe07405984c96fc364b9e9e7a9994"
+    },
+    {
+      "arquivo": "excecao_ad_valorem_servico.json",
+      "linhas": 0,
+      "sha256": "74eeb2f6421faa8f762f09668787e0a5c607a8fc54e1d623c3a586275db87fb9"
+    },
+    {
+      "arquivo": "excecao_nbs_aplicavel.json",
+      "linhas": 0,
+      "sha256": "143109a745e2ecba0bb36d1c7a6344693c9056e725ee42fb4014bbe210aae576"
+    },
+    {
+      "arquivo": "excecao_ncm_aplicavel.json",
+      "linhas": 76,
+      "sha256": "7ced37ba680b3d466cc3ee6a64c0e1734c1d85653d1c2f902b37bcb89f98474f"
+    },
+    {
+      "arquivo": "fundamentacao_classificacao.json",
+      "linhas": 193,
+      "sha256": "18cdfcbd70c9d6513da6e9620085da3e36701d45ea7e63365e7412bd29047839"
+    },
+    {
+      "arquivo": "fundamentacao_legal.json",
+      "linhas": 193,
+      "sha256": "989f647d1f1358ec7bfbe061c8e801b82b33c4a8b82164a60104a5c3d46bdfa9"
+    },
+    {
+      "arquivo": "grupo_ator.json",
+      "linhas": 17,
+      "sha256": "2bf7213a5b3353d7db83543824e4acabd0a1fee5523aa69486e5fc99b8f63d03"
+    },
+    {
+      "arquivo": "grupo_dfe.json",
+      "linhas": 5,
+      "sha256": "23dc20617cdeeec775782d03ee3d296ecba4f58724182bcde8e91d529b0b5493"
+    },
+    {
+      "arquivo": "indicador_operacao_ibs_cbs.json",
+      "linhas": 65,
+      "sha256": "03ae32eea7a24ee08cf79609f5475030cc2a10d1c705f611c107304c76aef268"
+    },
+    {
+      "arquivo": "lista_servicos_lc_116.json",
+      "linhas": 254,
+      "sha256": "ccfef6445455d4c6a7d9ea9ce3d78b093aa44b0cc1d0b307859ef60ae01b82b6"
+    },
+    {
+      "arquivo": "municipio.json",
+      "linhas": 5572,
+      "sha256": "b298ee1498b2e2a66c045690b4225c5d08ff47616a1cf917a88545d859836523"
+    },
+    {
+      "arquivo": "nbs.json",
+      "linhas": 1237,
+      "sha256": "fa2895e730e46802bdee6496070ceb06b06db2e2b8e2a15684de3cd959060219"
+    },
+    {
+      "arquivo": "nbs_aplicavel.json",
+      "linhas": 118,
+      "sha256": "92c02f439fa267337a0a9e3ce316b3aaef3ad7c6d50357d63b9a53026c03e9f8"
+    },
+    {
+      "arquivo": "ncm.json",
+      "linhas": 15161,
+      "sha256": "bac49699b7f2ed27be6069f1f701bd8f3e336483abbf39b53ba65ad597b213bd"
+    },
+    {
+      "arquivo": "ncm_aplicavel.json",
+      "linhas": 1372,
+      "sha256": "16a4dd7c881e977b174e9ccf6bdc5cf687663691ed0d545e13a7c8d8321283ca"
+    },
+    {
+      "arquivo": "percentual_reducao.json",
+      "linhas": 492,
+      "sha256": "340d48f18418d172a172d433715f92f60e4955389890d8ad80d3c85163e00e97"
+    },
+    {
+      "arquivo": "redutor.json",
+      "linhas": 0,
+      "sha256": "c7bc1325fec3fb5b4f83cf9d9f00d997c4ae16db5adc095b040fd0bbe8a92a9a"
+    },
+    {
+      "arquivo": "redutor_compra_governamental.json",
+      "linhas": 1,
+      "sha256": "a0b28b7a72cd160f6e886dac72d0166b26f56e7016dc64ac000ecfd50ea675ca"
+    },
+    {
+      "arquivo": "regime_apuracao_simples_nacional.json",
+      "linhas": 3,
+      "sha256": "70aa235e51f5c1abe3671b5e27d57b969e58dda716363e4c35c0952c18e75d60"
+    },
+    {
+      "arquivo": "situacao_tributaria.json",
+      "linhas": 25,
+      "sha256": "f9df456690f5d101e9dfb4e5bcc62201c79465d37b57e4c20adcfe7445ba91bf"
+    },
+    {
+      "arquivo": "tipo_dfe.json",
+      "linhas": 18,
+      "sha256": "2eae33652c8fb03213dfaba64d185737662234e41110047d9e6bc47f24113873"
+    },
+    {
+      "arquivo": "tipo_dfe_atividade_simples_nacional.json",
+      "linhas": 29,
+      "sha256": "e8b5dd0797a589a27bf6c57b011e4cc579fa1ab3327889ef79aab56713090ac1"
+    },
+    {
+      "arquivo": "tipo_dfe_calculo_simples_nacional.json",
+      "linhas": 8,
+      "sha256": "8de1cf66a40b2c5a809e76c53c2c6984f0e9fc2b9e8997f216acbd6966a5de56"
+    },
+    {
+      "arquivo": "tipo_dfe_classificacao.json",
+      "linhas": 405,
+      "sha256": "f0d4a344f7a25740ad0b60f9ec482096ab01d9a306397b4c3d12ff934ea9c80b"
+    },
+    {
+      "arquivo": "tipo_receita_bruta_simples_nacional.json",
+      "linhas": 7,
+      "sha256": "3ee388aa80fd9c85ec25cd1a34847fb6bad8748d20b2e04e1f7205aec37fab0a"
+    },
+    {
+      "arquivo": "tomador_especifico.json",
+      "linhas": 6,
+      "sha256": "36b2021bbab0538aeedaa86332c1c17616777e9e55a195423462b04b7142b444"
+    },
+    {
+      "arquivo": "transferencia_cbs_ente_gov.json",
+      "linhas": 6,
+      "sha256": "e0b7b9ee8f6e4f83327ae63c6d7b91318d7dd1462afa38cfd72b17e1c716fdb1"
+    },
+    {
+      "arquivo": "transicao_aliquota_compra_gov_simples_nacional.json",
+      "linhas": 6,
+      "sha256": "7240bc0003412327003e08521274725e0564315b5d2db20587ef3795560c0175"
+    },
+    {
+      "arquivo": "tratamento_classificacao.json",
+      "linhas": 193,
+      "sha256": "d55f259b479ef6ae7ad7bd6c8488fe27788a84a2ed9b78ce950347750f86c7f9"
+    },
+    {
+      "arquivo": "tratamento_tributario.json",
+      "linhas": 43,
+      "sha256": "bf9825c50be339adef9492277118490b56bd1d0dfe24e17c85a9b77ef1f723c2"
+    },
+    {
+      "arquivo": "tributo.json",
+      "linhas": 4,
+      "sha256": "4d217ab10d00749b37b25b25e761f8a05ff08f27f274097297f9fa3d5179ed02"
+    },
+    {
+      "arquivo": "tributo_situacao_tributaria.json",
+      "linhas": 61,
+      "sha256": "e6e0037352c4d155092298c3fe1b96fd9c4789fda4bd46f8e0bc0c2e43189da0"
+    },
+    {
+      "arquivo": "uf.json",
+      "linhas": 28,
+      "sha256": "c37f314ab125fbe5032374d3e0bb54044d2f78ac4379d07c578755b9f87bc04d"
+    },
+    {
+      "arquivo": "unidade_medida.json",
+      "linhas": 5,
+      "sha256": "14e98afedc95b539d94a5b2760fcbefac1447b9cbfd90c32b7e6da7a53e56a9b"
+    },
+    {
+      "arquivo": "versao_base_dado.json",
+      "linhas": 59,
+      "sha256": "baff5606f1c8c8cb1dda9470daf9c61d0bb83e59f8c329d7c5e1c8d3db820f54"
+    },
+    {
+      "arquivo": "execucao.json",
+      "linhas": null,
+      "sha256": "289cd6245334d7a94722eca74f1116dd93e03faf517d680aad2ab9865a7deb03"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+# Fim de linha LF no repositório.
+* text=auto eol=lf
+
+# Conferidos por hash: sem conversão de fim de linha.
+dados/** -text
+test/corpus/entradas/** -text
+test/corpus/literais.json -text
+test/corpus/recursos.json -text
+test/corpus/deducoes.json -text
+
+dados/*.json linguist-vendored

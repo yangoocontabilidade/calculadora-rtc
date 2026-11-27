@@ -1,0 +1,674 @@
+[
+  {
+    "id": "RED-125",
+    "grupo": "reducoes",
+    "tributo": "CBS_IBS",
+    "tipo": "reducao",
+    "valor": "100",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "art. 125",
+    "publicacao": "2025-01-16",
+    "inicio": null,
+    "fim": null,
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Cesta básica Anexo I; observar artigo integral, exceções, vigência e base; não inferir só pelo CNAE.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "RED-127",
+    "grupo": "reducoes",
+    "tributo": "CBS_IBS",
+    "tipo": "reducao",
+    "valor": "30",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "art. 127",
+    "publicacao": "2025-01-16",
+    "inicio": null,
+    "fim": null,
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Profissões regulamentadas elegíveis; observar artigo integral, exceções, vigência e base; não inferir só pelo CNAE.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "RED-129",
+    "grupo": "reducoes",
+    "tributo": "CBS_IBS",
+    "tipo": "reducao",
+    "valor": "60",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "art. 129",
+    "publicacao": "2025-01-16",
+    "inicio": null,
+    "fim": null,
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Educação Anexo II; observar artigo integral, exceções, vigência e base; não inferir só pelo CNAE.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "RED-130",
+    "grupo": "reducoes",
+    "tributo": "CBS_IBS",
+    "tipo": "reducao",
+    "valor": "60",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "art. 130",
+    "publicacao": "2025-01-16",
+    "inicio": null,
+    "fim": null,
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Saúde Anexo III; observar artigo integral, exceções, vigência e base; não inferir só pelo CNAE.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "RED-131",
+    "grupo": "reducoes",
+    "tributo": "CBS_IBS",
+    "tipo": "reducao",
+    "valor": "60",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "art. 131",
+    "publicacao": "2025-01-16",
+    "inicio": null,
+    "fim": null,
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Dispositivos médicos Anexo IV; observar artigo integral, exceções, vigência e base; não inferir só pelo CNAE.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "RED-132",
+    "grupo": "reducoes",
+    "tributo": "CBS_IBS",
+    "tipo": "reducao",
+    "valor": "60",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "art. 132",
+    "publicacao": "2025-01-16",
+    "inicio": null,
+    "fim": null,
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Acessibilidade Anexo V; observar artigo integral, exceções, vigência e base; não inferir só pelo CNAE.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "RED-133",
+    "grupo": "reducoes",
+    "tributo": "CBS_IBS",
+    "tipo": "reducao",
+    "valor": "60",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "art. 133",
+    "publicacao": "2025-01-16",
+    "inicio": null,
+    "fim": null,
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Medicamentos elegíveis; observar artigo integral, exceções, vigência e base; não inferir só pelo CNAE.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "RED-135",
+    "grupo": "reducoes",
+    "tributo": "CBS_IBS",
+    "tipo": "reducao",
+    "valor": "60",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "art. 135",
+    "publicacao": "2025-01-16",
+    "inicio": null,
+    "fim": null,
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Alimentos Anexo VII; observar artigo integral, exceções, vigência e base; não inferir só pelo CNAE.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "RED-136",
+    "grupo": "reducoes",
+    "tributo": "CBS_IBS",
+    "tipo": "reducao",
+    "valor": "60",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "art. 136",
+    "publicacao": "2025-01-16",
+    "inicio": null,
+    "fim": null,
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Higiene e limpeza Anexo VIII; observar artigo integral, exceções, vigência e base; não inferir só pelo CNAE.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "RED-137",
+    "grupo": "reducoes",
+    "tributo": "CBS_IBS",
+    "tipo": "reducao",
+    "valor": "60",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "art. 137",
+    "publicacao": "2025-01-16",
+    "inicio": null,
+    "fim": null,
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Agropecuários in natura; observar artigo integral, exceções, vigência e base; não inferir só pelo CNAE.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "RED-138",
+    "grupo": "reducoes",
+    "tributo": "CBS_IBS",
+    "tipo": "reducao",
+    "valor": "60",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "art. 138",
+    "publicacao": "2025-01-16",
+    "inicio": null,
+    "fim": null,
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Insumos Anexo IX; observar artigo integral, exceções, vigência e base; não inferir só pelo CNAE.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "RED-139",
+    "grupo": "reducoes",
+    "tributo": "CBS_IBS",
+    "tipo": "reducao",
+    "valor": "60",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "art. 139",
+    "publicacao": "2025-01-16",
+    "inicio": null,
+    "fim": null,
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Produções nacionais Anexo X; observar artigo integral, exceções, vigência e base; não inferir só pelo CNAE.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "RED-140",
+    "grupo": "reducoes",
+    "tributo": "CBS_IBS",
+    "tipo": "reducao",
+    "valor": "60",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "art. 140",
+    "publicacao": "2025-01-16",
+    "inicio": null,
+    "fim": null,
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Comunicação institucional; observar artigo integral, exceções, vigência e base; não inferir só pelo CNAE.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "RED-141",
+    "grupo": "reducoes",
+    "tributo": "CBS_IBS",
+    "tipo": "reducao",
+    "valor": "60",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "art. 141",
+    "publicacao": "2025-01-16",
+    "inicio": null,
+    "fim": null,
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Atividades desportivas elegíveis; observar artigo integral, exceções, vigência e base; não inferir só pelo CNAE.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "RED-142",
+    "grupo": "reducoes",
+    "tributo": "CBS_IBS",
+    "tipo": "reducao",
+    "valor": "60",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "art. 142",
+    "publicacao": "2025-01-16",
+    "inicio": null,
+    "fim": null,
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Soberania e segurança Anexo XI; observar artigo integral, exceções, vigência e base; não inferir só pelo CNAE.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "RED-144",
+    "grupo": "reducoes",
+    "tributo": "CBS_IBS",
+    "tipo": "reducao",
+    "valor": "100",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "art. 144",
+    "publicacao": "2025-01-16",
+    "inicio": null,
+    "fim": null,
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Dispositivos médicos elegíveis; observar artigo integral, exceções, vigência e base; não inferir só pelo CNAE.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "RED-145",
+    "grupo": "reducoes",
+    "tributo": "CBS_IBS",
+    "tipo": "reducao",
+    "valor": "100",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "art. 145",
+    "publicacao": "2025-01-16",
+    "inicio": null,
+    "fim": null,
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Dispositivos acessibilidade elegíveis; observar artigo integral, exceções, vigência e base; não inferir só pelo CNAE.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "RED-146",
+    "grupo": "reducoes",
+    "tributo": "CBS_IBS",
+    "tipo": "reducao",
+    "valor": "100",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "art. 146",
+    "publicacao": "2025-01-16",
+    "inicio": null,
+    "fim": null,
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Medicamentos elegíveis conforme redação da LC 227/2026; Anexo XIV revogado; observar artigo integral, exceções, vigência e base; não inferir só pelo CNAE.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "RED-147",
+    "grupo": "reducoes",
+    "tributo": "CBS_IBS",
+    "tipo": "reducao",
+    "valor": "100",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "art. 147",
+    "publicacao": "2025-01-16",
+    "inicio": null,
+    "fim": null,
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Cuidados menstruais; observar artigo integral, exceções, vigência e base; não inferir só pelo CNAE.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "RED-148",
+    "grupo": "reducoes",
+    "tributo": "CBS_IBS",
+    "tipo": "reducao",
+    "valor": "100",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "art. 148",
+    "publicacao": "2025-01-16",
+    "inicio": null,
+    "fim": null,
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Hortícolas frutas ovos Anexo XV; observar artigo integral, exceções, vigência e base; não inferir só pelo CNAE.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "RED-149",
+    "grupo": "reducoes",
+    "tributo": "CBS_IBS",
+    "tipo": "reducao",
+    "valor": "100",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "art. 149",
+    "publicacao": "2025-01-16",
+    "inicio": null,
+    "fim": null,
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Automóveis elegíveis PcD/TEA/táxi; observar artigo integral, exceções, vigência e base; não inferir só pelo CNAE.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "RED-156",
+    "grupo": "reducoes",
+    "tributo": "CBS_IBS",
+    "tipo": "reducao",
+    "valor": "100",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "art. 156",
+    "publicacao": "2025-01-16",
+    "inicio": null,
+    "fim": null,
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Pesquisa por ICT elegível; observar artigo integral, exceções, vigência e base; não inferir só pelo CNAE.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "RED-237",
+    "grupo": "reducoes",
+    "tributo": "CBS_IBS",
+    "tipo": "reducao",
+    "valor": "60",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "art. 237",
+    "publicacao": "2025-01-16",
+    "inicio": null,
+    "fim": null,
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Planos de saúde; observar artigo integral, exceções, vigência e base; não inferir só pelo CNAE.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "RED-261",
+    "grupo": "reducoes",
+    "tributo": "CBS_IBS",
+    "tipo": "reducao",
+    "valor": "50",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "art. 261",
+    "publicacao": "2025-01-16",
+    "inicio": null,
+    "fim": null,
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Operações imobiliárias em geral; observar artigo integral, exceções, vigência e base; não inferir só pelo CNAE.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "RED-275",
+    "grupo": "reducoes",
+    "tributo": "CBS_IBS",
+    "tipo": "reducao",
+    "valor": "40",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "art. 275",
+    "publicacao": "2025-01-16",
+    "inicio": null,
+    "fim": null,
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Bares e restaurantes; observar artigo integral, exceções, vigência e base; não inferir só pelo CNAE.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "RED-281",
+    "grupo": "reducoes",
+    "tributo": "CBS_IBS",
+    "tipo": "reducao",
+    "valor": "40",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "art. 281",
+    "publicacao": "2025-01-16",
+    "inicio": null,
+    "fim": null,
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Hotelaria e parques; observar artigo integral, exceções, vigência e base; não inferir só pelo CNAE.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "RED-287",
+    "grupo": "reducoes",
+    "tributo": "CBS_IBS",
+    "tipo": "reducao",
+    "valor": "40",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "art. 287",
+    "publicacao": "2025-01-16",
+    "inicio": null,
+    "fim": null,
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Transporte aéreo regional; observar artigo integral, exceções, vigência e base; não inferir só pelo CNAE.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  },
+  {
+    "id": "RED-289",
+    "grupo": "reducoes",
+    "tributo": "CBS_IBS",
+    "tipo": "reducao",
+    "valor": "40",
+    "unidade": "percentual",
+    "status": "OFICIAL_VIGENTE",
+    "fonte_id": "LC214",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "fundamentacao": "art. 289",
+    "publicacao": "2025-01-16",
+    "inicio": null,
+    "fim": null,
+    "verificado_em": "2026-11-26",
+    "evidencia": "WEB_CONSULTADA",
+    "condicoes": "Agências de turismo, intermediação; observar artigo integral, exceções, vigência e base; não inferir só pelo CNAE.",
+    "historico": [
+      {
+        "data": "2026-11-26",
+        "evento": "inclusão inicial"
+      }
+    ]
+  }
+]
