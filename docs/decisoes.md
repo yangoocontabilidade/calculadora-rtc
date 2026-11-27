@@ -84,7 +84,7 @@ A visão geral dos módulos está em [arquitetura.md](arquitetura.md), e o méto
 
 **Decisão.**
 - Módulos ECMAScript puros no nível ES2022, sem dependências e sem transpilação. Nenhum recurso exclusivo do Node.js ou do DOM no núcleo.
-- Node.js 22 ou superior (`engines` do `package.json`) e versões atuais dos navegadores. Não se mantém compatibilidade com ambientes sem `BigInt`.
+- Node.js 22.12 ou superior (`engines` do `package.json`), versão a partir da qual `require` carrega módulos ECMAScript, e versões atuais dos navegadores. Não se mantém compatibilidade com ambientes sem `BigInt`.
 - Tipos declarados em comentários JSDoc, com o compilador do TypeScript previsto apenas como verificador, sem gerar código.
 - Testes com o executor nativo (`node --test`).
 - Sem interface, sem painel e sem servidor HTTP. Funções como `paraRespostaDeErro` e `consultarDadosAbertos` devolvem o mesmo corpo que a API oficial, para quem quiser expor o motor por HTTP.

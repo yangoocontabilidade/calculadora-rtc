@@ -3,12 +3,14 @@
 Todos os exemplos supõem os dados já carregados:
 
 ```js
-import { carregarDadosEmbutidos } from 'calculadora-rtc/dados/embutidos';
+import { carregarDadosEmbutidos } from 'calculadora-rtc';
 
 const dados = await carregarDadosEmbutidos();
 ```
 
-`carregarDadosEmbutidos` lê os dados que acompanham o pacote e só funciona no Node.js. Para usar outra pasta de dados, monte a fonte diretamente:
+A entrada principal (`calculadora-rtc`) reúne as funções mais usadas: cálculo da operação, leitura da entrada, resultado em JSON, carga de dados, respostas de erro, XML, pedágio e dados abertos. As demais estão nos caminhos de cada módulo, usados nos exemplos abaixo. Em projetos CommonJS, `require('calculadora-rtc')` também funciona.
+
+`carregarDadosEmbutidos` lê os dados que acompanham o pacote e só funciona no Node.js; no navegador, a entrada principal não a inclui. Para usar outra pasta de dados, monte a fonte diretamente:
 
 ```js
 import { carregarDados, criarRepositorio } from 'calculadora-rtc/dados';

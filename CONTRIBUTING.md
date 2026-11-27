@@ -11,7 +11,7 @@ Obrigado pelo interesse em contribuir com a calculadora-rtc. Este guia reúne os
 
 ## Ambiente
 
-- Node.js 22 ou superior.
+- Node.js 22.12 ou superior.
 - Nenhuma dependência para instalar.
 - Opcional, mas recomendado: um clone da calculadora oficial na revisão de referência, para rodar os testes de comparação.
 

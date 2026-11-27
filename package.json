@@ -41,7 +41,7 @@
   "type": "module",
   "license": "MIT",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.12"
   },
   "files": [
     "src/",
@@ -51,6 +51,10 @@
     "NOTICE"
   ],
   "exports": {
+    ".": {
+      "browser": "./src/index.navegador.js",
+      "default": "./src/index.js"
+    },
     "./package.json": "./package.json",
     "./numerico": "./src/numerico/index.js",
     "./expressoes": "./src/expressoes/index.js",

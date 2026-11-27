@@ -1,6 +1,6 @@
 # Verificação
 
-A suíte usa o executor de testes nativo do Node.js (`node --test`) e tem 1.948 testes. Parte deles compara a calculadora com arquivos do repositório oficial e precisa de um clone local:
+A suíte usa o executor de testes nativo do Node.js (`node --test`) e tem 1.950 testes. Parte deles compara a calculadora com arquivos do repositório oficial e precisa de um clone local:
 
 ```bash
 git clone https://github.com/ReceitaFederal/calculadora-rtc-regime-regular ../calculadora-oficial

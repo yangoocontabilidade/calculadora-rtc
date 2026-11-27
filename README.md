@@ -1,9 +1,9 @@
 # calculadora-rtc: calculadora de CBS, IBS e Imposto Seletivo da Reforma Tributária, com alíquotas de 2026 a 2033
 
 [![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue.svg)](LICENSE)
-[![Node.js 22+](https://img.shields.io/badge/node-%3E%3D22-339933.svg)](package.json)
+[![Node.js 22.12+](https://img.shields.io/badge/node-%3E%3D22.12-339933.svg)](package.json)
 [![Sem dependências](https://img.shields.io/badge/depend%C3%AAncias-0-brightgreen.svg)](package.json)
-[![Testes](https://img.shields.io/badge/testes-1948-success.svg)](docs/verificacao.md)
+[![Testes](https://img.shields.io/badge/testes-1950-success.svg)](docs/verificacao.md)
 [![Data de corte das alíquotas](https://img.shields.io/badge/al%C3%ADquotas-corte%2026%2F11%2F2026-lightgrey.svg)](docs/aliquotas.md)
 
 A **calculadora-rtc** calcula a **CBS** (Contribuição sobre Bens e Serviços), o **IBS** (Imposto sobre Bens e Serviços, estadual e municipal) e o **Imposto Seletivo (IS)** da **Reforma Tributária do Consumo (RTC)**, conforme a **LC 214/2025**, para qualquer ano da transição, **de 2026 a 2033 e seguintes, sem que seja preciso informar alíquotas**.
@@ -15,7 +15,7 @@ Ela foi construída a partir da **calculadora oficial da Receita Federal** do re
 - **traz as alíquotas embutidas**, oficiais e projetadas, com a situação, a fundamentação e a fonte de cada uma, para calcular e simular a transição sem consultar outra base;
 - **aceita alíquotas informadas pelo usuário**, que prevalecem sobre as embutidas.
 
-É uma biblioteca de módulos ECMAScript em **JavaScript puro**, sem dependências, para o **servidor (Node.js 22 ou superior)** ou o **navegador**. Mantida pela [Yangoo Contabilidade Digital](https://yangoocontabilidadedigital.com/).
+É uma biblioteca de módulos ECMAScript em **JavaScript puro**, sem dependências, para o **servidor (Node.js 22.12 ou superior)** ou o **navegador**. Mantida pela [Yangoo Contabilidade Digital](https://yangoocontabilidadedigital.com/).
 
 > **Ferramenta não oficial.** Projeto independente, sem vínculo com a Receita Federal, o Comitê Gestor do IBS ou o SERPRO. Parte das alíquotas embutidas são **projeções**, e não alíquotas vigentes; todas são rotuladas no resultado. As alíquotas e os dados têm data de corte, **não há compromisso de atualização**, e os resultados podem conter erros. Confira sempre a legislação aplicável na data do fato gerador. Leia o [aviso legal](AVISO-LEGAL.md).
 
@@ -94,14 +94,12 @@ Também acompanham o projeto os dados curados da base [dados-reforma-tributaria]
 npm install calculadora-rtc
 ```
 
-Requisitos: Node.js 22 ou superior. O pacote não tem dependências e já traz os dados fiscais e as alíquotas embutidas.
+Requisitos: Node.js 22.12 ou superior. O pacote não tem dependências e já traz os dados fiscais e as alíquotas embutidas. Funciona com `import` e com `require`.
 
 ### Calcular uma operação de 2027 sem informar alíquotas
 
 ```js
-import { carregarDadosEmbutidos } from 'calculadora-rtc/dados/embutidos';
-import { calcularOperacao, lerOperacaoJson } from 'calculadora-rtc/operacao';
-import { resultadoParaJson } from 'calculadora-rtc/contrato';
+import { carregarDadosEmbutidos, calcularOperacao, lerOperacaoJson, resultadoParaJson } from 'calculadora-rtc';
 
 const dados = await carregarDadosEmbutidos();
 
@@ -135,7 +133,7 @@ O resultado mantém o formato da API oficial. As alíquotas usadas vêm à parte
 
 A mesma operação em 2033 resulta em CBS de 113,00, IBS estadual de 158,53 e IBS municipal de 28,47. Item calculado com alíquota projetada, informada ou de medida provisória sai com `calculoSimulado: true`.
 
-Bases de cálculo, pedágio, dados abertos, XML e uso no navegador estão em [docs/uso.md](docs/uso.md).
+A entrada principal (`calculadora-rtc`) reúne as funções mais usadas; as demais ficam nos caminhos de cada módulo, como `calculadora-rtc/operacao` e `calculadora-rtc/bases`. Bases de cálculo, pedágio, dados abertos, XML e uso no navegador estão em [docs/uso.md](docs/uso.md).
 
 ## Informando as próprias alíquotas
 
@@ -209,7 +207,7 @@ O método está descrito em [docs/engenharia-reversa.md](docs/engenharia-reversa
 
 ## Verificação
 
-Com o clone oficial (`CALCULADORA_OFICIAL`), a suíte tem **1.948 testes**, todos passando; sem ele, os testes de comparação são pulados. Entre os testes estão:
+Com o clone oficial (`CALCULADORA_OFICIAL`), a suíte tem **1.950 testes**, todos passando; sem ele, os testes de comparação são pulados. Entre os testes estão:
 
 - a **regressão oficial de 262 itens**, que continua produzindo JSON idêntico ao gabarito oficial, caractere por caractere, inclusive os 738 textos de memória de cálculo;
 - os **valores esperados** extraídos dos testes Java oficiais e os testes de controlador oficiais refeitos na calculadora;
@@ -282,7 +280,7 @@ Nos casos em que a oficial funciona sem defeito, sim: a regressão oficial de 26
 Calcula a tributação do regime regular e monta as bases de cálculo previstas pela calculadora oficial para optantes do Simples Nacional, inclusive o regime de apuração de IBS e CBS fora do Simples (opção híbrida). O cálculo do DAS e do PGDAS-D não faz parte do escopo; os dados das faixas futuras do Simples Nacional acompanham o projeto em [dados/reforma](dados/reforma/README.md).
 
 **Posso usar no navegador?**
-Sim. O núcleo não usa APIs do Node.js; só o leitor de arquivos (`calculadora-rtc/dados/arquivos` e `calculadora-rtc/dados/embutidos`) é específico do servidor. No navegador, carregue os JSON de `dados/` com `fetch` e use `criarFonteEmMemoria`.
+Sim. O núcleo não usa APIs do Node.js; só o leitor de arquivos (`calculadora-rtc/dados/arquivos` e `calculadora-rtc/dados/embutidos`) é específico do servidor. Os empacotadores usam automaticamente a versão da entrada principal sem acesso a disco. No navegador, carregue os JSON de `dados/` com `fetch` e use `criarFonteEmMemoria`.
 
 **Encontrei uma alíquota errada ou desatualizada. O que faço?**
 Abra uma [issue](https://github.com/yangoocontabilidade/calculadora-rtc/issues/new/choose) com o modelo de alíquota incorreta e a fonte primária (lei, ato ou publicação oficial). Enquanto isso, informe a alíquota correta na entrada.
