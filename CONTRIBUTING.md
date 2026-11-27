@@ -36,7 +36,13 @@ Para mudanças grandes, abra uma issue antes, para combinar a abordagem. Os mant
 
 - JavaScript ES2022 em módulos ECMAScript, sem dependências e sem etapa de compilação.
 - Nenhum valor de cálculo passa por `Number`: use `Decimal` (`src/numerico`).
-- Tipos por JSDoc nas funções exportadas.
+- Tipos por JSDoc nas funções exportadas. As declarações em `types/` são geradas a partir deles e devem ser regeneradas quando uma assinatura pública mudar:
+
+  ```bash
+  npx -p typescript@5.6.3 tsc -p ferramentas/tipos.tsconfig.json
+  ```
+
+  O compilador é usado só nesse comando, sem entrar nas dependências do projeto.
 - Nomes em português, como o domínio e o original.
 - Comentários explicam o porquê, não repetem o código. Ao corrigir um comportamento do original, diga qual era e por que mudou.
 - O núcleo não usa APIs do Node.js; acesso a disco fica em módulos separados (como `src/dados/fonte-arquivos.js`).

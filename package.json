@@ -45,31 +45,76 @@
   },
   "files": [
     "src/",
+    "types/",
     "dados/",
     "AVISO-LEGAL.md",
     "CHANGELOG.md",
     "NOTICE"
   ],
+  "types": "./types/index.d.ts",
   "exports": {
     ".": {
+      "types": "./types/index.d.ts",
       "browser": "./src/index.navegador.js",
       "default": "./src/index.js"
     },
     "./package.json": "./package.json",
-    "./numerico": "./src/numerico/index.js",
-    "./expressoes": "./src/expressoes/index.js",
-    "./dados": "./src/dados/index.js",
-    "./dados/arquivos": "./src/dados/fonte-arquivos.js",
-    "./dados/embutidos": "./src/dados/embutidos.js",
-    "./erros": "./src/erros/index.js",
-    "./calculo": "./src/calculo/index.js",
-    "./operacao": "./src/operacao/index.js",
-    "./contrato": "./src/contrato/index.js",
-    "./validacao": "./src/validacao/index.js",
-    "./bases": "./src/bases/index.js",
-    "./pedagio": "./src/pedagio/index.js",
-    "./dados-abertos": "./src/dados-abertos/index.js",
-    "./xml": "./src/xml/index.js"
+    "./numerico": {
+      "types": "./types/numerico/index.d.ts",
+      "default": "./src/numerico/index.js"
+    },
+    "./expressoes": {
+      "types": "./types/expressoes/index.d.ts",
+      "default": "./src/expressoes/index.js"
+    },
+    "./dados": {
+      "types": "./types/dados/index.d.ts",
+      "default": "./src/dados/index.js"
+    },
+    "./dados/arquivos": {
+      "types": "./types/dados/fonte-arquivos.d.ts",
+      "default": "./src/dados/fonte-arquivos.js"
+    },
+    "./dados/embutidos": {
+      "types": "./types/dados/embutidos.d.ts",
+      "default": "./src/dados/embutidos.js"
+    },
+    "./erros": {
+      "types": "./types/erros/index.d.ts",
+      "default": "./src/erros/index.js"
+    },
+    "./calculo": {
+      "types": "./types/calculo/index.d.ts",
+      "default": "./src/calculo/index.js"
+    },
+    "./operacao": {
+      "types": "./types/operacao/index.d.ts",
+      "default": "./src/operacao/index.js"
+    },
+    "./contrato": {
+      "types": "./types/contrato/index.d.ts",
+      "default": "./src/contrato/index.js"
+    },
+    "./validacao": {
+      "types": "./types/validacao/index.d.ts",
+      "default": "./src/validacao/index.js"
+    },
+    "./bases": {
+      "types": "./types/bases/index.d.ts",
+      "default": "./src/bases/index.js"
+    },
+    "./pedagio": {
+      "types": "./types/pedagio/index.d.ts",
+      "default": "./src/pedagio/index.js"
+    },
+    "./dados-abertos": {
+      "types": "./types/dados-abertos/index.d.ts",
+      "default": "./src/dados-abertos/index.js"
+    },
+    "./xml": {
+      "types": "./types/xml/index.d.ts",
+      "default": "./src/xml/index.js"
+    }
   },
   "scripts": {
     "test": "node --test \"test/**/*.test.js\""

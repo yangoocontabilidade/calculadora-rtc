@@ -65,6 +65,7 @@ Etapas do projeto, em ordem, seguidas dos próximos passos. Itens marcados com `
 ### Qualidade e distribuição
 
 - [ ] Integração contínua com a suíte de testes, inclusive os testes que dependem do repositório oficial.
-- [ ] Verificação de tipos com o compilador TypeScript sobre o JSDoc.
+- [x] Declarações de tipos para TypeScript geradas a partir do JSDoc.
+- [ ] Verificação de tipos com o compilador TypeScript sobre o JSDoc (`checkJs`) e tipos mais precisos para os objetos de resultado.
 - [ ] Empacotamento dos dados para uso no navegador, com carga sob demanda.
 - [ ] Comparação com resultados oficiais de cenários novos.

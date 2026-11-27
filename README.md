@@ -3,7 +3,7 @@
 [![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue.svg)](LICENSE)
 [![Node.js 22.12+](https://img.shields.io/badge/node-%3E%3D22.12-339933.svg)](package.json)
 [![Sem dependências](https://img.shields.io/badge/depend%C3%AAncias-0-brightgreen.svg)](package.json)
-[![Testes](https://img.shields.io/badge/testes-1950-success.svg)](docs/verificacao.md)
+[![Testes](https://img.shields.io/badge/testes-1954-success.svg)](docs/verificacao.md)
 [![Data de corte das alíquotas](https://img.shields.io/badge/al%C3%ADquotas-corte%2026%2F11%2F2026-lightgrey.svg)](docs/aliquotas.md)
 
 A **calculadora-rtc** calcula a **CBS** (Contribuição sobre Bens e Serviços), o **IBS** (Imposto sobre Bens e Serviços, estadual e municipal) e o **Imposto Seletivo (IS)** da **Reforma Tributária do Consumo (RTC)**, conforme a **LC 214/2025**, para qualquer ano da transição, **de 2026 a 2033 e seguintes, sem que seja preciso informar alíquotas**.
@@ -59,7 +59,7 @@ Ela foi construída a partir da **calculadora oficial da Receita Federal** do re
 
 Características técnicas:
 
-- **JavaScript puro (ES2022)**, módulos ECMAScript, tipagem por JSDoc, **zero dependências** em produção e em teste.
+- **JavaScript puro (ES2022)**, módulos ECMAScript, **tipos para TypeScript** incluídos (gerados a partir do JSDoc), **zero dependências** em produção e em teste.
 - **Aritmética decimal exata** sobre `BigInt`, no modelo do `BigDecimal` do Java: nenhum valor de cálculo passa por `Number`.
 - **Regras como dado**: as expressões de cálculo dos tratamentos tributários ficam nos dados oficiais e são avaliadas por um avaliador próprio de gramática restrita, sem `eval`.
 - **Funções puras e fonte de dados injetável**: disco no Node.js, `fetch` ou memória no navegador.
@@ -94,7 +94,7 @@ Também acompanham o projeto os dados curados da base [dados-reforma-tributaria]
 npm install calculadora-rtc
 ```
 
-Requisitos: Node.js 22.12 ou superior. O pacote não tem dependências e já traz os dados fiscais e as alíquotas embutidas. Funciona com `import` e com `require`.
+Requisitos: Node.js 22.12 ou superior. O pacote não tem dependências e já traz os dados fiscais e as alíquotas embutidas. Funciona com `import`, com `require` e em projetos TypeScript, com os tipos incluídos.
 
 ### Calcular uma operação de 2027 sem informar alíquotas
 
@@ -205,7 +205,7 @@ O método está descrito em [docs/engenharia-reversa.md](docs/engenharia-reversa
 
 ## Verificação
 
-Com o clone oficial (`CALCULADORA_OFICIAL`), a suíte tem **1.950 testes**, todos passando; sem ele, os testes de comparação são pulados. Entre os testes estão:
+Com o clone oficial (`CALCULADORA_OFICIAL`), a suíte tem **1.954 testes**, todos passando; sem ele, os testes de comparação são pulados. Entre os testes estão:
 
 - a **regressão oficial de 262 itens**, que continua produzindo JSON idêntico ao gabarito oficial, caractere por caractere, inclusive os 738 textos de memória de cálculo;
 - os **valores esperados** extraídos dos testes Java oficiais e os testes de controlador oficiais refeitos na calculadora;
@@ -243,8 +243,9 @@ calculadora-rtc/
 │   ├── pedagio/        CBS e IBS do pedágio
 │   ├── dados-abertos/  consultas de dados abertos
 │   └── xml/            geração do grupo de tributação em XML
+├── types/              declarações de tipos para TypeScript, geradas a partir do JSDoc
 ├── dados/              tabelas fiscais oficiais, alíquotas embutidas e base de dados da reforma
-├── ferramentas/        gerador das tabelas a partir dos scripts SQL oficiais
+├── ferramentas/        gerador das tabelas a partir dos scripts SQL oficiais e configuração dos tipos
 ├── test/               testes por módulo e corpus de verificação
 └── docs/               documentação técnica
 ```

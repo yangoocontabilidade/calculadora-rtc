@@ -21,6 +21,7 @@ Primeira versão. Baseada no motor-rtc 0.1.0, que reproduz a calculadora oficial
 - Pedágio calculado a partir de 2027, com as alíquotas aplicadas por trecho.
 - Dados curados da base dados-reforma-tributaria em `dados/reforma`.
 - Pacote npm com os dados incluídos, entrada principal (`calculadora-rtc`) com as funções mais usadas e versão sem acesso a disco para o navegador, e carga automática dos dados do próprio pacote no Node.js, na primeira chamada; `carregarDadosEmbutidos` carrega os mesmos dados conferindo o manifesto.
+- Declarações de tipos para TypeScript (`types/`), geradas a partir do JSDoc, para a entrada principal e para cada módulo.
 
 ### Corrigido em relação à calculadora oficial
 

@@ -64,4 +64,4 @@ A compra governamental com combustível de tributação monofásica é recusada,
 - Classificações sem valor esperado próprio nos testes oficiais são verificadas só pelas regras gerais.
 - As correções e as implementações novas não têm gabarito oficial; são verificadas por testes com valores deduzidos da legislação e das alíquotas publicadas.
 - As deduções manuais aguardam revisão independente.
-- A verificação de tipos com o compilador TypeScript sobre o JSDoc ainda não foi feita.
+- As declarações de tipos são geradas a partir do JSDoc, sem a verificação completa do código pelo compilador (`checkJs`); parte dos objetos de resultado aparece com tipos genéricos.

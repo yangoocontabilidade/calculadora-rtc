@@ -15,25 +15,63 @@ import { dadosEmbutidos } from './dados/embutidos.js';
 export * from './index.navegador.js';
 export { carregarDadosEmbutidos, dadosEmbutidos, PASTA_DOS_DADOS } from './dados/embutidos.js';
 
-/** Opções com os dados embutidos quando a opção `dados` não foi informada. */
-const comDados = (opcoes = {}) => (opcoes.dados === undefined || opcoes.dados === null ? { ...opcoes, dados: dadosEmbutidos() } : opcoes);
+/** @typedef {ReturnType<typeof dadosEmbutidos>} Repositorio */
 
-/** `calcularOperacao` com `dados` opcional. */
+/**
+ * Opções do cálculo com `dados` opcional.
+ * @typedef {Omit<import('./operacao/calculadora.js').OpcoesDoCalculo, 'dados'> & { dados?: Repositorio | null, baseUrl?: string }} OpcoesComDadosOpcionais
+ */
+
+/**
+ * @template {{ dados?: Repositorio | null }} T
+ * @param {T | undefined} opcoes
+ * @returns {T & { dados: Repositorio }}
+ */
+function comDados(opcoes) {
+  const informadas = opcoes ?? /** @type {T} */ ({});
+  if (informadas.dados !== undefined && informadas.dados !== null) return /** @type {T & { dados: Repositorio }} */ (informadas);
+  return { ...informadas, dados: dadosEmbutidos() };
+}
+
+/**
+ * Calcula a operação; sem `dados`, usa os dados embutidos.
+ * @param {import('./operacao/entrada.js').OperacaoDeEntrada} entrada operação lida por `lerOperacaoJson`
+ * @param {OpcoesComDadosOpcionais} [opcoes]
+ */
 export const calcularOperacao = (entrada, opcoes) => calcularOperacaoComDados(entrada, comDados(opcoes));
 
-/** `calcularOperacaoComObservabilidade` com `dados` opcional. */
+/**
+ * Calcula a operação no modo de observabilidade, com o aviso de dados simulados; sem `dados`, usa os dados embutidos.
+ * @param {import('./operacao/entrada.js').OperacaoDeEntrada} entrada
+ * @param {OpcoesComDadosOpcionais} [opcoes]
+ */
 export const calcularOperacaoComObservabilidade = (entrada, opcoes) =>
   calcularOperacaoComObservabilidadeComDados(entrada, comDados(opcoes));
 
-/** `calcularTributos` com `dados` opcional. */
+/**
+ * Calcula os tributos da operação; sem `dados`, usa os dados embutidos.
+ * @param {import('./operacao/entrada.js').OperacaoDeEntrada} entrada
+ * @param {OpcoesComDadosOpcionais} [opcoes]
+ */
 export const calcularTributos = (entrada, opcoes) => calcularTributosComDados(entrada, comDados(opcoes));
 
-/** `calcularTributosComObservabilidade` com `dados` opcional. */
+/**
+ * Calcula os tributos no modo de observabilidade; sem `dados`, usa os dados embutidos.
+ * @param {import('./operacao/entrada.js').OperacaoDeEntrada} entrada
+ * @param {OpcoesComDadosOpcionais} [opcoes]
+ */
 export const calcularTributosComObservabilidade = (entrada, opcoes) =>
   calcularTributosComObservabilidadeComDados(entrada, comDados(opcoes));
 
-/** `calcularPedagioDaEntrada` com `dados` opcional. */
+/**
+ * Calcula a CBS e o IBS do pedágio a partir do JSON de entrada; sem `dados`, usa os dados embutidos.
+ * @param {Record<string, any>} entrada
+ * @param {{ dados?: Repositorio | null, validar?: boolean, mensagens?: Record<string, string> }} [opcoes]
+ */
 export const calcularPedagioDaEntrada = (entrada, opcoes) => calcularPedagioDaEntradaComDados(entrada, comDados(opcoes));
 
-/** `criarServicoDeDadosAbertos` com os dados embutidos quando não informados. */
+/**
+ * Serviço de dados abertos; sem `dados`, usa os dados embutidos.
+ * @param {Repositorio | null} [dados]
+ */
 export const criarServicoDeDadosAbertos = (dados) => criarServicoDeDadosAbertosComDados(dados ?? dadosEmbutidos());
