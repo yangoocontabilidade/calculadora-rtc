@@ -60,8 +60,9 @@ function grupoDoTributo(saida, campoAliquota, campoValor) {
 }
 
 /**
- * Tributação regular agregada. A agregação é encadeada como no original: se o IBS estadual ou o
- * IBS municipal não traz o grupo, o resultado é nulo, ainda que a CBS o traga.
+ * Tributação regular agregada: cada tributo que traz o grupo contribui com a própria parcela, e o
+ * resultado só é nulo se nenhum o traz. Na calculadora oficial a agregação é encadeada e se perde
+ * quando o IBS estadual ou o municipal não traz o grupo, ainda que a CBS o traga.
  */
 function agregarTributacaoRegular(cbs, ibsEstadual, ibsMunicipal) {
   let grupo = acrescentarRegular(cbs, null, 'pAliqEfetRegCBS', 'vTribRegCBS');
@@ -71,7 +72,7 @@ function agregarTributacaoRegular(cbs, ibsEstadual, ibsMunicipal) {
 
 function acrescentarRegular(saida, grupo, campoAliquota, campoValor) {
   const regular = saida?.tributacaoRegular ?? null;
-  if (regular === null) return null;
+  if (regular === null) return grupo;
   const atual = grupo ?? {
     CSTReg: regular.cst,
     cClassTribReg: regular.cClassTrib,
@@ -95,17 +96,18 @@ function somaDoIbs(gIBSUF, gIBSMun) {
 
 /**
  * Grupo gIBSCBS. Nulo quando nenhum tributo foi calculado. O percentual de transferência da CBS
- * é consultado sempre que o grupo existe, com ou sem compra governamental.
+ * só é consultado quando há compra governamental, a única situação em que é usado.
  *
  * @param {{ cbs: object | null, ibsEstadual: object | null, ibsMunicipal: object | null }} saidas
  * @param {{ tpEnteGov: number | null, data: string, dados: object }} contexto
  */
 export function montarGrupoIbsCbs({ cbs, ibsEstadual, ibsMunicipal }, { tpEnteGov, data, dados }) {
   if (cbs === null && ibsEstadual === null && ibsMunicipal === null) return null;
-  const pTransferenciaCBS = dados.buscarPercentualTransferenciaCbs(data);
   const compraGovernamental = consolidarCompraGovernamental(cbs, ibsEstadual, ibsMunicipal);
   const compraEfetiva =
-    compraGovernamental === null ? null : valoresEfetivos(compraGovernamental, tpEnteGov, pTransferenciaCBS, data);
+    compraGovernamental === null
+      ? null
+      : valoresEfetivos(compraGovernamental, tpEnteGov, dados.buscarPercentualTransferenciaCbs(data), data);
 
   aplicarCompraGovernamental(cbs, compraEfetiva, CAMPOS_DA_COMPRA.cbs);
   aplicarCompraGovernamental(ibsEstadual, compraEfetiva, CAMPOS_DA_COMPRA.ibsEstadual);

@@ -38,8 +38,9 @@ export function zerarValores(grupo) {
 const possuiCompraGovernamental = (saida) => saida !== null && saida.compraGovernamental !== null;
 
 /**
- * Une os grupos de compra governamental de cada tributo em um só. Só existe se os três tributos
- * calcularam a compra governamental; se apenas parte deles calculou, a consolidação falha.
+ * Une os grupos de compra governamental de cada tributo em um só; o tributo não calculado entra
+ * com alíquota e valor zero. A calculadora oficial interrompe o cálculo quando só parte dos
+ * tributos calculou a compra governamental.
  *
  * @param {object | null} cbs
  * @param {object | null} ibsEstadual
@@ -47,24 +48,16 @@ const possuiCompraGovernamental = (saida) => saida !== null && saida.compraGover
  * @returns {TributacaoCompraGovernamental | null}
  */
 export function consolidarCompraGovernamental(cbs, ibsEstadual, ibsMunicipal) {
-  const possui = [cbs, ibsEstadual, ibsMunicipal].map(possuiCompraGovernamental);
-  if (possui.every(Boolean)) {
-    return criarTributacaoCompraGovernamental({
-      pAliqCBS: cbs.compraGovernamental.pAliqCBS,
-      vTribCBS: cbs.compraGovernamental.vTribCBS,
-      pAliqIBSUF: ibsEstadual.compraGovernamental.pAliqIBSUF,
-      vTribIBSUF: ibsEstadual.compraGovernamental.vTribIBSUF,
-      pAliqIBSMun: ibsMunicipal.compraGovernamental.pAliqIBSMun,
-      vTribIBSMun: ibsMunicipal.compraGovernamental.vTribIBSMun,
-    });
-  }
-  if (possui.some(Boolean)) {
-    throw new ErroDominio({
-      excecao: 'RuntimeException',
-      mensagem: 'Erro ao consolidar valores de compras governamentais. Algum dos tributos não calculou compra governamental.',
-    });
-  }
-  return null;
+  if (![cbs, ibsEstadual, ibsMunicipal].some(possuiCompraGovernamental)) return null;
+  const doTributo = (saida, campo) => (possuiCompraGovernamental(saida) ? saida.compraGovernamental[campo] : Decimal.ZERO);
+  return criarTributacaoCompraGovernamental({
+    pAliqCBS: doTributo(cbs, 'pAliqCBS'),
+    vTribCBS: doTributo(cbs, 'vTribCBS'),
+    pAliqIBSUF: doTributo(ibsEstadual, 'pAliqIBSUF'),
+    vTribIBSUF: doTributo(ibsEstadual, 'vTribIBSUF'),
+    pAliqIBSMun: doTributo(ibsMunicipal, 'pAliqIBSMun'),
+    vTribIBSMun: doTributo(ibsMunicipal, 'vTribIBSMun'),
+  });
 }
 
 function exigir(valor, mensagem) {

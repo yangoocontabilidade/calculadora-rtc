@@ -7,6 +7,7 @@ import {
   converterItem,
   normalizarItem,
   possuiComponentes,
+  validarBaseCalculoComComponentes,
   validarBaseCalculoLegado,
   validarQuantidadeEUnidade,
 } from '../../src/operacao/index.js';
@@ -107,6 +108,21 @@ describe('base de cálculo por componentes', () => {
   test('a base calculada negativa é rejeitada', () => {
     const erro = erroDe(operacaoComItem({ baseCalculo: null, gComponentesBC: { vProd: '1', vDesc: '2' } }, { tpDoc: 55 }));
     assert.equal(erro.message, 'A base de cálculo calculada a partir dos componentes é negativa');
+  });
+
+  test('com Imposto Seletivo, a base de CBS e IBS também vem dos componentes', () => {
+    const operacao = operacaoComItem(
+      {
+        baseCalculo: null,
+        gComponentesBC: { vProd: '100', vFrete: '10' },
+        impostoSeletivo: { cst: '000', cClassTrib: '000001', baseCalculo: null },
+      },
+      { tpDoc: 55 },
+    );
+    const item = operacao.itens[0];
+    validarBaseCalculoComComponentes(operacao, item);
+    assert.equal(item.baseCalculo.paraTexto(), '110.00000000');
+    assert.equal(item.impostoSeletivo.baseCalculo.paraTexto(), '110.00000000');
   });
 
   test('sem base declarada, a calculada é usada no cálculo', () => {

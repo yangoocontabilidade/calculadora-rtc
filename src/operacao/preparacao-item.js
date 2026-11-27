@@ -58,7 +58,11 @@ function conciliarBase(declarada, calculada, mensagemNegativa) {
   return declarada ?? calculada;
 }
 
-/** Base derivada dos componentes do grupo gComponentesBC. Com Imposto Seletivo, só a base dele é conciliada. */
+/**
+ * Bases derivadas dos componentes do grupo gComponentesBC. Com Imposto Seletivo, as duas bases
+ * são conciliadas; a calculadora oficial concilia só a do Imposto Seletivo e deixa a de CBS e IBS
+ * sem o valor da mercadoria.
+ */
 export function validarBaseCalculoComComponentes(operacao, item) {
   const bases = calcularBasesPorComponentes(
     item.gComponentesBC,
@@ -73,7 +77,6 @@ export function validarBaseCalculoComComponentes(operacao, item) {
       bases.baseIS,
       'A base de cálculo do Imposto Seletivo calculada a partir dos componentes é negativa',
     );
-    return;
   }
   item.baseCalculo = conciliarBase(item.baseCalculo, bases.baseRG, 'A base de cálculo calculada a partir dos componentes é negativa');
 }

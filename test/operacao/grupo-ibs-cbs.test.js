@@ -9,7 +9,6 @@ import {
   montarMonofasia,
   valoresEfetivos,
 } from '../../src/operacao/index.js';
-import { capturarErro } from './auxiliares/cenarios.js';
 
 const D = (texto) => Decimal.de(texto);
 const texto = (valor) => valor.paraTexto();
@@ -79,12 +78,13 @@ describe('valores efetivos da compra governamental', () => {
     }
   });
 
-  test('a consolidação exige compra governamental nos três tributos', () => {
+  test('a consolidação aceita tributos sem compra governamental, que entram com zero', () => {
     const comCompra = saida({ compraGovernamental: bruto() });
     assert.equal(consolidarCompraGovernamental(saida(), saida(), saida()), null);
-    const erro = capturarErro(() => consolidarCompraGovernamental(comCompra, saida(), null));
-    assert.equal(erro.excecao, 'RuntimeException');
-    assert.equal(erro.message, 'Erro ao consolidar valores de compras governamentais. Algum dos tributos não calculou compra governamental.');
+    const grupo = consolidarCompraGovernamental(comCompra, saida(), null);
+    assert.equal(texto(grupo.vTribCBS), texto(bruto().vTribCBS));
+    assert.equal(texto(grupo.vTribIBSUF), '0');
+    assert.equal(texto(grupo.pAliqIBSMun), '0');
   });
 });
 
@@ -95,10 +95,10 @@ describe('grupo gIBSCBS', () => {
     assert.deepEqual(dados.chamadas, []);
   });
 
-  test('a transferência de CBS é consultada mesmo sem compra governamental', () => {
+  test('sem compra governamental, a transferência de CBS não é consultada', () => {
     const dados = consultas();
     const grupo = montarGrupoIbsCbs({ cbs: saida(), ibsEstadual: saida(), ibsMunicipal: saida() }, { tpEnteGov: null, data: '2026-01-01', dados });
-    assert.deepEqual(dados.chamadas, ['2026-01-01']);
+    assert.deepEqual(dados.chamadas, []);
     assert.equal(texto(grupo.vBC), '100');
     assert.equal(texto(grupo.vIBS), '1.8');
     assert.equal(grupo.gTribCompraGov, null);
@@ -146,13 +146,16 @@ describe('grupo gIBSCBS', () => {
     assert.equal(texto(grupo.gTribCompraGov.pAliqIBSMun), '0');
   });
 
-  test('a tributação regular agregada se perde quando o IBS municipal não a traz', () => {
+  test('a tributação regular agregada mantém as parcelas dos tributos que a trazem', () => {
     const regular = { cst: '200', cClassTrib: '200032', baseCalculo: D('100'), aliquotaEfetiva: D('1'), tributoDevido: D('1') };
     const grupo = montarGrupoIbsCbs(
       { cbs: saida({ tributacaoRegular: regular }), ibsEstadual: saida({ tributacaoRegular: regular }), ibsMunicipal: null },
       { tpEnteGov: null, data: '2026-01-01', dados: consultas() },
     );
-    assert.equal(grupo.gTribRegular, null);
+    assert.equal(grupo.gTribRegular.CSTReg, '200');
+    assert.equal(texto(grupo.gTribRegular.vTribRegCBS), '1');
+    assert.equal(texto(grupo.gTribRegular.vTribRegIBSUF), '1');
+    assert.equal(texto(grupo.gTribRegular.vTribRegIBSMun), '0');
   });
 });
 

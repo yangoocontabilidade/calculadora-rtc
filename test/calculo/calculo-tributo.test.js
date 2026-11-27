@@ -191,7 +191,7 @@ describe('tributo devido', () => {
 });
 
 describe('diferimento', () => {
-  // DM-10: tributo calculado 0.12500000 (base 12.50, alíquota nominal 1%)
+  // Tributo calculado de 0.12500000: base 12.50 e alíquota nominal de 1%.
   const cenarioDeDiferimento = (percentual) => ({
     tratamento: {
       expressaoPercentualDiferimento: percentual,
@@ -200,33 +200,38 @@ describe('diferimento', () => {
   });
   const contexto = { item: item({ baseCalculo: d('12.50'), aliquotasNominais: { cbs: d('1') } }) };
 
-  test('percentual 0.25: o valor diferido é subtraído duas vezes', async () => {
-    // vDif = 0.125 * 0.25 = 0.03125; calculado = 0.125 - 0.03125 = 0.09375; devido = 0.09375 - 0.03125 = 0.0625
+  test('percentual 0.25: o devido é o calculado menos o diferido, uma única vez', async () => {
+    // vDif = 0.125 * 0.25 = 0.03125; devido = 0.125 - 0.03125 = 0.09375
     const { saida } = await calcular(cenarioDeDiferimento('0.25'), contexto);
-    assert.equal(texto(saida.tributoCalculado), '0.09375000');
-    assert.equal(texto(saida.tributoDevido), '0.06250000');
+    assert.equal(texto(saida.tributoCalculado), '0.12500000');
+    assert.equal(texto(saida.tributoDevido), '0.09375000');
     assert.equal(texto(saida.grupoDiferimento.vDif), '0.03125000');
     assert.equal(texto(saida.grupoDiferimento.pDif), '25.000000'); // 0.25000000 com a vírgula deslocada
   });
 
-  test('percentual 0.50: o tributo devido chega a zero', async () => {
+  test('percentual 0.50: metade do tributo fica diferida', async () => {
     const { saida } = await calcular(cenarioDeDiferimento('0.50'), contexto);
-    assert.equal(texto(saida.tributoCalculado), '0.06250000');
-    assert.equal(texto(saida.tributoDevido), '0E-8');
+    assert.equal(texto(saida.tributoCalculado), '0.12500000');
+    assert.equal(texto(saida.tributoDevido), '0.06250000');
   });
 
-  test('percentual 0.75: o devido negativo é limitado a zero', async () => {
+  test('percentual 0.75: um quarto do tributo permanece devido', async () => {
     const { saida } = await calcular(cenarioDeDiferimento('0.75'), contexto);
-    assert.equal(texto(saida.tributoCalculado), '0.03125000');
-    assert.equal(texto(saida.tributoDevido), '0');
+    assert.equal(texto(saida.tributoDevido), '0.03125000');
   });
 
-  test('percentual 1.00: o tributo calculado zera e o devido é limitado a zero', async () => {
+  test('percentual 1.00: o tributo inteiro fica diferido', async () => {
     const { saida } = await calcular(cenarioDeDiferimento('1.00'), contexto);
-    assert.equal(texto(saida.tributoCalculado), '0E-8');
-    assert.equal(texto(saida.tributoDevido), '0');
+    assert.equal(texto(saida.tributoCalculado), '0.12500000');
+    assert.equal(texto(saida.tributoDevido), '0E-8');
     assert.equal(texto(saida.grupoDiferimento.vDif), '0.12500000');
     assert.equal(texto(saida.grupoDiferimento.pDif), '100.000000');
+  });
+
+  test('valor diferido maior que o calculado: o devido é limitado a zero', () => {
+    const resultado = deduzirDiferimento(d('0.12500000'), d('0.20000000'));
+    assert.equal(texto(resultado.tributoCalculado), '0.12500000');
+    assert.equal(texto(resultado.tributoDevido), '0');
   });
 
   test('só uma das expressões preenchida: não há diferimento', async () => {
@@ -240,10 +245,10 @@ describe('diferimento', () => {
     await assert.rejects(calcular({ tratamento: { expressaoPercentualDiferimento: 'pBio', expressaoValorDiferimento: '1' } }), /Variável não definida: pBio/);
   });
 
-  test('a função isolada reproduz a dupla subtração e o piso zero', () => {
+  test('a função isolada não altera o tributo calculado', () => {
     const resultado = deduzirDiferimento(d('0.12500000'), d('0.09375000'));
-    assert.equal(texto(resultado.tributoCalculado), '0.03125000');
-    assert.equal(texto(resultado.tributoDevido), '0');
+    assert.equal(texto(resultado.tributoCalculado), '0.12500000');
+    assert.equal(texto(resultado.tributoDevido), '0.03125000');
   });
 });
 

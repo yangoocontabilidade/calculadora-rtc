@@ -114,18 +114,17 @@ function calcularTributoDevido(tratamento, valores) {
 }
 
 /**
- * Dedução do diferimento. O original subtrai o valor diferido do tributo calculado e, em seguida,
- * subtrai de novo o mesmo valor do tributo calculado já deduzido para obter o tributo devido. Com
- * o percentual de diferimento dos dados sempre em 1,00, o efeito não aparece.
+ * Dedução do diferimento: o tributo devido é o calculado menos o valor diferido, sem ficar
+ * negativo, e o tributo calculado permanece o da operação. A calculadora oficial subtrai o valor
+ * diferido duas vezes, o que reduz o devido sempre que o percentual de diferimento é menor que 100%.
  *
  * @param {Decimal} tributoCalculado
  * @param {Decimal} valorDiferimento
  * @returns {{ tributoCalculado: Decimal, tributoDevido: Decimal }}
  */
 export function deduzirDiferimento(tributoCalculado, valorDiferimento) {
-  const calculado = arredondarInterno(tributoCalculado.subtrair(valorDiferimento));
-  const devido = arredondarInterno(calculado.subtrair(valorDiferimento));
-  return { tributoCalculado: limitarEmZero(calculado), tributoDevido: limitarEmZero(devido) };
+  const devido = arredondarInterno(tributoCalculado.subtrair(valorDiferimento));
+  return { tributoCalculado, tributoDevido: limitarEmZero(devido) };
 }
 
 function limitarEmZero(valor) {
