@@ -41,7 +41,7 @@ Etapas do projeto, em ordem, seguidas dos próximos passos. Itens marcados com `
 ## Etapa 5: documentação e publicação
 
 - [x] Documentação técnica, aviso legal e arquivos de governança.
-- [ ] Publicação no npm.
+- [x] Publicação no npm ([calculadora-rtc](https://www.npmjs.com/package/calculadora-rtc)).
 
 ## Próximos passos
 

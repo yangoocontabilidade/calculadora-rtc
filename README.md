@@ -1,5 +1,6 @@
 # calculadora-rtc: calculadora de CBS, IBS e Imposto Seletivo da Reforma Tributária, com alíquotas de 2026 a 2033
 
+[![npm](https://img.shields.io/npm/v/calculadora-rtc.svg)](https://www.npmjs.com/package/calculadora-rtc)
 [![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue.svg)](LICENSE)
 [![Node.js 22.12+](https://img.shields.io/badge/node-%3E%3D22.12-339933.svg)](package.json)
 [![Sem dependências](https://img.shields.io/badge/depend%C3%AAncias-0-brightgreen.svg)](package.json)
