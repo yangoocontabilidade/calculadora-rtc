@@ -1,5 +1,6 @@
 import { criarResolvedorDeAliquotaFixa } from '../aliquotas/aliquota-fixa.js';
 import { criarResolvedorDoImpostoSeletivo } from '../aliquotas/imposto-seletivo.js';
+import { criarResolvedorDaMonofasia } from '../aliquotas/monofasia.js';
 import { criarResolvedorDeAliquotas } from '../aliquotas/resolvedor.js';
 import { COLUNAS_ESPERADAS } from './colunas-esperadas.js';
 import { ErroCarregamentoDeDados } from './erro-carregamento.js';
@@ -11,6 +12,7 @@ const ARQUIVO_ALIQUOTAS_GERAIS = 'aliquotas-gerais.json';
 const ARQUIVO_ALIQUOTAS_PROPRIAS = 'aliquotas-proprias.json';
 const ARQUIVO_IMPOSTO_SELETIVO = 'imposto-seletivo-automatico.json';
 const ARQUIVO_ALIQUOTA_FIXA = 'regimes-aliquota-fixa.json';
+const ARQUIVO_MONOFASIA = 'monofasia-combustiveis.json';
 
 const nomeDoArquivo = (tabela) => `${tabela}.json`;
 
@@ -60,6 +62,12 @@ async function carregarImpostoSeletivo(fonte) {
 async function carregarAliquotaFixa(fonte) {
   const tabela = await lerOpcional(fonte, ARQUIVO_ALIQUOTA_FIXA, null);
   return tabela === null ? null : criarResolvedorDeAliquotaFixa(tabela);
+}
+
+/** Regime dos combustíveis; sem o arquivo, todas as alíquotas da monofasia devem ser informadas. */
+async function carregarMonofasia(fonte) {
+  const tabela = await lerOpcional(fonte, ARQUIVO_MONOFASIA, null);
+  return tabela === null ? null : criarResolvedorDaMonofasia(tabela);
 }
 
 async function calcularSha256(bytes) {
@@ -116,5 +124,6 @@ export async function carregarDados(fonte, { verificarManifesto = true } = {}) {
     aliquotas: await carregarAliquotas(fonte),
     impostoSeletivo: await carregarImpostoSeletivo(fonte),
     aliquotaFixa: await carregarAliquotaFixa(fonte),
+    monofasia: await carregarMonofasia(fonte),
   });
 }

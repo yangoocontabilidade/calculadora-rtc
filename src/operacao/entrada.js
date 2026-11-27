@@ -33,6 +33,22 @@ import { codigoDoEnte, codigoDaOperacaoGovernamental } from './entes-governament
  * @property {{ cst: string, cClassTrib: string } | null} tributacaoRegular
  * @property {Record<string, Decimal | null> | null} gComponentesBC
  * @property {object | null} aliquotasNominais
+ * @property {CombustivelDeEntrada | null} combustivel
+ */
+
+/**
+ * Dados do combustível no regime específico (LC 214/2025, arts. 172 a 180). As alíquotas ad rem,
+ * em reais por litro ou quilograma, prevalecem sobre as cadastradas.
+ *
+ * @typedef {object} CombustivelDeEntrada
+ * @property {string | null} codigo GASOLINA, EAC, DIESEL, BIODIESEL, GLP, EHC, QAV ou OLEO_COMBUSTIVEL
+ * @property {string | null} biocombustivel biocombustível da mistura; o padrão é o do combustível
+ * @property {Decimal | null} percentualBiocombustivel percentual do biocombustível na mistura
+ * @property {Decimal | null} variacaoPontoPercentual diferença, em pontos percentuais, entre a mistura e o percentual obrigatório
+ * @property {Decimal | null} adRemCbs
+ * @property {Decimal | null} adRemCbsBiocombustivel
+ * @property {Decimal | null} adRemIbs
+ * @property {Decimal | null} adRemIbsBiocombustivel
  */
 
 export { ErroLeituraEntrada };
@@ -116,6 +132,19 @@ function converterAliquotasNominais(bruto) {
   };
 }
 
+function converterCombustivel(bruto) {
+  return {
+    codigo: texto(bruto.codigo),
+    biocombustivel: texto(bruto.biocombustivel),
+    percentualBiocombustivel: decimal(bruto.percentualBiocombustivel),
+    variacaoPontoPercentual: decimal(bruto.variacaoPontoPercentual),
+    adRemCbs: decimal(bruto.adRemCbs),
+    adRemCbsBiocombustivel: decimal(bruto.adRemCbsBiocombustivel),
+    adRemIbs: decimal(bruto.adRemIbs),
+    adRemIbsBiocombustivel: decimal(bruto.adRemIbsBiocombustivel),
+  };
+}
+
 function converterComponentes(bruto) {
   return Object.fromEntries(CAMPOS_DOS_COMPONENTES.map((campo) => [campo, decimal(bruto[campo])]));
 }
@@ -141,6 +170,7 @@ export function converterItem(bruto) {
     })),
     gComponentesBC: converterGrupo(bruto.gComponentesBC, converterComponentes),
     aliquotasNominais: converterGrupo(bruto.aliquotasNominais, converterAliquotasNominais),
+    combustivel: converterGrupo(bruto.combustivel, converterCombustivel),
   };
 }
 

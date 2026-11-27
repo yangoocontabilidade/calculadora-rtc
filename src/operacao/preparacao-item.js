@@ -4,6 +4,7 @@ import { TRIBUTOS } from '../calculo/index.js';
 import { anoDoFatoGerador, tipoEnteDaOperacao } from './entrada.js';
 import { NATUREZAS, calcularBasesPorComponentes, possuiComponentes } from './base-por-componentes.js';
 import { admiteImpostoSeletivo, validarNomenclaturaDoDocumento, validarVinculoTipoDfe } from './documento-fiscal.js';
+import { prepararMonofasia } from './monofasia-do-item.js';
 
 /** A partir deste ano as alíquotas nominais são exigidas e a incidência do Imposto Seletivo vem do cadastro. */
 export const ANO_DAS_ALIQUOTAS_NOMINAIS = 2027;
@@ -412,6 +413,7 @@ export function prepararItem({ operacao, item: entrada, data, tipoDfe, dados }) 
   );
   validarAliquotasNominais(item, data, dados);
   const tratamentoClassificacao = obterTratamentoClassificacao({ dados, item, data, tipoDfe: tipoDfe ?? null });
+  const monofasia = monofasiaDoItem({ item, data, tratamentoClassificacao, aliquotasAplicadas, dados });
   const tpEnteGov = tipoEnteDaOperacao(operacao);
   return {
     item,
@@ -421,7 +423,33 @@ export function prepararItem({ operacao, item: entrada, data, tipoDfe, dados }) 
     tpEnteGov,
     pRedutor: dados.buscarValorRedutorCompraGovernamental(tpEnteGov, data),
     tratamentoClassificacao,
-    aliquotasAplicadas,
-    simulado,
+    aliquotasAplicadas: monofasia === null ? aliquotasAplicadas : aliquotasDoItemMonofasico(aliquotasAplicadas, monofasia),
+    simulado: monofasia === null ? simulado : monofasiaSimulada(monofasia),
+    monofasia,
   };
 }
+
+/** Parâmetros da monofasia quando o tratamento do item a tem; nulo nos demais. */
+function monofasiaDoItem({ item, data, tratamentoClassificacao, aliquotasAplicadas, dados }) {
+  const vinculo = tratamentoClassificacao.tratamentoClassificacaoCbsIbs;
+  if (ausente(vinculo)) return null;
+  const tratamento = dados.buscarTratamentoTributario(vinculo.tratamentoId);
+  if (!tratamento.inPossuiMonofasia) return null;
+  return prepararMonofasia({ item, data, tratamento, aliquotasAplicadas, dados });
+}
+
+/**
+ * No combustível a CBS é ad rem e não usa a alíquota geral; o IBS só usa as alíquotas gerais
+ * quando incide sobre o valor da operação.
+ */
+function aliquotasDoItemMonofasico(aliquotasAplicadas, monofasia) {
+  if (aliquotasAplicadas === null) return null;
+  const ibsSobreOValor = monofasia.aplicadas.ibs.adValorem !== null;
+  return {
+    cbs: null,
+    ibsEstadual: ibsSobreOValor ? aliquotasAplicadas.ibsEstadual : null,
+    ibsMunicipal: ibsSobreOValor ? aliquotasAplicadas.ibsMunicipal : null,
+  };
+}
+
+const monofasiaSimulada = ({ aplicadas }) => [aplicadas.cbs.situacao, aplicadas.ibs.situacao].some((situacao) => situacao !== 'OFICIAL');

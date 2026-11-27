@@ -42,6 +42,7 @@ export const MODELOS = Object.freeze({
     { campo: 'tributacaoRegular', regras: [], tipo: 'TributacaoRegularInput' },
     { campo: 'gComponentesBC', regras: [], tipo: 'ComponentesBaseCalculoInput' },
     { campo: 'aliquotasNominais', regras: [], tipo: 'AliquotasNominaisInput' },
+    { campo: 'combustivel', regras: [], tipo: 'CombustivelInput' },
   ],
   ImpostoSeletivoInput: [
     { campo: 'cst', regras: [notNull, somenteDigitos, size(3, 3)] },
@@ -61,6 +62,16 @@ export const MODELOS = Object.freeze({
     { campo: 'ibsEstadual', regras: percentualNominal },
     { campo: 'ibsMunicipal', regras: percentualNominal },
     { campo: 'impostoSeletivo', regras: [], tipo: 'AliquotasNominaisImpostoSeletivo' },
+  ],
+  CombustivelInput: [
+    { campo: 'codigo', regras: [] },
+    { campo: 'biocombustivel', regras: [] },
+    { campo: 'percentualBiocombustivel', regras: [positiveOrZero, decimalMax('99.99')] },
+    { campo: 'variacaoPontoPercentual', regras: [] },
+    { campo: 'adRemCbs', regras: [decimalMin('0.00')] },
+    { campo: 'adRemCbsBiocombustivel', regras: [decimalMin('0.00')] },
+    { campo: 'adRemIbs', regras: [decimalMin('0.00')] },
+    { campo: 'adRemIbsBiocombustivel', regras: [decimalMin('0.00')] },
   ],
   AliquotasNominaisImpostoSeletivo: [
     { campo: 'adValorem', regras: percentualNominal },

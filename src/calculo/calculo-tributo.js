@@ -3,7 +3,7 @@ import { criarErro, ErroDominio } from '../erros/index.js';
 import { TRIBUTOS } from './tributos.js';
 import { obterAliquotaNominal, valorImpostoSeletivoInformado } from './modelo-do-item.js';
 import { ESTAGIOS_CBS_IBS, avaliarNoEstagio, expressaoPreenchida } from './vocabulario-e-estagios.js';
-import { CONSTANTES_DA_MONOFASIA, obterTipoDeAliquota, selecionarAliquota } from './tipos-de-aliquota.js';
+import { obterTipoDeAliquota, selecionarAliquota } from './tipos-de-aliquota.js';
 
 /**
  * Entradas do cálculo de um tributo de CBS e IBS para um item.
@@ -21,6 +21,7 @@ import { CONSTANTES_DA_MONOFASIA, obterTipoDeAliquota, selecionarAliquota } from
  * @property {string | null} tpEnteGov tipo de ente da compra governamental, se houver
  * @property {Decimal | null} pRedutorCompraGov redutor da compra governamental, em percentagem
  * @property {ReturnType<typeof import('../dados/index.js').criarRepositorio>} dados
+ * @property {Record<string, object> | null} [monofasia] parâmetros da monofasia por componente, quando o item a tem
  */
 
 /**
@@ -202,9 +203,12 @@ function montarGrupoDiferimento(diferimento) {
   return { vDif: diferimento.valor, pDif: deslocarParaPercentagem(diferimento.percentual) };
 }
 
-function fatorBiocombustivel() {
-  const pBio = CONSTANTES_DA_MONOFASIA.percentualBiocombustivel;
-  return dividir(pBio, Decimal.CEM.subtrair(pBio));
+/**
+ * Volume de biocombustível correspondente à quantidade do combustível fóssil: q * pBio / (1 - pBio).
+ * A calculadora oficial arredonda o fator antes de multiplicar pela quantidade.
+ */
+function volumeDeBiocombustivel(quantidade, pBio) {
+  return pBio === null ? ZERO : dividir(multiplicar(quantidade, pBio), Decimal.UM.subtrair(pBio));
 }
 
 function montarEtapaMonofasica(quantidade, aliquotaAdRem, valor) {
@@ -216,7 +220,7 @@ function montarEtapaMonofasica(quantidade, aliquotaAdRem, valor) {
  * e secundária, como o original: nas expressões da monofasia o resultado da alíquota é a ad rem
  * principal ou a mistura e o da alíquota efetiva é a ad rem secundária.
  */
-function montarGrupoMonofasia(classificacao, { quantidade, aliquota, aliquotaEfetiva, tributoCalculado, tributoDevido, variacaoPontoPercentual }) {
+function montarGrupoMonofasia(classificacao, { quantidade, aliquota, aliquotaEfetiva, tributoCalculado, tributoDevido, variacaoPontoPercentual, pBio }) {
   const grupo = { tributoMonofasico: null, tributoSujeitoRetencao: null, tributoRetido: null, tributoDiferido: null };
   if (classificacao.inGrupoMonofasiaPadrao) {
     grupo.tributoMonofasico = montarEtapaMonofasica(
@@ -226,7 +230,7 @@ function montarGrupoMonofasia(classificacao, { quantidade, aliquota, aliquotaEfe
     );
   }
   if (classificacao.inGrupoMonofasiaReten) {
-    grupo.tributoSujeitoRetencao = montarEtapaMonofasica(multiplicar(quantidade, fatorBiocombustivel()), aliquotaEfetiva, tributoDevido);
+    grupo.tributoSujeitoRetencao = montarEtapaMonofasica(volumeDeBiocombustivel(quantidade, pBio), aliquotaEfetiva, tributoDevido);
   }
   if (classificacao.inGrupoMonofasiaRet) {
     grupo.tributoRetido = montarEtapaMonofasica(quantidade, aliquota, tributoDevido);
@@ -234,7 +238,7 @@ function montarGrupoMonofasia(classificacao, { quantidade, aliquota, aliquotaEfe
   if (classificacao.inGrupoMonofasiaDiferimento) {
     const diferido = tributoCalculado.subtrair(tributoDevido);
     grupo.tributoDiferido = {
-      percentualDiferimento: deslocarParaPercentagem(dividir(diferido, tributoCalculado)),
+      percentualDiferimento: tributoCalculado.ehZero() ? ZERO : deslocarParaPercentagem(dividir(diferido, tributoCalculado)),
       valorDiferimento: diferido,
     };
   }
@@ -277,6 +281,7 @@ function montarSaida(contexto, calculo) {
       tributoCalculado,
       tributoDevido,
       variacaoPontoPercentual: selecao.monofasia.variacaoPontoPercentual,
+      pBio: selecao.monofasia.percentualBiocombustivel,
     }),
     tributoCalculado: temTributacaoRegular ? ZERO : tributoCalculado,
     tributoDevido: temTributacaoRegular ? ZERO : tributoDevido,
@@ -288,15 +293,16 @@ function montarSaida(contexto, calculo) {
 }
 
 /**
- * Calcula um tributo de CBS e IBS para um item.
- *
- * Devolve nulo quando a situação tributária do item não tem grupo de IBS e CBS. Caso contrário
- * devolve `{ saida, dadosDaMemoria }`: a saída do tributo e os dados brutos de que a montagem da
- * memória de cálculo precisa.
- *
- * @param {ContextoCbsIbs} contexto
- * @returns {{ saida: SaidaCbsIbs, dadosDaMemoria: object } | null}
+ * IBS dos combustíveis em 2027 e 2028: a alíquota incide sobre o valor da operação, só nas etapas
+ * em que a CBS é cobrada (LC 214/2025, art. 344, parágrafo único, III). As demais etapas não
+ * têm IBS.
  */
+function ibsSobreOValorDaOperacao(classificacao, item, aliquotaAdValorem) {
+  const valorDaOperacao = item.baseCalculo ?? ZERO;
+  const valor = classificacao.inGrupoMonofasiaPadrao ? multiplicar(valorDaOperacao, aliquotaAdValorem) : ZERO;
+  return { aliquota: ZERO, aliquotaEfetiva: ZERO, baseCalculo: valorDaOperacao, tributoCalculado: valor, tributoDevido: ZERO };
+}
+
 /** Componente das alíquotas gerais correspondente a cada tributo de CBS e IBS. */
 const COMPONENTE_DO_TRIBUTO = Object.freeze({
   [TRIBUTOS.CBS.codigo]: 'cbs',
@@ -304,6 +310,16 @@ const COMPONENTE_DO_TRIBUTO = Object.freeze({
   [TRIBUTOS.IBS_MUNICIPAL.codigo]: 'ibsMunicipal',
 });
 
+/**
+ * Calcula um tributo de CBS e IBS para um item.
+ *
+ * Devolve nulo quando a situação tributária do item não tem grupo de IBS e CBS nem de monofasia. Caso contrário
+ * devolve `{ saida, dadosDaMemoria }`: a saída do tributo e os dados brutos de que a montagem da
+ * memória de cálculo precisa.
+ *
+ * @param {ContextoCbsIbs} contexto
+ * @returns {{ saida: SaidaCbsIbs, dadosDaMemoria: object } | null}
+ */
 export function calcularCbsIbs(contexto) {
   const { tributo, item, data, dados, temTributacaoRegular, codigoUf, codigoMunicipio } = contexto;
 
@@ -312,11 +328,15 @@ export function calcularCbsIbs(contexto) {
   const situacao = dados.consultarSituacaoTributariaPorCodigo(item.cst, tributo.codigo, data);
   const { cst, cClassTrib } = identificarTributacaoRegular(item, temTributacaoRegular);
 
-  // Dos tratamentos com ajuste, só os regimes de alíquota fixa têm cálculo definido em lei.
-  const aliquotaFixa = tratamento.inPossuiAjuste
-    ? dados.resolverAliquotaFixa(classificacao.codigo, COMPONENTE_DO_TRIBUTO[tributo.codigo], { data, codigoUf, codigoMunicipio })
-    : null;
-  if (tratamento.inPossuiAjuste && aliquotaFixa === null) {
+  // Dos tratamentos com ajuste, têm cálculo definido em lei a monofasia dos combustíveis e os
+  // regimes de alíquota fixa.
+  const componente = COMPONENTE_DO_TRIBUTO[tributo.codigo];
+  const monofasia = tratamento.inPossuiMonofasia ? (contexto.monofasia?.[componente] ?? null) : null;
+  const aliquotaFixa =
+    tratamento.inPossuiAjuste && !tratamento.inPossuiMonofasia
+      ? dados.resolverAliquotaFixa(classificacao.codigo, componente, { data, codigoUf, codigoMunicipio })
+      : null;
+  if (tratamento.inPossuiAjuste && !tratamento.inPossuiMonofasia && aliquotaFixa === null) {
     throw criarErro('ErroFaltaImplementacaoException', { classificacao: classificacao.codigo });
   }
 
@@ -334,6 +354,7 @@ export function calcularCbsIbs(contexto) {
     cst,
     cClassTrib,
     dados,
+    monofasia,
   });
 
   const valores = montarValoresIniciais(contexto, selecao, valorPercentualReducao);
@@ -352,9 +373,13 @@ export function calcularCbsIbs(contexto) {
   const tributoDevido = calcularTributoDevido(tratamento, valores);
   const diferimento = calcularDiferimento(tratamento, valores, tributoCalculado);
 
-  if (!situacao.indGibscbs) return null;
+  // A situação monofásica (CST 620) só indica o grupo gIBSCBSMono; a calculadora oficial exige o
+  // indicador do grupo gIBSCBS e descartaria o cálculo da monofasia.
+  if (!situacao.indGibscbs && !situacao.indGibscbsmono) return null;
 
-  const resultados = { aliquota, aliquotaEfetiva, baseCalculo, tributoCalculado, tributoDevido };
+  const resultados = monofasia?.adValorem
+    ? ibsSobreOValorDaOperacao(classificacao, item, monofasia.adValorem)
+    : { aliquota, aliquotaEfetiva, baseCalculo, tributoCalculado, tributoDevido };
   const calculo = { classificacao, tratamento, cst, cClassTrib, selecao, valorPercentualReducao, resultados, diferimento };
   return {
     saida: montarSaida(contexto, calculo),

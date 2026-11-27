@@ -346,9 +346,16 @@ describe('compra governamental', () => {
   });
 });
 
-describe('monofasia setorial (ramo hoje inalcançável com os dados reais)', () => {
-  // Todos os tratamentos de monofasia dos dados têm ajuste, que interrompe o cálculo; os cenários
-  // abaixo usam tratamentos de teste para exercitar as constantes fixas do código.
+describe('monofasia setorial', () => {
+  // Parâmetros resolvidos na preparação do item: gasolina e EAC da Portaria MF 3.074/2026, mistura de 30%.
+  const parametros = {
+    aliquotaAdRemPrincipal: d('0.7925'),
+    aliquotaAdRemSecundaria: d('0.1922'),
+    percentualBiocombustivel: d('0.3'),
+    variacaoPontoPercentual: d('5'),
+    percentualDiferimento: d('1'),
+    adValorem: null,
+  };
   const monofasia = {
     tratamento: {
       inPossuiMonofasia: true,
@@ -360,9 +367,9 @@ describe('monofasia setorial (ramo hoje inalcançável com os dados reais)', () 
     },
     classificacao: { tipoAliquota: 'Uniforme setorial', inGrupoMonofasiaPadrao: true },
   };
-  const contexto = { item: item({ quantidade: d('10') }) };
+  const contexto = { item: item({ quantidade: d('10') }), monofasia: { cbs: parametros } };
 
-  test('usa as alíquotas ad rem fixas e não divide a alíquota por 100', async () => {
+  test('usa as alíquotas ad rem resolvidas e não divide a alíquota por 100', async () => {
     // aliquota = 0.7925; base = 10; tributoCalculado = 10 * 0.7925 = 7.92500000
     // devido = (0.3 / 0.7) * 10 * 0.1922 = 0.82371429
     const { saida } = await calcular(monofasia, contexto);
@@ -381,7 +388,7 @@ describe('monofasia setorial (ramo hoje inalcançável com os dados reais)', () 
   });
 
   test('os grupos de retenção, retido e diferido usam a quantidade, as alíquotas e os valores', async () => {
-    // fator do biocombustível = 30 / (100 - 30) = 0.42857143; quantidade retida = 10 * 0.42857143 = 4.28571430
+    // quantidade retida = 10 * 0.3 / (1 - 0.3) = 4.28571429, sem arredondar o fator antes
     // quantidade do monofásico com retido = 10 * 5 / 100 = 0.50000000 com a ad rem secundária 0.1922
     // diferido = 7.925 - 0.82371429 = 7.10128571; percentual = 7.10128571 / 7.925 = 0.89606129
     const cenario = {
@@ -397,13 +404,28 @@ describe('monofasia setorial (ramo hoje inalcançável com os dados reais)', () 
     const grupo = saida.grupoMonofasia;
     assert.equal(texto(grupo.tributoMonofasico.quantidade), '0.50000000');
     assert.equal(texto(grupo.tributoMonofasico.aliquotaAdRem), '0.1922');
-    assert.equal(texto(grupo.tributoSujeitoRetencao.quantidade), '4.28571430');
+    assert.equal(texto(grupo.tributoSujeitoRetencao.quantidade), '4.28571429');
     assert.equal(texto(grupo.tributoSujeitoRetencao.aliquotaAdRem), '0.1922');
     assert.equal(texto(grupo.tributoSujeitoRetencao.valor), '0.82371429');
     assert.equal(texto(grupo.tributoRetido.quantidade), '10');
     assert.equal(texto(grupo.tributoRetido.aliquotaAdRem), '0.7925');
     assert.equal(texto(grupo.tributoDiferido.valorDiferimento), '7.10128571');
     assert.equal(texto(grupo.tributoDiferido.percentualDiferimento), '89.606129'); // 7.10128571 / 7.925 = 0.89606129
+  });
+
+  test('sem os parâmetros da monofasia o cálculo é recusado', async () => {
+    await assert.rejects(calcular(monofasia, { item: item({ quantidade: d('10') }) }), { message: /Parâmetros da monofasia/ });
+  });
+
+  test('IBS sobre o valor da operação em 2027 e 2028: só na etapa monofásica', async () => {
+    // 2027: 0,10% sobre o valor da operação de 6000 = 6.00000000
+    const ibs = { ...parametros, aliquotaAdRemPrincipal: d('0'), aliquotaAdRemSecundaria: d('0'), adValorem: d('0.001') };
+    const contextoIbs = { tributo: TRIBUTOS.IBS_ESTADUAL, codigoUf: 43, item: item({ quantidade: d('10'), baseCalculo: d('6000') }), monofasia: { ibsEstadual: ibs } };
+    const { saida } = await calcular(monofasia, contextoIbs);
+    assert.equal(texto(saida.grupoMonofasia.tributoMonofasico.valor), '6.00000000');
+    assert.equal(texto(saida.grupoMonofasia.tributoMonofasico.aliquotaAdRem), '0');
+    const retido = await calcular({ ...monofasia, classificacao: { ...monofasia.classificacao, inGrupoMonofasiaPadrao: false, inGrupoMonofasiaRet: true } }, contextoIbs);
+    assert.equal(texto(retido.saida.grupoMonofasia.tributoRetido.valor), '0');
   });
 
   test('percentualDiferimento é 1.00000000 nos estágios até o tributo devido', async () => {

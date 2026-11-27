@@ -106,6 +106,7 @@ function calcularCbsIbsDoItem(preparado, impostoSeletivo, opcoes) {
     tpEnteGov,
     pRedutorCompraGov: pRedutor,
     vinculoDaMemoria: vinculoDaMemoria(preparado),
+    monofasia: preparado.monofasia?.parametros ?? null,
   };
   const semLocal = { codigoUf: null, codigoMunicipio: null };
   return {

@@ -2,6 +2,7 @@ import { aliquotasParaJson } from '../aliquotas/resolvedor.js';
 import { ErroEstruturaEntrada, criarErro } from '../erros/index.js';
 import { dataDoFatoGerador, tipoEnteDaOperacao } from './entrada.js';
 import { criarValidadorDeEstrutura } from './estrutura/validacao.js';
+import { monofasiaParaJson } from './monofasia-do-item.js';
 import { prepararItem } from './preparacao-item.js';
 import { calcularTributosDoItem } from './tributos-do-item.js';
 import { totalizarOperacao } from './totais.js';
@@ -80,6 +81,7 @@ export function calcularItemDetalhado({ operacao, item, data, tipoDfe }, opcoes)
   return {
     tribCalc: calcularTributosDoItem(preparado, opcoes),
     aliquotasAplicadas: preparado.aliquotasAplicadas,
+    monofasia: preparado.monofasia?.aplicadas ?? null,
     impostoSeletivo,
     simulado: preparado.simulado || impostoSeletivo?.origem?.situacao === 'MP_EFEITOS_FUTUROS',
   };
@@ -101,10 +103,11 @@ function impostoSeletivoParaJson(aliquota) {
 }
 
 /** Alíquotas aplicadas a um item em formato JSON, com os decimais em texto. */
-export const aliquotasAplicadasParaJson = (nObj, aliquotas, impostoSeletivo = null) => ({
+export const aliquotasAplicadasParaJson = (nObj, aliquotas, impostoSeletivo = null, monofasia = null) => ({
   nObj,
   ...aliquotasParaJson(aliquotas),
   impostoSeletivo: impostoSeletivoParaJson(impostoSeletivo),
+  monofasia: monofasiaParaJson(monofasia),
 });
 
 /** Ordem crescente de nObj com nulos primeiro; a ordenação é estável. */
@@ -145,7 +148,7 @@ export function calcularTributosDetalhado(entrada, opcoes) {
     const calculo = calcularItemDetalhado({ operacao, item, data, tipoDfe }, opcoes);
     return {
       objeto: { nObj: item.numero, tribCalc: calculo.tribCalc, calculoSimulado: calculo.simulado },
-      aliquotas: aliquotasAplicadasParaJson(item.numero, calculo.aliquotasAplicadas, calculo.impostoSeletivo),
+      aliquotas: aliquotasAplicadasParaJson(item.numero, calculo.aliquotasAplicadas, calculo.impostoSeletivo, calculo.monofasia),
     };
   });
   const objetos = calculados.map((calculado) => calculado.objeto).sort(compararNumeroDoObjeto);

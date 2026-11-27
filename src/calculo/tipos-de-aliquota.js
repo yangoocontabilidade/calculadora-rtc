@@ -12,24 +12,13 @@ export const TIPOS_DE_ALIQUOTA = Object.freeze({
 
 const CODIGO_COM_TIPO_FORCADO = '510001';
 
-/**
- * Valores fixos da monofasia de combustíveis. Sem busca da alíquota ad rem,
- * o ramo setorial com monofasia usa estas constantes.
- */
-export const CONSTANTES_DA_MONOFASIA = Object.freeze({
-  percentualBiocombustivel: Decimal.de('30'),
-  percentualDiferimento: Decimal.de('100'),
-  variacaoPontoPercentual: Decimal.de('5'),
-  aliquotaAdRemSecundaria: Decimal.de('0.1922'),
-  aliquotaAdRemPrincipal: Decimal.de('0.7925'),
-});
-
 const SEM_MONOFASIA = Object.freeze({
   aliquotaAdRemPrincipal: null,
   aliquotaAdRemSecundaria: null,
   variacaoPontoPercentual: null,
   percentualBiocombustivel: null,
   percentualDiferimento: null,
+  adValorem: null,
 });
 
 /**
@@ -79,20 +68,15 @@ function aliquotaFixa({ dados, tributo, classificacao, data }) {
   return dividirPorCem(valor);
 }
 
-function monofasiaSetorial() {
-  const constantes = CONSTANTES_DA_MONOFASIA;
-  return {
-    valorAliquota: null,
-    aliquotaInformadaAplicada: false,
-    aliquotaDivididaPorCem: false,
-    monofasia: {
-      aliquotaAdRemPrincipal: constantes.aliquotaAdRemPrincipal,
-      aliquotaAdRemSecundaria: constantes.aliquotaAdRemSecundaria,
-      variacaoPontoPercentual: constantes.variacaoPontoPercentual,
-      percentualBiocombustivel: dividirPorCem(constantes.percentualBiocombustivel),
-      percentualDiferimento: dividirPorCem(constantes.percentualDiferimento),
-    },
-  };
+/**
+ * Ramo setorial com monofasia. As alíquotas ad rem e os percentuais da mistura vêm do item,
+ * resolvidos na preparação; a calculadora oficial usa valores fixos no código.
+ */
+function monofasiaSetorial(monofasia) {
+  if (monofasia === null || monofasia === undefined) {
+    throw criarErro('ErroGenericoValidacaoException', { mensagem: 'Parâmetros da monofasia de combustíveis ausentes' });
+  }
+  return { valorAliquota: null, aliquotaInformadaAplicada: false, aliquotaDivididaPorCem: false, monofasia };
 }
 
 /**
@@ -112,6 +96,7 @@ function monofasiaSetorial() {
  * @param {string | null} entrada.cst CST da tributação regular, usado só na mensagem de erro
  * @param {string | null} entrada.cClassTrib cClassTrib da tributação regular, usado só na mensagem de erro
  * @param {ReturnType<typeof import('../dados/index.js').criarRepositorio>} entrada.dados
+ * @param {object | null} [entrada.monofasia] parâmetros da monofasia do tributo, resolvidos na preparação do item
  * @returns {AliquotaSelecionada}
  */
 export function selecionarAliquota(entrada) {
@@ -131,7 +116,7 @@ export function selecionarAliquota(entrada) {
     case TIPOS_DE_ALIQUOTA.REFERENCIA:
       return completar(resolver((e) => dividirPorCem(e.dados.buscarAliquotaReferencia(e.tributo.codigo, e.data))));
     case TIPOS_DE_ALIQUOTA.UNIFORME_SETORIAL:
-      return tratamento.inPossuiMonofasia ? monofasiaSetorial() : completar(resolver(aliquotaUniformeSetorial));
+      return tratamento.inPossuiMonofasia ? monofasiaSetorial(entrada.monofasia) : completar(resolver(aliquotaUniformeSetorial));
     case TIPOS_DE_ALIQUOTA.FIXA:
       return completar(resolver(aliquotaFixa));
     case TIPOS_DE_ALIQUOTA.SEM_ALIQUOTA:

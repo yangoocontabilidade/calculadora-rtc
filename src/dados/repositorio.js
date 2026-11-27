@@ -20,5 +20,9 @@ export function criarRepositorio(dados) {
     resolverImpostoSeletivoAutomatico: (item) => dados.impostoSeletivo?.resolver(item) ?? null,
     resolverAliquotaFixa: (codigoClassificacao, componente, local) =>
       dados.aliquotaFixa?.resolver(codigoClassificacao, componente, dados.aliquotas?.referencias(local) ?? null) ?? null,
+    combustivel: (codigo) => dados.monofasia?.combustivel(codigo) ?? null,
+    codigosDeCombustivel: () => dados.monofasia?.codigos() ?? [],
+    resolverCbsAdRemDoCombustivel: (codigo, data) => dados.monofasia?.cbsAdRem(codigo, data) ?? null,
+    regraDoIbsSobreOValorDoCombustivel: (data) => dados.monofasia?.ibsSobreOValor(data) ?? null,
   });
 }

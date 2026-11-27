@@ -5,9 +5,8 @@ const ZERO = Decimal.ZERO;
 const etapa = (saida, nome) => saida?.grupoMonofasia?.[nome] ?? null;
 
 /**
- * Monta um subgrupo de monofasia com a parte da CBS e a do IBS. A parte do IBS vem só do IBS
- * estadual (o municipal é desconsiderado), e sem ela o subgrupo não existe, mesmo que a CBS
- * tenha a etapa.
+ * Monta um subgrupo de monofasia com a parte da CBS e a do IBS. O IBS monofásico tem alíquota
+ * única no País e é calculado inteiro na posição do IBS estadual; a posição municipal fica zerada.
  */
 function montarSubgrupo({ cbs, ibsEstadual, nomeDaEtapa, padrao, daCbs, doIbs }) {
   const etapaCbs = etapa(cbs, nomeDaEtapa);
@@ -64,9 +63,14 @@ function montarDiferimento(cbs, ibsEstadual) {
 /** Valor do subgrupo, ou zero se o subgrupo não existe. */
 const valorDe = (grupo, campo) => (grupo === null ? ZERO : grupo[campo]);
 
+/** Total do item sem ficar negativo. */
+const naoNegativo = (valor) => (valor.sinal() < 0 ? ZERO : valor);
+
 /**
  * Grupo gIBSCBSMono do item, ou nulo se nenhum subgrupo existe. Os totais do item seguem a nota
- * técnica: monofásico mais retenção menos diferimento.
+ * técnica: monofásico mais retenção menos diferimento. Na venda com diferimento integral
+ * (620003) só há o subgrupo do diferimento, e a calculadora oficial apresentaria total negativo;
+ * o total fica em zero.
  *
  * @param {object | null} cbs saída da CBS
  * @param {object | null} ibsEstadual saída do IBS estadual
@@ -82,7 +86,7 @@ export function montarMonofasia(cbs, ibsEstadual) {
     gMonoReten,
     gMonoRet,
     gMonoDif,
-    vTotIBSMonoItem: valorDe(gMonoPadrao, 'vIBSMono').somar(valorDe(gMonoReten, 'vIBSMonoReten')).subtrair(valorDe(gMonoDif, 'vIBSMonoDif')),
-    vTotCBSMonoItem: valorDe(gMonoPadrao, 'vCBSMono').somar(valorDe(gMonoReten, 'vCBSMonoReten')).subtrair(valorDe(gMonoDif, 'vCBSMonoDif')),
+    vTotIBSMonoItem: naoNegativo(valorDe(gMonoPadrao, 'vIBSMono').somar(valorDe(gMonoReten, 'vIBSMonoReten')).subtrair(valorDe(gMonoDif, 'vIBSMonoDif'))),
+    vTotCBSMonoItem: naoNegativo(valorDe(gMonoPadrao, 'vCBSMono').somar(valorDe(gMonoReten, 'vCBSMonoReten')).subtrair(valorDe(gMonoDif, 'vCBSMonoDif'))),
   };
 }

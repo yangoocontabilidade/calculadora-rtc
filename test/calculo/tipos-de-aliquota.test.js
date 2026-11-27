@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import { Decimal } from '../../src/numerico/index.js';
 import { ErroDominio } from '../../src/erros/index.js';
 import {
-  CONSTANTES_DA_MONOFASIA,
   TIPOS_DE_ALIQUOTA,
   TRIBUTOS,
   obterTipoDeAliquota,
@@ -91,7 +90,7 @@ describe('tipo Padrão', () => {
 
   test('sem monofasia, as variáveis da monofasia são nulas', () => {
     const { monofasia } = selecionar({});
-    assert.deepEqual(Object.values(monofasia), [null, null, null, null, null]);
+    assert.deepEqual(Object.values(monofasia), [null, null, null, null, null, null]);
   });
 });
 
@@ -139,21 +138,17 @@ describe('tipo Uniforme setorial', () => {
     assert.equal(selecao.aliquotaInformadaAplicada, true);
   });
 
-  test('com monofasia usa as constantes do código e ignora a alíquota nominal', () => {
-    const selecao = selecionar({ tipoAliquota, tratamento: { inPossuiMonofasia: true }, aliquotaInformada: d('3') });
+  test('com monofasia usa os parâmetros do item e ignora a alíquota nominal', () => {
+    const monofasia = { aliquotaAdRemPrincipal: d('0.7925'), aliquotaAdRemSecundaria: d('0.1922') };
+    const selecao = selecionar({ tipoAliquota, tratamento: { inPossuiMonofasia: true }, aliquotaInformada: d('3'), monofasia });
     assert.equal(selecao.valorAliquota, null);
     assert.equal(selecao.aliquotaInformadaAplicada, false);
     assert.equal(selecao.aliquotaDivididaPorCem, false);
-    assert.equal(texto(selecao.monofasia.aliquotaAdRemPrincipal), '0.7925');
-    assert.equal(texto(selecao.monofasia.aliquotaAdRemSecundaria), '0.1922');
-    assert.equal(texto(selecao.monofasia.variacaoPontoPercentual), '5');
-    assert.equal(texto(selecao.monofasia.percentualBiocombustivel), '0.30000000'); // 30 / 100
-    assert.equal(texto(selecao.monofasia.percentualDiferimento), '1.00000000'); // 100 / 100
+    assert.equal(selecao.monofasia, monofasia);
   });
 
-  test('as constantes da monofasia são as do código', () => {
-    assert.equal(CONSTANTES_DA_MONOFASIA.percentualBiocombustivel.igual(30), true);
-    assert.equal(CONSTANTES_DA_MONOFASIA.percentualDiferimento.igual(100), true);
+  test('com monofasia e sem parâmetros a seleção é recusada', () => {
+    assert.throws(() => selecionar({ tipoAliquota, tratamento: { inPossuiMonofasia: true } }), { message: /Parâmetros da monofasia/ });
   });
 });
 

@@ -1,0 +1,50 @@
+{
+  "descricao": "Regime específico dos combustíveis (LC 214/2025, arts. 172 a 180): alíquotas ad rem da CBS por combustível e regra do IBS em 2027 e 2028. As alíquotas ad rem do IBS, devidas a partir de 2029, ainda não foram fixadas e devem ser informadas na entrada.",
+  "fontes": {
+    "PORTARIA_MF_3074": "https://www.in.gov.br/web/dou/-/portaria-mf-n-3.074-de-9-de-outubro-de-2026-737756370",
+    "LC214": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm"
+  },
+  "combustiveis": {
+    "GASOLINA": { "descricao": "Gasolina e suas correntes", "unidade": "L", "biocombustivel": "EAC" },
+    "EAC": { "descricao": "Etanol anidro combustível (EAC)", "unidade": "L" },
+    "DIESEL": { "descricao": "Óleo diesel e suas correntes", "unidade": "L", "biocombustivel": "BIODIESEL" },
+    "BIODIESEL": {
+      "descricao": "Biodiesel (B100)",
+      "unidade": "L",
+      "ressalva": "A alíquota não abrange o biodiesel produzido com matéria-prima adquirida da agricultura familiar; nesse caso, informe a alíquota aplicável."
+    },
+    "GLP": {
+      "descricao": "Gás liquefeito de petróleo (GLP), inclusive o derivado de gás natural (GLGN)",
+      "unidade": "KG",
+      "ressalva": "A alíquota não abrange o GLP destinado ao uso doméstico envasado em recipientes de até 13 kg; nesse caso, informe a alíquota aplicável."
+    },
+    "EHC": { "descricao": "Etanol hidratado combustível (EHC)", "unidade": "L" },
+    "QAV": { "descricao": "Querosene de aviação (QAV)", "unidade": "L" },
+    "OLEO_COMBUSTIVEL": { "descricao": "Óleo combustível", "unidade": "KG" }
+  },
+  "cbs": [
+    {
+      "inicio": "2027-01-08",
+      "fim": null,
+      "situacao": "OFICIAL",
+      "fundamentacao": "Portaria MF nº 3.074/2026, anexo; volume a 20 °C para os combustíveis comercializados por volume (art. 1º, parágrafo único)",
+      "fonte": "PORTARIA_MF_3074",
+      "aliquotas": {
+        "GASOLINA": "0.7925",
+        "EAC": "0.1922",
+        "DIESEL": "0.3515",
+        "BIODIESEL": "0.1480",
+        "GLP": "0.1677",
+        "EHC": "0.1922",
+        "QAV": "0.0712",
+        "OLEO_COMBUSTIVEL": "0.3403"
+      }
+    }
+  ],
+  "ibs_sobre_o_valor": {
+    "inicio": "2027-01-01",
+    "fim": "2028-12-31",
+    "fundamentacao": "LC 214/2025, art. 344, parágrafo único, III: alíquotas de 0,05% estadual e 0,05% municipal sobre o valor da operação, no momento da incidência da CBS. O IBS recolhido pode ser deduzido da CBS a recolher (art. 347, § 2º), o que se faz na apuração, não no documento fiscal.",
+    "fonte": "LC214"
+  }
+}

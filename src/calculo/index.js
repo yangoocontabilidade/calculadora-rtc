@@ -11,7 +11,6 @@ export {
 } from './vocabulario-e-estagios.js';
 export {
   TIPOS_DE_ALIQUOTA,
-  CONSTANTES_DA_MONOFASIA,
   obterTipoDeAliquota,
   selecionarAliquota,
 } from './tipos-de-aliquota.js';

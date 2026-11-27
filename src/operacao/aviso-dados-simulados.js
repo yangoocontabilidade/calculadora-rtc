@@ -14,12 +14,22 @@ const CSTS_COM_ALIQUOTAS_FICTICIAS = new Set(['010', '220', '221']);
 
 const presente = (valor) => valor !== null && valor !== undefined;
 
-/** O item traz ao menos uma alíquota nominal informada pelo usuário. */
+/** O item traz ao menos uma alíquota informada pelo usuário, nominal ou ad rem de combustível. */
 function informouAliquotas(item) {
   const nominais = item.aliquotasNominais;
-  if (!presente(nominais)) return false;
-  const is = nominais.impostoSeletivo;
-  return [nominais.cbs, nominais.ibsEstadual, nominais.ibsMunicipal, is?.adValorem, is?.adRem].some(presente);
+  const is = nominais?.impostoSeletivo;
+  const combustivel = item.combustivel;
+  return [
+    nominais?.cbs,
+    nominais?.ibsEstadual,
+    nominais?.ibsMunicipal,
+    is?.adValorem,
+    is?.adRem,
+    combustivel?.adRemCbs,
+    combustivel?.adRemCbsBiocombustivel,
+    combustivel?.adRemIbs,
+    combustivel?.adRemIbsBiocombustivel,
+  ].some(presente);
 }
 
 /**

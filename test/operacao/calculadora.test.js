@@ -126,7 +126,7 @@ describe('modo de observabilidade', () => {
     const operacao = montarOperacao([
       { ...ITEM_PADRAO, numero: 2, cst: '999' },
       { ...ITEM_PADRAO, numero: 1 },
-      { ...ITEM_PADRAO, numero: 3, cClassTrib: '620001', cst: '620', ncm: null },
+      { ...ITEM_PADRAO, numero: 3, cClassTrib: '620007', cst: '620', ncm: null },
     ]);
     const { objetos, total } = calcularTributosComObservabilidade(operacao, { dados, baseUrl: BASE_URL });
     assert.deepEqual(objetos.map((o) => [o.nObj, o.estadoItem]), [
