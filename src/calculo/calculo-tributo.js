@@ -297,6 +297,13 @@ function montarSaida(contexto, calculo) {
  * @param {ContextoCbsIbs} contexto
  * @returns {{ saida: SaidaCbsIbs, dadosDaMemoria: object } | null}
  */
+/** Componente das alíquotas gerais correspondente a cada tributo de CBS e IBS. */
+const COMPONENTE_DO_TRIBUTO = Object.freeze({
+  [TRIBUTOS.CBS.codigo]: 'cbs',
+  [TRIBUTOS.IBS_ESTADUAL.codigo]: 'ibsEstadual',
+  [TRIBUTOS.IBS_MUNICIPAL.codigo]: 'ibsMunicipal',
+});
+
 export function calcularCbsIbs(contexto) {
   const { tributo, item, data, dados, temTributacaoRegular, codigoUf, codigoMunicipio } = contexto;
 
@@ -305,7 +312,11 @@ export function calcularCbsIbs(contexto) {
   const situacao = dados.consultarSituacaoTributariaPorCodigo(item.cst, tributo.codigo, data);
   const { cst, cClassTrib } = identificarTributacaoRegular(item, temTributacaoRegular);
 
-  if (tratamento.inPossuiAjuste) {
+  // Dos tratamentos com ajuste, só os regimes de alíquota fixa têm cálculo definido em lei.
+  const aliquotaFixa = tratamento.inPossuiAjuste
+    ? dados.resolverAliquotaFixa(classificacao.codigo, COMPONENTE_DO_TRIBUTO[tributo.codigo], { data, codigoUf, codigoMunicipio })
+    : null;
+  if (tratamento.inPossuiAjuste && aliquotaFixa === null) {
     throw criarErro('ErroFaltaImplementacaoException', { classificacao: classificacao.codigo });
   }
 
@@ -315,7 +326,7 @@ export function calcularCbsIbs(contexto) {
     tributo,
     classificacao,
     tratamento,
-    aliquotaInformada: obterAliquotaNominal(tributo, item),
+    aliquotaInformada: aliquotaFixa?.valor ?? obterAliquotaNominal(tributo, item),
     item,
     codigoUf,
     codigoMunicipio,

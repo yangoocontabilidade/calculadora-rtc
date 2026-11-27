@@ -1,0 +1,12 @@
+{
+  "descricao": "Regimes de alíquota fixa sobre a receita, por classificação tributária. O montante total é distribuído entre CBS, IBS estadual e IBS municipal na proporção das respectivas alíquotas de referência; em 2027 e 2028 as alíquotas do IBS de 0,05% valem como referência para essa distribuição (LC 214/2025, art. 344, IV).",
+  "fonte": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+  "classificacoes": {
+    "220001": { "total": "2.08", "fundamentacao": "LC 214/2025, art. 485, I e § 8º: incorporação imobiliária no regime especial de tributação" },
+    "221002": { "total": "2.08", "fundamentacao": "LC 214/2025, art. 485, I e § 8º: incorporação imobiliária no regime especial de tributação" },
+    "220002": { "total": "0.53", "fundamentacao": "LC 214/2025, art. 485, II e § 8º: incorporação imobiliária de interesse social no regime especial" },
+    "221003": { "total": "0.53", "fundamentacao": "LC 214/2025, art. 485, II e § 8º: incorporação imobiliária de interesse social no regime especial" },
+    "220003": { "total": "3.65", "fundamentacao": "LC 214/2025, art. 486, §§ 1º e 13: parcelamento do solo" },
+    "221004": { "total": "3.65", "fundamentacao": "LC 214/2025, art. 486, §§ 1º e 13: parcelamento do solo" }
+  }
+}

@@ -126,5 +126,21 @@ export function criarResolvedorDeAliquotas(tabela, proprias = []) {
     return resultado;
   }
 
-  return Object.freeze({ resolver, premissas: tabela.premissas ?? {}, dataDeCorte: tabela.data_de_corte ?? null });
+  /**
+   * Alíquotas de referência da data, usadas para distribuir montantes fixos entre os tributos. São
+   * as alíquotas gerais, exceto a CBS de 2027 e 2028, que volta à referência sem a redução de
+   * 0,1 ponto percentual do art. 347 da LC 214/2025.
+   */
+  function referencias(local) {
+    const resolvidas = resolver(local);
+    if (resolvidas === null) return null;
+    const ano = Number(local.data.slice(0, 4));
+    const referenciaCbs = tabela.premissas?.cbs_referencia;
+    if ((ano === 2027 || ano === 2028) && referenciaCbs && resolvidas.cbs.situacao !== 'LEI_DO_ENTE') {
+      return { ...resolvidas, cbs: { ...resolvidas.cbs, valor: Decimal.de(referenciaCbs.valor), fundamentacao: referenciaCbs.fundamentacao } };
+    }
+    return resolvidas;
+  }
+
+  return Object.freeze({ resolver, referencias, premissas: tabela.premissas ?? {}, dataDeCorte: tabela.data_de_corte ?? null });
 }

@@ -1,3 +1,4 @@
+import { criarResolvedorDeAliquotaFixa } from '../aliquotas/aliquota-fixa.js';
 import { criarResolvedorDoImpostoSeletivo } from '../aliquotas/imposto-seletivo.js';
 import { criarResolvedorDeAliquotas } from '../aliquotas/resolvedor.js';
 import { COLUNAS_ESPERADAS } from './colunas-esperadas.js';
@@ -9,6 +10,7 @@ const ARQUIVO_MANIFESTO = 'MANIFESTO.json';
 const ARQUIVO_ALIQUOTAS_GERAIS = 'aliquotas-gerais.json';
 const ARQUIVO_ALIQUOTAS_PROPRIAS = 'aliquotas-proprias.json';
 const ARQUIVO_IMPOSTO_SELETIVO = 'imposto-seletivo-automatico.json';
+const ARQUIVO_ALIQUOTA_FIXA = 'regimes-aliquota-fixa.json';
 
 const nomeDoArquivo = (tabela) => `${tabela}.json`;
 
@@ -52,6 +54,12 @@ async function carregarAliquotas(fonte) {
 async function carregarImpostoSeletivo(fonte) {
   const tabela = await lerOpcional(fonte, ARQUIVO_IMPOSTO_SELETIVO, null);
   return tabela === null ? null : criarResolvedorDoImpostoSeletivo(tabela);
+}
+
+/** Regimes de alíquota fixa; sem o arquivo, essas classificações seguem sem cálculo (CAL-007). */
+async function carregarAliquotaFixa(fonte) {
+  const tabela = await lerOpcional(fonte, ARQUIVO_ALIQUOTA_FIXA, null);
+  return tabela === null ? null : criarResolvedorDeAliquotaFixa(tabela);
 }
 
 async function calcularSha256(bytes) {
@@ -107,5 +115,6 @@ export async function carregarDados(fonte, { verificarManifesto = true } = {}) {
     indices: construirIndices(tabelas),
     aliquotas: await carregarAliquotas(fonte),
     impostoSeletivo: await carregarImpostoSeletivo(fonte),
+    aliquotaFixa: await carregarAliquotaFixa(fonte),
   });
 }

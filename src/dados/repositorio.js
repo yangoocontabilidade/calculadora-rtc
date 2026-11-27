@@ -18,5 +18,7 @@ export function criarRepositorio(dados) {
     resolverAliquotasGerais: (local) => dados.aliquotas?.resolver(local) ?? null,
     premissasDasAliquotas: () => dados.aliquotas?.premissas ?? null,
     resolverImpostoSeletivoAutomatico: (item) => dados.impostoSeletivo?.resolver(item) ?? null,
+    resolverAliquotaFixa: (codigoClassificacao, componente, local) =>
+      dados.aliquotaFixa?.resolver(codigoClassificacao, componente, dados.aliquotas?.referencias(local) ?? null) ?? null,
   });
 }
