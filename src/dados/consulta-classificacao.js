@@ -165,15 +165,14 @@ export function criarConsultasDeClassificacao({ tabelas, indices }) {
 
     /**
      * Id do primeiro tributo vinculado à situação tributária na data.
-     * @throws {ErroDominio} IllegalFormatFlagsException: a mensagem original da exceção de negócio
-     *   é inválida e o Java falha ao formatá-la
+     * @throws {ErroDominio} TributoSituacaoTributariaNaoEncontradoException
      */
     buscarTributoDaSituacao(idSituacao, data) {
       exigirData(data);
       const vinculo = (indices.vinculosDeTributoPorSituacao.get(idSituacao) ?? []).find(
         (candidato) => indices.situacoesPorId.has(candidato.situacaoId) && vigente(candidato, data),
       );
-      if (vinculo === undefined) throw erros.tributoDaSituacaoNaoEncontrado();
+      if (vinculo === undefined) throw erros.tributoDaSituacaoNaoEncontrado(idSituacao, data);
       return vinculo.tributoId;
     },
 

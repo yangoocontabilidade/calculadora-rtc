@@ -880,11 +880,11 @@ describe('situação tributária (CST)', () => {
     assert.equal(real.buscarTributoDaSituacao(1, '2026-06-01'), 2);
   });
 
-  test('sem vínculo, a mensagem original é inválida e o Java falha ao formatá-la', () => {
+  test('sem vínculo, o tributo não é encontrado', () => {
     exigirErro(
       () => real.buscarTributoDaSituacao(99999, '2026-06-01'),
-      'IllegalFormatFlagsException',
-      "Flags = ' '",
+      'TributoSituacaoTributariaNaoEncontradoException',
+      'Tributo não encontrado para situação tributária com id 99999 e data 2026-06-01',
     );
   });
 });

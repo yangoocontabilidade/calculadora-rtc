@@ -121,9 +121,9 @@ describe('estágios', () => {
     assert.equal(texto(saida.vIS), '23.65000000');
   });
 
-  test('base e tributo calculado não têm guarda contra expressão vazia', async () => {
-    await assert.rejects(calcular({ expressaoBaseCalculo: '' }), { name: 'ErroExpressao' });
-    await assert.rejects(calcular({ expressaoTributoCalculado: null }), TypeError);
+  test('expressão vazia ou ausente na base e no tributo calculado é erro de expressão (CAL-008)', async () => {
+    await assert.rejects(calcular({ expressaoBaseCalculo: '' }), { excecao: 'ErroAvaliadorExpressaoAritmeticaException' });
+    await assert.rejects(calcular({ expressaoTributoCalculado: null }), { excecao: 'ErroAvaliadorExpressaoAritmeticaException' });
   });
 });
 

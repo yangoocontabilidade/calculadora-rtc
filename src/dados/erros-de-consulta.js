@@ -105,12 +105,11 @@ export const municipioNaoPertencente = (codigo, siglaUf) =>
     `Município de código ${texto(codigo)} não pertence à UF de sigla ${texto(siglaUf)}`,
   );
 
-/**
- * O texto original da mensagem tem `s%` no lugar de `%s`. Ao formatá-lo, o Java interpreta `% n`
- * como um separador de linha com a opção de espaço, o que é inválido, e a construção da exceção
- * falha com IllegalFormatFlagsException antes de a exceção de negócio existir.
- */
-export const tributoDaSituacaoNaoEncontrado = () => criar('IllegalFormatFlagsException', "Flags = ' '");
+export const tributoDaSituacaoNaoEncontrado = (idSituacao, data) =>
+  criar(
+    'TributoSituacaoTributariaNaoEncontradoException',
+    `Tributo não encontrado para situação tributária com id ${texto(idSituacao)} e data ${texto(data)}`,
+  );
 
 export const erroGenericoDeValidacao = (mensagem) => criar('ErroGenericoValidacaoException', mensagem);
 

@@ -33,11 +33,10 @@ export function parametrosExigidos(nomeDaExcecao, variante) {
  * @param {string} nomeDaExcecao Nome exato da classe, como em `ENTRADAS`.
  * @param {Record<string, unknown>} [parametros] Valores dos parâmetros nomeados da mensagem.
  * @param {{ variante?: string }} [opcoes] Variante da mensagem, para classes com mais de um construtor.
- * @returns {ErroDominio} para exceção cuja mensagem o original não consegue montar, o erro da montagem
+ * @returns {ErroDominio}
  */
 export function criarErro(nomeDaExcecao, parametros = {}, { variante } = {}) {
   const entrada = entradaObrigatoria(nomeDaExcecao);
-  if (entrada.falhaNaMontagem !== undefined) return new ErroDominio(entrada.falhaNaMontagem);
   const mensagem = montarMensagem(modeloDaMensagem(entrada, variante), parametros);
   return new ErroDominio({ excecao: nomeDaExcecao, mensagem, parametros: { ...parametros }, variante });
 }

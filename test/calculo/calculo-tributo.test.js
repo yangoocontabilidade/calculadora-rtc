@@ -167,13 +167,13 @@ describe('base de cálculo', () => {
     assert.equal(texto(saida.baseCalculo), '210.00000000');
   });
 
-  test('a expressão da base não tem guarda contra texto vazio', async () => {
-    await assert.rejects(calcular({ tratamento: { expressaoBaseCalculo: '' } }), { name: 'ErroExpressao' });
-    await assert.rejects(calcular({ tratamento: { expressaoBaseCalculo: null } }), TypeError);
+  test('expressão da base vazia ou ausente é erro de expressão (CAL-008)', async () => {
+    await assert.rejects(calcular({ tratamento: { expressaoBaseCalculo: '' } }), { excecao: 'ErroAvaliadorExpressaoAritmeticaException' });
+    await assert.rejects(calcular({ tratamento: { expressaoBaseCalculo: null } }), { excecao: 'ErroAvaliadorExpressaoAritmeticaException' });
   });
 
-  test('a expressão do tributo calculado não tem guarda contra texto vazio', async () => {
-    await assert.rejects(calcular({ tratamento: { expressaoTributoCalculado: ' ' } }), { name: 'ErroExpressao' });
+  test('expressão do tributo calculado vazia é erro de expressão (CAL-008)', async () => {
+    await assert.rejects(calcular({ tratamento: { expressaoTributoCalculado: ' ' } }), { excecao: 'ErroAvaliadorExpressaoAritmeticaException' });
   });
 });
 

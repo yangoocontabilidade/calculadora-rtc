@@ -1,5 +1,6 @@
 import { Decimal } from '../numerico/index.js';
 import { compilarExpressao } from '../expressoes/index.js';
+import { criarErro } from '../erros/index.js';
 
 /** Nomes das variáveis que as expressões dos tratamentos tributários podem usar. */
 export const VARIAVEIS = Object.freeze({
@@ -156,5 +157,10 @@ function compilar(texto) {
  * @returns {Decimal}
  */
 export function avaliarNoEstagio(texto, variaveisDoEstagio, valores) {
-  return compilar(texto).avaliar(montarMapaDoEstagio(variaveisDoEstagio, valores));
+  try {
+    return compilar(texto).avaliar(montarMapaDoEstagio(variaveisDoEstagio, valores));
+  } catch (causa) {
+    // Na calculadora oficial a falha de expressão escapa como erro interno; aqui ela é o CAL-008.
+    throw criarErro('ErroAvaliadorExpressaoAritmeticaException', { erro: causa instanceof Error ? causa.message : String(causa) });
+  }
 }

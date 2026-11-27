@@ -2,7 +2,6 @@ import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   CODIGOS_VALIDACAO,
-  CODIGO_ERRO_INTERNO,
   ENTRADAS,
   EXCECOES_ABSTRATAS,
   ErroDominio,
@@ -55,12 +54,11 @@ describe('contagem do catálogo', () => {
     assert.equal(codigos.filter((c) => c.startsWith('CAL-')).length, 13);
   });
 
-  test('as sete exceções que nunca são lançadas estão marcadas', () => {
+  test('as seis exceções que nunca são lançadas estão marcadas', () => {
     const inalcancaveis = ENTRADAS.filter((e) => !e.alcancavel).map((e) => e.excecao).sort();
     assert.deepEqual(inalcancaveis, [
       'AliquotaAdRemNaoEncontradaException',
       'CaptchaException',
-      'ErroAvaliadorExpressaoAritmeticaException',
       'ErroInternoSistemaException',
       'ImpostoSeletivoInformadoIndevidamenteException',
       'NomenclaturaException',
@@ -262,17 +260,15 @@ describe('fábrica de erros', () => {
     }
   });
 
-  test('CAL-012 reproduz a falha de formatação do original e vira erro interno', () => {
-    const erro = criarErro('TributoSituacaoTributariaNaoEncontradoException', { idTributo: 1, idSituacaoTributaria: 2, data: '2027-01-01' });
-    assert.equal(erro.excecao, 'IllegalFormatFlagsException');
-    assert.equal(erro.message, "Flags = ' '");
+  test('CAL-012 é entidade não encontrada, com a mensagem montada', () => {
+    const erro = criarErro('TributoSituacaoTributariaNaoEncontradoException', { idSituacaoTributaria: 2, data: '2027-01-01' });
+    assert.equal(erro.excecao, 'TributoSituacaoTributariaNaoEncontradoException');
+    assert.equal(erro.message, 'Tributo não encontrado para situação tributária com id 2 e data 2027-01-01');
     const resposta = paraRespostaDeErro(erro, { baseUrl: BASE, instante: INSTANTE });
-    assert.equal(resposta.status, 500);
-    assert.equal(resposta.title, 'Erro de sistema não previsto');
-    assert.equal(resposta.detail, "Flags = ' '");
-    const { estado, erro: detalhe } = erroDeObservabilidade(erro, { indice: 0, baseUrl: BASE });
-    assert.equal(estado, 'FALHA_TECNICA');
-    assert.equal(detalhe.code, CODIGO_ERRO_INTERNO);
+    assert.equal(resposta.status, 404);
+    assert.equal(resposta.title, 'Tributo/situação tributária não encontrado');
+    const { erro: detalhe } = erroDeObservabilidade(erro, { indice: 0, baseUrl: BASE });
+    assert.equal(detalhe.code, 'CAL-012');
   });
 });
 

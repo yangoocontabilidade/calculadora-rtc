@@ -315,7 +315,7 @@ const definicoes = [
     tipoProblema: 'ERRO_AVALIADOR_EXPRESSAO', titulo: 'Erro no avaliador de expressão aritmética', caminho: 'erro-avaliador-expressao',
     descricao: 'Ocorreu um erro ao avaliar a expressão aritmética utilizada no cálculo do tributo.',
     mensagem: 'Erro na avaliação de expressão aritmética ({erro})',
-    alcancavel: false, nota: 'Nunca instanciada no original.',
+    nota: 'Na calculadora oficial nunca é instanciada: a falha de expressão escapa como erro interno.',
   },
   {
     excecao: 'ErroXmlException', superclasse: VALIDACAO,
@@ -430,9 +430,8 @@ const definicoes = [
     tipoProblema: 'TRIBUTO_SITUACAO_TRIBUTARIA_NAO_ENCONTRADO', titulo: 'Tributo/situação tributária não encontrado',
     caminho: 'tributo-situacao-tributaria-nao-encontrado',
     descricao: 'A combinação de tributo e situação tributária informada não foi localizada na base.',
-    mensagem: 'Tributo com id {idTributo} não encontrado para situação tributária com id {idSituacaoTributaria} e data {data}',
-    falhaNaMontagem: { excecao: 'IllegalFormatFlagsException', mensagem: "Flags = ' '" },
-    nota: 'O texto original contém "s%" no lugar do primeiro "%s". A formatação lê "% n" como quebra de linha com a opção de espaço, que é inválida, e falha antes de a exceção existir; o cliente recebe erro interno. A mensagem acima é a pretendida, que nunca chega a ser exibida.',
+    mensagem: 'Tributo não encontrado para situação tributária com id {idSituacaoTributaria} e data {data}',
+    nota: 'Na calculadora oficial o texto da mensagem tem "s%" no lugar de "%s", a formatação falha e o cliente recebe erro interno (500). Aqui o erro sai como entidade não encontrada (404), com o código CAL-012.',
   },
   {
     excecao: 'IndicadorOperacaoNaoEncontradoException', superclasse: NAO_ENCONTRADA,

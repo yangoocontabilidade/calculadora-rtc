@@ -155,8 +155,8 @@ describe('montagem do mapa do estágio', () => {
     assert.equal(expressaoPreenchida('0'), true);
   });
 
-  test('avaliar não protege contra expressão nula ou vazia', () => {
-    assert.throws(() => avaliarNoEstagio(null, ESTAGIOS_CBS_IBS.baseCalculo, {}), TypeError);
-    assert.throws(() => avaliarNoEstagio('', ESTAGIOS_CBS_IBS.baseCalculo, {}), { name: 'ErroExpressao' });
+  test('expressão nula ou vazia é erro de expressão (CAL-008), com a causa na mensagem', () => {
+    assert.throws(() => avaliarNoEstagio(null, ESTAGIOS_CBS_IBS.baseCalculo, {}), { excecao: 'ErroAvaliadorExpressaoAritmeticaException' });
+    assert.throws(() => avaliarNoEstagio('', ESTAGIOS_CBS_IBS.baseCalculo, {}), { message: /^Erro na avaliação de expressão aritmética \(Expressão incompleta/ });
   });
 });
